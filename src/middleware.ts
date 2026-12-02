@@ -100,7 +100,12 @@ export async function middleware(request: NextRequest) {
       return json({ error: 'Too many requests. Please slow down.' }, 429, { 'Retry-After': String(wait) })
     }
 
-    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method)) {
+    // Server-to-server callbacks are not browser requests and carry no session cookie, so the CSRF
+    // check below does not apply to them — and the Upaya docs require their webhook route to be
+    // excluded from CSRF and login protection. The route authenticates itself by its secret path.
+    const isCallback = pathname.startsWith('/api/delivery/upaya/webhook/')
+
+    if (!isCallback && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method)) {
       // Browsers always send Origin on cross-site writes. A different site's origin (or Sec-Fetch-Site: cross-site)
       // means a forged request riding on the visitor's cookies — refuse it.
       const origin = request.headers.get('origin')

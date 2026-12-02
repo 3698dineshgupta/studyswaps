@@ -67,8 +67,16 @@ export interface OrderPricing {
   sellerNet: number
 }
 
-export function priceOrder(subtotal: number, distanceKm: number): OrderPricing {
-  const deliveryFee = deliveryFeeForKm(distanceKm)
+/**
+ * `deliveryFeeOverride` is the charge Upaya quoted for this address, which is what the buyer pays —
+ * exact pass-through, no markup (see lib/upaya/rate.ts). The distance formula below is only used when
+ * Upaya could not be reached, so an outage reproduces the old pricing instead of blocking the sale.
+ */
+export function priceOrder(subtotal: number, distanceKm: number, deliveryFeeOverride?: number): OrderPricing {
+  const deliveryFee =
+    typeof deliveryFeeOverride === 'number' && Number.isFinite(deliveryFeeOverride) && deliveryFeeOverride >= 0
+      ? deliveryFeeOverride
+      : deliveryFeeForKm(distanceKm)
   const commission = commissionFor(subtotal)
   return {
     distanceKm,

@@ -3,6 +3,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { centroidFor, haversineKm, priceOrder, DELIVERY, type OrderPricing } from '@/lib/pricing'
+import { deliveryFeeFor, type DeliveryRate } from '@/lib/upaya/rate'
 
 export interface Origin { lat: number; lon: number; estimated: boolean; address?: string | null }
 
@@ -19,7 +20,7 @@ export async function getOrigin(admin: SupabaseClient, productId: string, locati
 }
 
 export type QuoteResult =
-  | { ok: true; pricing: OrderPricing; estimated: boolean }
+  | { ok: true; pricing: OrderPricing; estimated: boolean; rate?: DeliveryRate }
   | { ok: false; error: string }
 
 export function quoteFor(subtotal: number, origin: Origin, dest: { lat: number; lon: number }): QuoteResult {
@@ -28,4 +29,37 @@ export function quoteFor(subtotal: number, origin: Origin, dest: { lat: number; 
     return { ok: false, error: `That address is ${km} km away. We currently deliver up to ${DELIVERY.maxKm} km.` }
   }
   return { ok: true, pricing: priceOrder(subtotal, km), estimated: origin.estimated }
+}
+
+/**
+ * The same quote, priced by Upaya.
+ *
+ * The buyer pays Upaya's `totalDeliveryCharge` exactly. `dest` is still used, but only for the
+ * distance shown on screen and as the input to the fallback formula if Upaya cannot be reached.
+ *
+ * The distance cap still applies: it is our own service-area promise, independent of whether Upaya
+ * would carry the parcel further.
+ */
+export async function quoteWithUpaya(
+  admin: SupabaseClient,
+  input: {
+    subtotal: number
+    origin: Origin
+    dest: { lat: number; lon: number }
+    areaId: number
+    weightKg: number
+  },
+): Promise<QuoteResult> {
+  const km = haversineKm(input.origin, input.dest)
+  if (km > DELIVERY.maxKm) {
+    return { ok: false, error: `That address is ${km} km away. We currently deliver up to ${DELIVERY.maxKm} km.` }
+  }
+
+  const rate = await deliveryFeeFor(admin, { areaId: input.areaId, weightKg: input.weightKg, fallbackKm: km })
+  return {
+    ok: true,
+    pricing: priceOrder(input.subtotal, km, rate.fee),
+    estimated: input.origin.estimated,
+    rate,
+  }
 }
