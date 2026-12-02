@@ -8,6 +8,31 @@ import { popover } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import type { AreaSelection } from '@/lib/delivery';
 
+/**
+ * Upaya names areas "City-Area-District", e.g. "Kathmandu-New Baneshwore Chowk-Kathmandu", and returns
+ * the same string for both `name` and `searchTitle`. Printed raw that is a mouthful, and showing it
+ * twice (once per line) is just noise.
+ *
+ * So the middle segment — the part that is actually the neighbourhood — becomes the headline, and the
+ * full string stays underneath for disambiguation. Names without that shape ("Baneshwor shantinagar")
+ * are shown as they are, with no second line.
+ */
+export function splitAreaLabel(searchTitle: string, areaName: string): { primary: string; secondary: string | null } {
+  const full = (searchTitle || areaName || '').trim()
+  const parts = full.split('-').map((p) => p.trim()).filter(Boolean)
+
+  if (parts.length >= 3) {
+    // Everything between the leading city and the trailing district.
+    const middle = parts.slice(1, -1).join(' - ')
+    if (middle) return { primary: middle, secondary: full }
+  }
+  if (parts.length === 2) return { primary: parts[1], secondary: full }
+
+  // No structure to exploit: one line only, rather than the same text repeated.
+  const primary = full || areaName
+  return { primary, secondary: areaName && areaName !== primary ? areaName : null }
+}
+
 interface AreaPickerProps {
   value: AreaSelection | null;
   onChange: (area: AreaSelection | null) => void;
@@ -168,25 +193,28 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
                 No delivery area matches that. Try the nearest well-known place name instead.
               </li>
             ) : (
-              results.map((a, i) => (
-                <li key={a.areaId} role="option" aria-selected={i === active}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActive(i)}
-                    onClick={() => pick(a)}
-                    className={cn(
-                      'flex w-full items-start gap-2.5 px-4 py-2.5 text-left text-sm transition-colors',
-                      i === active ? 'bg-green-50 text-ink' : 'text-ink-soft hover:bg-gray-50',
-                    )}
-                  >
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
-                    <span className="min-w-0">
-                      <span className="block truncate font-medium text-ink">{a.areaName}</span>
-                      <span className="block truncate text-xs text-ink-muted">{a.searchTitle}</span>
-                    </span>
-                  </button>
-                </li>
-              ))
+              results.map((a, i) => {
+                const { primary, secondary } = splitAreaLabel(a.searchTitle, a.areaName)
+                return (
+                  <li key={a.areaId} role="option" aria-selected={i === active}>
+                    <button
+                      type="button"
+                      onMouseEnter={() => setActive(i)}
+                      onClick={() => pick(a)}
+                      className={cn(
+                        'flex w-full items-start gap-2.5 px-4 py-2.5 text-left text-sm transition-colors',
+                        i === active ? 'bg-green-50 text-ink' : 'text-ink-soft hover:bg-gray-50',
+                      )}
+                    >
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium text-ink">{primary}</span>
+                        {secondary && <span className="block truncate text-xs text-ink-muted">{secondary}</span>}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })
             )}
           </motion.ul>
         )}

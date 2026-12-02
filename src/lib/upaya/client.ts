@@ -47,8 +47,8 @@ export function upayaBaseUrl(): string {
 /** The service type to book with. Only the types in our contract are accepted, so this is configurable. */
 export const upayaServiceTypeId = () => Number(process.env.UPAYA_SERVICE_TYPE_ID || 3)
 
-/** Fallback product category when a listing's own category has no Upaya equivalent. */
-export const upayaDefaultCategoryId = () => Number(process.env.UPAYA_DEFAULT_CATEGORY_ID || 1)
+/** Fallback product category when a listing's own category has no Upaya equivalent. 18 = Misc. */
+export const upayaDefaultCategoryId = () => Number(process.env.UPAYA_DEFAULT_CATEGORY_ID || 18)
 
 /** True when a key is configured. Every Upaya feature degrades quietly to "off" when it is not. */
 export function isUpayaConfigured(): boolean {

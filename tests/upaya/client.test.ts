@@ -91,6 +91,33 @@ describe('upayaFetch', () => {
     expect(calls[0].url).toBe('https://staging-api.upaya.com.np/api/v1/client/locations')
   })
 
+  it('always sends length/breadth/height to /order-rates, even as null', async () => {
+    // Verified against production: omitting these answers 401 `Undefined array key "length"`, the
+    // same PHP fault the docs describe for exchange orders. The failure is invisible in normal
+    // operation because the rate fallback swallows it and quietly prices with our own formula
+    // instead of Upaya's — so this is pinned here rather than left to be rediscovered.
+    const { getRate } = await import('@/lib/upaya/service')
+    stub([okRes({ data: { totalDeliveryCharge: 180 } })])
+
+    await getRate({ location_id: 792, initial_weight: 1 })
+
+    const sent = JSON.parse(String(calls[0].init.body))
+    expect(sent).toHaveProperty('length', null)
+    expect(sent).toHaveProperty('breadth', null)
+    expect(sent).toHaveProperty('height', null)
+  })
+
+  it('lets a caller override the dimensions when they are known', async () => {
+    const { getRate } = await import('@/lib/upaya/service')
+    stub([okRes({ data: { totalDeliveryCharge: 220 } })])
+
+    await getRate({ location_id: 792, initial_weight: 1, length: 30, breadth: 20, height: 10 })
+
+    const sent = JSON.parse(String(calls[0].init.body))
+    expect(sent.length).toBe(30)
+    expect(sent.height).toBe(10)
+  })
+
   it('unwraps the { meta, data } envelope', async () => {
     stub([okRes({ meta: { api: { version: 1 } }, data: { totalDeliveryCharge: 150 } })])
     const res = await upayaFetch<{ totalDeliveryCharge: number }>({ path: '/order-rates', method: 'POST' })

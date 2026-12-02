@@ -303,7 +303,17 @@ async function rate(locationId, weightKg) {
   const weight = Number.isFinite(weightKg) ? weightKg : 1
   const r = await call('/order-rates', {
     method: 'POST',
-    body: { location_id: locationId, initial_weight: weight, service_type_id: SERVICE_TYPE_ID, order_type: 'delivery_order' },
+    // length/breadth/height must be PRESENT as null. Omitting them answers 401
+    // `Undefined array key "length"` — see the note in src/lib/upaya/service.ts getRate().
+    body: {
+      location_id: locationId,
+      initial_weight: weight,
+      service_type_id: SERVICE_TYPE_ID,
+      order_type: 'delivery_order',
+      length: null,
+      breadth: null,
+      height: null,
+    },
   })
   if (!r.ok) {
     console.error(`FAILED: HTTP ${r.status} ${details(r)[0] ?? r.text.slice(0, 200)}`)

@@ -104,9 +104,17 @@ describe('upayaCategoryFor', () => {
     else process.env.UPAYA_CATEGORY_MAP = env
   })
 
+  // Ids below are the account's real list, read from GET /productCategories in production.
   it('uses the built-in mapping for known slugs', () => {
-    expect(upayaCategoryFor('electronics')).toBe(5)
-    expect(upayaCategoryFor('books')).toBe(15)
+    expect(upayaCategoryFor('electronics')).toBe(5) // Electronic and Gadgets
+    expect(upayaCategoryFor('clothing')).toBe(1) // Clothing and Apparels
+    expect(upayaCategoryFor('hostel-items')).toBe(6) // Kitchen and Household Items
+  })
+
+  it('files books under Stationaries, not Documents', () => {
+    // "Documents" is a courier class for envelopes and papers. Declaring a 2kg textbook as one
+    // invites a mismatch when the hub weighs the parcel.
+    expect(upayaCategoryFor('books')).toBe(12)
   })
 
   it('lets the environment override it, because the real list is account-specific', () => {
@@ -119,10 +127,13 @@ describe('upayaCategoryFor', () => {
     expect(upayaCategoryFor('electronics')).toBe(5)
   })
 
-  it('falls back for an unmapped slug', () => {
+  it('falls back to Misc for anything Upaya has no category for', () => {
+    // 18 = Misc. Upaya has no furniture, lab-equipment or agri-equipment category.
     delete process.env.UPAYA_CATEGORY_MAP
-    expect(upayaCategoryFor('lab-equipment')).toBe(1)
-    expect(upayaCategoryFor(null)).toBe(1)
+    expect(upayaCategoryFor('lab-equipment')).toBe(18)
+    expect(upayaCategoryFor('furniture')).toBe(18)
+    expect(upayaCategoryFor(null)).toBe(18)
+    expect(upayaCategoryFor('a-category-invented-next-year')).toBe(18)
   })
 })
 

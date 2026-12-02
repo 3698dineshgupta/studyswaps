@@ -95,10 +95,17 @@ export function clip(value: unknown, max: number): string {
  * to UPAYA_DEFAULT_CATEGORY_ID. Fetch the live list with fetchUpayaCategories() to fill this in.
  */
 const CATEGORY_DEFAULTS: Record<string, number> = {
-  clothing: 1,
-  'hostel-items': 2,
-  electronics: 5,
-  books: 15,
+  clothing: 1, // Clothing and Apparels
+  electronics: 5, // Electronic and Gadgets
+  'hostel-items': 6, // Kitchen and Household Items
+  bicycles: 11, // Sports
+  // Stationaries, not Documents: "Documents" is a courier class for envelopes and papers, and
+  // declaring a 2kg textbook as one invites a mismatch when the hub weighs it.
+  books: 12,
+  furniture: 18, // Misc — Upaya has no furniture category
+  'lab-equipment': 18,
+  'agricultural-equipment': 18,
+  other: 18,
 }
 
 export function upayaCategoryFor(slug?: string | null): number {
@@ -250,6 +257,23 @@ export async function getRate(input: Omit<UpayaRateRequest, 'order_type' | 'serv
     body: {
       order_type: 'delivery_order',
       service_type_id: upayaServiceTypeId(),
+      /**
+       * length / breadth / height must be PRESENT, as null, when the dimensions are unknown.
+       *
+       * The endpoint reference says "Omit or send null if unknown". Omitting them does not work:
+       * production answers 401 `Undefined array key "length"` — the same PHP fault the docs describe
+       * for exchange orders missing their return_product_* dimensions. Verified against production:
+       *   omitted -> 401 Undefined array key "length"
+       *   null    -> 200
+       *   zeros   -> 422 "The length must be at least 0.1"
+       *
+       * This matters more than it looks. A 401 here is swallowed by the rate fallback, so getting it
+       * wrong does not raise an error — it just silently prices every order with our own distance
+       * formula instead of Upaya's, defeating the whole point of pass-through pricing.
+       */
+      length: null,
+      breadth: null,
+      height: null,
       ...input,
     },
   })
