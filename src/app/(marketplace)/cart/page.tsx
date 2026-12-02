@@ -12,7 +12,7 @@ import Price from '@/components/ui/Price';
 import LocationBadge from '@/components/ui/LocationBadge';
 import SellerBadge from '@/components/shared/SellerBadge';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { DELIVERY, PLATFORM_FEE } from '@/lib/pricing';
+import { PLATFORM_FEE } from '@/lib/pricing';
 import { listItem, SPRING } from '@/lib/motion';
 import { formatPrice, getSupabaseImageUrl, isCloudinaryUrl } from '@/lib/utils';
 
@@ -54,7 +54,6 @@ export default function CartPage() {
     const p = it.product;
     return sum + (p?.original_price && p.original_price > p.price ? (p.original_price - p.price) * it.quantity : 0);
   }, 0);
-  const minDelivery = DELIVERY.baseFee;
 
   return (
     <div className="page-container max-w-6xl py-8 sm:py-10">
@@ -120,7 +119,7 @@ export default function CartPage() {
               <h2 className="mb-4 font-display text-lg font-bold text-ink">Order summary</h2>
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between"><dt className="text-ink-muted">Subtotal</dt><dd className="font-semibold"><AnimatedNumber value={total} format={formatPrice} /></dd></div>
-                <div className="flex justify-between"><dt className="text-ink-muted">Delivery</dt><dd className="text-right font-medium text-ink-soft">from {formatPrice(minDelivery)}<span className="block text-[11px] font-normal text-ink-muted">set by distance at checkout</span></dd></div>
+                <div className="flex justify-between"><dt className="text-ink-muted">Delivery</dt><dd className="text-right font-medium text-ink-soft">at checkout<span className="block text-[11px] font-normal text-ink-muted">our courier’s rate for your area</span></dd></div>
                 <div className="flex justify-between"><dt className="text-ink-muted">Platform fee</dt><dd className="font-medium text-ink-soft">{formatPrice(PLATFORM_FEE)}</dd></div>
                 <div className="flex justify-between"><dt className="text-ink-muted">Discount</dt><dd className={savings > 0 ? 'font-semibold text-green-700' : 'text-ink-muted'}>{savings > 0 ? `You save ${formatPrice(savings)}` : '—'}</dd></div>
                 <div className="flex items-baseline justify-between border-t border-gray-100 pt-4">

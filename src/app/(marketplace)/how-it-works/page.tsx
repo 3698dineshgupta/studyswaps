@@ -110,7 +110,7 @@ const example = priceOrder(EXAMPLE_ITEM, DELIVERY.baseKm)
 
 export default function HowItWorksPage() {
   const fees: [string, string, string][] = [
-    ['Delivery fee', formatPrice(DELIVERY.baseFee), `Paid by the buyer. Covers up to ${DELIVERY.baseKm} km, plus ${formatPrice(DELIVERY.perExtraKm)} for every extra km.`],
+    ['Delivery fee', 'Courier rate', 'Paid by the buyer. Our courier’s own price for your area, passed on exactly — we add nothing. Shown before you pay.'],
     ['Platform fee', formatPrice(PLATFORM_FEE), 'Paid by the buyer, once per order.'],
     ['Seller commission', COMMISSION_PCT, 'Of the item price, kept by us only when an item sells. Listing is free.'],
     ['Minimum withdrawal', formatPrice(WITHDRAWAL.minAmount), 'Sellers withdraw to eSewa only.'],

@@ -208,7 +208,9 @@ export default function CheckoutPage() {
               <div className="flex justify-between"><dt className="text-gray-500">Items ({items.length})</dt><dd><AnimatedNumber value={total} format={formatPrice} /></dd></div>
               <div className="flex justify-between">
                 <dt className="text-gray-500">Delivery{p && <span className="text-xs text-gray-400"> · {p.distanceKm} km</span>}</dt>
-                <dd>{p ? <AnimatedNumber value={deliveryFee} format={formatPrice} /> : <span className="text-xs text-gray-400">from {formatPrice(DELIVERY.baseFee)}</span>}</dd>
+                {/* No "from Rs. X" any more: the fee is the courier's rate for the chosen area, so we
+                    do not know it, and cannot promise a floor, until an area is picked. */}
+                <dd>{p ? <AnimatedNumber value={deliveryFee} format={formatPrice} /> : <span className="text-xs text-gray-400">pick your area</span>}</dd>
               </div>
               <div className="flex justify-between"><dt className="text-gray-500">Platform fee</dt><dd>{formatPrice(PLATFORM_FEE)}</dd></div>
               <div className="flex justify-between border-t pt-3 text-base font-bold">
@@ -216,7 +218,7 @@ export default function CheckoutPage() {
                 <dd className="text-green-600">{p ? <AnimatedNumber value={grandTotal} format={formatPrice} /> : <span>{formatPrice(total + PLATFORM_FEE)}<span className="text-xs font-normal text-gray-400"> + delivery</span></span>}</dd>
               </div>
             </dl>
-            <p className="mt-3 text-[11px] leading-relaxed text-gray-400">The platform fee is a flat {formatPrice(PLATFORM_FEE)} per order. Delivery is priced by distance from the seller.</p>
+            <p className="mt-3 text-[11px] leading-relaxed text-gray-400">The platform fee is a flat {formatPrice(PLATFORM_FEE)} per order. Delivery is charged at our courier&apos;s own rate for your area — we add nothing on top.</p>
           </aside>
         </div>
       </div>

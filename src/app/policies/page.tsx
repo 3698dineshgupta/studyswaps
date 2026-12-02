@@ -105,7 +105,7 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             ['Item price', 'Set by the seller. Shown on the listing.'],
-            ['Delivery fee', `${formatPrice(DELIVERY.baseFee)} within ${DELIVERY.baseKm} km, plus ${formatPrice(DELIVERY.perExtraKm)} for every additional km.`],
+            ['Delivery fee', 'Our courier’s own rate for your area, passed on exactly. Shown before you pay.'],
             ['Platform fee', `${formatPrice(PLATFORM_FEE)} per order — helps us run verification, support and delivery.`],
           ].map(([t, d]) => (
             <div key={t} className="rounded-2xl border border-gray-100 bg-gray-50 p-4">
@@ -136,10 +136,10 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
         ]} />
         <H>How the delivery fee is worked out</H>
         <UL items={[
-          <><B>{formatPrice(DELIVERY.baseFee)}</B> flat when the buyer and the item are within <B>{DELIVERY.baseKm} km</B>.</>,
-          <>Beyond {DELIVERY.baseKm} km, <B>{formatPrice(DELIVERY.perExtraKm)}</B> is added for every extra kilometre (a started kilometre counts as a full one). Example: 14.2 km = {formatPrice(DELIVERY.baseFee)} + 5 × {formatPrice(DELIVERY.perExtraKm)} = {formatPrice(DELIVERY.baseFee + 5 * DELIVERY.perExtraKm)}.</>,
-          'Distance is measured in a straight line between the item\'s pickup point and your delivery address. The fee is calculated by our server and cannot be changed by the browser.',
-          'Listings created before exact addresses were required are measured from the centre of the seller\'s city; the fee shown at checkout is what you pay.',
+          <>The fee is our delivery courier’s <B>own rate</B> for the area you choose, passed on to you exactly. StudySwaps adds nothing on top of it.</>,
+          <>Because it is the courier’s rate, it depends on your area and the parcel, so it varies between orders. The exact amount is always shown before you pay.</>,
+          'The fee is calculated by our server when you choose your delivery area, and cannot be changed by the browser.',
+          <>If our courier cannot be reached at that moment, we fall back to our own standard estimate ({formatPrice(DELIVERY.baseFee)} within {DELIVERY.baseKm} km, plus {formatPrice(DELIVERY.perExtraKm)} per extra km). Either way, the amount shown at checkout is what you pay.</>,
         ]} />
         <H>What to expect</H>
         <UL items={[
@@ -307,7 +307,7 @@ export default function PoliciesPage() {
             {/* The numbers people ask about most (read from the same constants that price real orders) */}
             <dl className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4">
               {[
-                ['Delivery', `${formatPrice(DELIVERY.baseFee)} ≤ ${DELIVERY.baseKm} km`, `+${formatPrice(DELIVERY.perExtraKm)} per extra km`],
+                ['Delivery', 'Courier rate', 'for your area, no markup'],
                 ['Buyer platform fee', formatPrice(PLATFORM_FEE), 'per order'],
                 ['Seller commission', pct, 'of the item price'],
                 ['Withdrawals', 'eSewa only', `from ${formatPrice(WITHDRAWAL.minAmount)} · ${WITHDRAWAL.processingText}`],
