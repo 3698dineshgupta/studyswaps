@@ -7,6 +7,8 @@ import { releaseOrderFunds } from '@/lib/wallet/release';
 import { notify } from '@/lib/notify';
 import { WITHDRAWAL } from '@/lib/pricing';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
+import { bookDelivery } from '@/lib/upaya/service';
+import { isUpayaConfigured } from '@/lib/upaya/client';
 
 const updateStatusSchema = z.object({
   status: z.enum([
@@ -29,6 +31,9 @@ const VALID_TRANSITIONS: Record<string, { from: string[]; role: 'buyer' | 'selle
   CANCELLED: { from: ['CREATED', 'PAYMENT_PENDING', 'SELLER_NOTIFIED', 'SELLER_ACCEPTED'], role: 'both' },
   RETURN_REQUESTED: { from: ['DELIVERED', 'BUYER_CONFIRMED'], role: 'buyer' },
 };
+
+/** Stages that belong to the courier once a parcel has been handed over (see the guard in POST). */
+const COURIER_OWNED = ['IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED'];
 
 const DESCRIPTIONS: Record<string, string> = {
   SELLER_ACCEPTED: 'Seller has accepted your order',
@@ -76,6 +81,24 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const transition = VALID_TRANSITIONS[newStatus];
     if (!transition.from.includes(order.status)) {
       return NextResponse.json({ error: `Cannot change from ${order.status} to ${newStatus}` }, { status: 409 });
+    }
+
+    // Once a parcel is with the courier, the courier is the only thing that may say where it is. Letting
+    // the seller hand-set DELIVERED would let them release their own held earnings, and letting either
+    // side hand-set a transit status would fight with the Upaya webhook over the same column.
+    // StudySwaps staff can still override any of these through the admin tools.
+    if (COURIER_OWNED.includes(newStatus)) {
+      const { data: parcel } = await admin
+        .from('deliveries')
+        .select('upaya_tracking_code')
+        .eq('order_id', id)
+        .maybeSingle();
+      if (parcel?.upaya_tracking_code) {
+        return NextResponse.json(
+          { error: 'This parcel is with Upaya — its delivery status updates automatically. Contact support if something looks wrong.' },
+          { status: 409 }
+        );
+      }
     }
     if (transition.role === 'buyer' && !isBuyer) return NextResponse.json({ error: 'Only the buyer can do this' }, { status: 403 });
     if (transition.role === 'seller' && !isSeller) return NextResponse.json({ error: 'Only the seller can do this' }, { status: 403 });
@@ -141,7 +164,31 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     TelegramService.sendAdminNotification(`📦 ORDER UPDATE\n\nOrder: ${order.order_number}\nStatus: ${order.status} → ${newStatus}\nBy: ${profile.full_name}`)
       .catch((e) => console.error('[Telegram] Order status notification failed:', e));
 
-    return NextResponse.json({ success: true, orderId: id, newStatus, released });
+    /**
+     * Hand the parcel to Upaya.
+     *
+     * PICKED_UP is the moment StudySwaps has the item, which is exactly when Upaya can carry it the
+     * rest of the way: /add-order has no per-order pickup address, so Upaya always collects from our
+     * registered address on our account schedule. From here on the webhook drives the status.
+     *
+     * Awaited, but a failure never undoes the status change: the item really has been collected. When
+     * booking does not go through (most often an address no area matches confidently), the order sits
+     * in the admin dispatch queue and ops is told. `courier` lets the caller show that.
+     */
+    let courier: { booked: boolean; trackingCode?: string; reason?: string; message?: string } | undefined;
+    if (newStatus === 'PICKED_UP' && isUpayaConfigured()) {
+      const result = await bookDelivery(admin, id, { actorId: profile.id }).catch((e) => {
+        console.error('[Upaya] booking threw during status change:', e instanceof Error ? e.message : 'unknown');
+        return null;
+      });
+      courier = result
+        ? result.ok
+          ? { booked: true, trackingCode: result.trackingCode }
+          : { booked: false, reason: result.reason, message: result.message }
+        : { booked: false, reason: 'upaya_error', message: 'Could not reach Upaya' };
+    }
+
+    return NextResponse.json({ success: true, orderId: id, newStatus, released, courier });
   } catch (error) {
     console.error('[API] Order status update error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

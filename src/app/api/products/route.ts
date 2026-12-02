@@ -39,6 +39,12 @@ const listingSchema = z.object({
     place: z.object({ label: z.string().max(300), lat: z.number(), lon: z.number(), sig: z.string(), city: z.string().optional() }),
     address_line: z.string().trim().min(5).max(200),
     landmark: z.string().trim().min(3).max(150),
+    /**
+     * The seller's Upaya pickup area, chosen from Upaya's own list. Stored so a parcel collected from
+     * their door needs no address matching either. Optional for now: listings created before this
+     * existed have none, and bookDelivery still falls back to the matcher for those.
+     */
+    area_id: z.number().int().positive().optional(),
   }).optional(),
 });
 
@@ -173,14 +179,21 @@ export async function POST(request: NextRequest) {
     if (productError || !product) throw productError;
 
     if (pickup) {
+      // Resolve the chosen Upaya area server-side: the browser supplies only the id, and the location
+      // it maps to is read from our own cache so it cannot be substituted.
+      const { data: pickupArea } = pickup.area_id
+        ? await admin.from('upaya_areas').select('area_id, location_id').eq('area_id', pickup.area_id).maybeSingle()
+        : { data: null };
+
       const { error: pickupError } = await admin.from('product_pickups').insert({
         product_id: product.id,
         latitude: pickup.place.lat,
         longitude: pickup.place.lon,
         address: pickup.address_line + ', ' + pickup.place.label,
         landmark: pickup.landmark,
+        ...(pickupArea ? { upaya_area_id: pickupArea.area_id, upaya_location_id: pickupArea.location_id } : {}),
       });
-      if (pickupError) console.error('[products] pickup location not saved (run migration 006):', pickupError.message);
+      if (pickupError) console.error('[products] pickup location not saved (run migrations 006 / 017):', pickupError.message);
     }
 
     // Photos: Cloudinary resizes/compresses on upload and serves from a CDN.

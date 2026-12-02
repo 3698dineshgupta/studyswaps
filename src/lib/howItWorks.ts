@@ -43,7 +43,7 @@ export const HOW_FAQ: FaqItem[] = [
   },
   {
     question: 'How much does delivery cost?',
-    answer: `${formatPrice(DELIVERY.baseFee)} within ${DELIVERY.baseKm} km, plus ${formatPrice(DELIVERY.perExtraKm)} for every extra kilometre, up to ${DELIVERY.maxKm} km. The total is always shown before you pay.`,
+    answer: `It is our courier’s own rate for your delivery area, passed on exactly — we add nothing on top. It depends on the area and the parcel, so it varies between orders, and we deliver up to ${DELIVERY.maxKm} km. The exact amount is always shown before you pay.`,
   },
   {
     question: 'How do I pay?',

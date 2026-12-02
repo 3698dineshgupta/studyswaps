@@ -116,6 +116,9 @@ export const LIMITS = {
   identity: { name: 'identity', limit: 24, windowMs: 3_600_000 },
   telegramLink: { name: 'telegram-link', limit: 10, windowMs: 3_600_000 },
   telegramWebhook: { name: 'telegram-webhook', limit: 60, windowMs: 60_000 },
+  // Upaya pushes one event per status change. A busy day is a few hundred an hour, so this is generous
+  // for real traffic and still caps a stranger who finds the secret webhook path.
+  upayaWebhook: { name: 'upaya-webhook', limit: 300, windowMs: 60_000 },
   offer: { name: 'offer', limit: 20, windowMs: 3_600_000 },
   offerRespond: { name: 'offer-respond', limit: 40, windowMs: 3_600_000 },
   orderStatus: { name: 'order-status', limit: 60, windowMs: 60_000 },

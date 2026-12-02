@@ -5,7 +5,7 @@
 export type SecurityEvent =
   | 'rate_limited' | 'rate_limiter_error' | 'csrf_blocked' | 'auth_required' | 'forbidden' | 'admin_action'
   | 'payment_confirmed' | 'payment_rejected' | 'payment_oversold' | 'upload_rejected' | 'validation_rejected'
-  | 'withdrawal_requested' | 'suspicious_input' | 'internal_secret_rejected'
+  | 'withdrawal_requested' | 'suspicious_input' | 'internal_secret_rejected' | 'webhook_token_rejected'
 
 export function requestId(req?: Request): string {
   return req?.headers.get('x-request-id') ?? 'n/a'

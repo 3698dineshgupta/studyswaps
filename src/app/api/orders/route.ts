@@ -2,17 +2,26 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createServerClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { COMPLETED_STATUSES, ORDER_SELECT_MINE, shapeOrder } from '@/lib/orders';
+import { COMPLETED_STATUSES, ORDER_SELECT_MINE, isMissingColumn, shapeOrder, withoutCourierColumns } from '@/lib/orders';
 import { getFastUser } from '@/lib/auth/session';
 import { verifyPlace } from '@/lib/geo';
-import { getOrigin, quoteFor } from '@/lib/geoQuote';
+import { getOrigin, quoteWithUpaya } from '@/lib/geoQuote';
+import { estimateWeightKg } from '@/lib/upaya/service';
+import { centroidFor } from '@/lib/pricing';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
 import { TelegramService } from '@/lib/telegram/service';
 import { startEsewaPaymentForOrder } from '@/lib/esewa/initiate';
 
 const createOrderSchema = z.object({
   delivery: z.object({
-    place: z.object({ label: z.string().max(300), lat: z.number(), lon: z.number(), sig: z.string(), city: z.string().optional() }),
+    /**
+     * The Upaya area the buyer picked. This is what the parcel is addressed to, so it is required —
+     * and only the id is trusted: the destination it prices against is re-read server-side from our
+     * own area cache.
+     */
+    area_id: z.number().int().positive(),
+    /** Optional map pin: rider guidance, the distance we display, and the fallback price. */
+    place: z.object({ label: z.string().max(300), lat: z.number(), lon: z.number(), sig: z.string(), city: z.string().optional() }).optional(),
     address_line: z.string().trim().min(5).max(200),
     landmark: z.string().trim().min(3).max(150),
   }),
@@ -51,17 +60,23 @@ export async function GET(request: NextRequest) {
     const completedList = `(${COMPLETED_STATUSES.join(',')})`;
 
     // Read on the server (the database hides address columns from browsers); scoped to THIS buyer only
-    let query = createAdminClient()
-      .from('orders')
-      .select(ORDER_SELECT_MINE)
-      .eq('buyer.auth_user_id', user.id)
-      .order('created_at', { ascending: false })
-      .limit(50);
+    const admin = createAdminClient();
+    const run = (select: string) => {
+      let query = admin
+        .from('orders')
+        .select(select)
+        .eq('buyer.auth_user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(50);
+      if (tab === 'completed') query = query.in('status', COMPLETED_STATUSES);
+      else if (tab === 'ongoing') query = query.not('status', 'in', completedList);
+      return query;
+    };
 
-    if (tab === 'completed') query = query.in('status', COMPLETED_STATUSES);
-    else if (tab === 'ongoing') query = query.not('status', 'in', completedList);
-
-    const { data, error } = await query;
+    let { data, error } = await run(ORDER_SELECT_MINE);
+    // The courier columns need supabase/run-016-upaya-delivery.sql. Until it is applied, fall back to
+    // the select without them, so a pending migration cannot take the orders page down.
+    if (isMissingColumn(error)) ({ data, error } = await run(withoutCourierColumns(ORDER_SELECT_MINE)));
     if (error) throw error;
 
     return NextResponse.json({ orders: (data ?? []).map((o) => shapeOrder(o, 'buyer')) });
@@ -90,11 +105,23 @@ export async function POST(request: NextRequest) {
     }
     const input = parsed.data;
 
-    // The address must be one we handed out (signed), so coordinates — and therefore the fee — can't be edited
-    if (!verifyPlace(input.delivery.place)) {
-      return NextResponse.json({ error: 'Please choose your address from the search results' }, { status: 400 });
+    // A map pin is optional now that the Upaya area addresses the parcel — but a pin we did not sign
+    // is a tampered one, so it is refused rather than ignored.
+    if (input.delivery.place && !verifyPlace(input.delivery.place)) {
+      return NextResponse.json({ error: 'Please choose the map location from the search results' }, { status: 400 });
     }
     const place = input.delivery.place;
+
+    // The area must be one Upaya actually serves. Checked here as well as at quote time, because this
+    // is the request that creates a real parcel.
+    const { data: chosenArea } = await createAdminClient()
+      .from('upaya_areas')
+      .select('area_id, area_name, search_title, location_id, hub_name')
+      .eq('area_id', input.delivery.area_id)
+      .maybeSingle();
+    if (!chosenArea) {
+      return NextResponse.json({ error: 'That delivery area is no longer available. Please choose it again.' }, { status: 422 });
+    }
 
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const admin = createAdminClient();
@@ -159,11 +186,27 @@ export async function POST(request: NextRequest) {
     // Every amount is computed here, never taken from the browser
     const subtotal = lines.reduce((sum: number, l: any) => sum + Number(l.product.price) * l.quantity, 0);
     const origin = await getOrigin(admin, lines[0].product.id, lines[0].product.location);
-    const quote = quoteFor(subtotal, origin, place);
+
+    // Delivery is charged at Upaya's own rate for the chosen area, passed through exactly. Upaya
+    // prices by weight and listings do not record one, so it is estimated from the category.
+    const totalQty = lines.reduce((sum: number, l: any) => sum + Number(l.quantity ?? 1), 0) || 1;
+    const weightKg = estimateWeightKg(lines[0].product.category, totalQty);
+    // No pin: the distance shown (and the fallback price) is measured from the buyer's city centre.
+    const dest = place ?? centroidFor(lines[0].product.location);
+
+    const quote = await quoteWithUpaya(admin, {
+      subtotal,
+      origin,
+      dest,
+      areaId: chosenArea.area_id,
+      weightKg,
+    });
     if (!quote.ok) return NextResponse.json({ error: quote.error }, { status: 422 });
     const { pricing } = quote;
+    const rate = quote.rate;
 
-    const deliveryLabel = `${input.delivery.address_line}, ${place.label} (near ${input.delivery.landmark})`;
+    const areaLabel = String(chosenArea.search_title || chosenArea.area_name);
+    const deliveryLabel = `${input.delivery.address_line}, ${areaLabel} (near ${input.delivery.landmark})`;
 
     const { data: order, error: orderError } = await admin
       .from('orders')
@@ -176,14 +219,28 @@ export async function POST(request: NextRequest) {
         platform_fee: pricing.platformFee,
         total: pricing.total,
         delivery_method: 'LOCAL_DELIVERY',
+        // Which source priced this order. 'fallback' means Upaya was unreachable and our own distance
+        // formula quoted the buyer, so the fee may sit below what Upaya later bills us — ops can find
+        // every such order by this column.
+        delivery_rate_source: rate?.source ?? 'fallback',
+        delivery_rate_quoted: rate?.quoted ?? null,
         delivery_address: {
           type: 'home',
           contact: input.contact,
           address_line: input.delivery.address_line,
           landmark: input.delivery.landmark,
-          place: { label: place.label, lat: place.lat, lon: place.lon },
+          // The Upaya area this parcel is addressed to. Stored so dispatch needs no address matching.
+          area: {
+            area_id: chosenArea.area_id,
+            area_name: chosenArea.area_name,
+            search_title: chosenArea.search_title,
+            location_id: chosenArea.location_id,
+            hub_name: chosenArea.hub_name,
+          },
+          place: place ? { label: place.label, lat: place.lat, lon: place.lon } : null,
           distance_km: pricing.distanceKm,
           distance_estimated: origin.estimated,
+          delivery_rate: rate ? { source: rate.source, quoted: rate.quoted ?? null, weight_kg: weightKg, reason: rate.reason ?? null } : null,
           pricing: { commission: pricing.commission, seller_net: pricing.sellerNet },
         },
         meeting_location: deliveryLabel,

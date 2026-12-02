@@ -11,8 +11,9 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import { categoryMeta } from '@/components/marketplace/categoryMeta';
 import { CATEGORIES, PRODUCT_CONDITIONS } from '@/lib/constants';
-import type { PlaceSelection } from '@/lib/delivery';
+import type { AreaSelection, PlaceSelection } from '@/lib/delivery';
 import AddressSearch from '@/components/checkout/AddressSearch';
+import AreaPicker from '@/components/checkout/AreaPicker';
 import PhotoUploader, { uploadedCount, type PhotoItem } from '@/components/seller/PhotoUploader';
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
 import { commissionFor, SELLER_COMMISSION_RATE, WITHDRAWAL } from '@/lib/pricing';
@@ -24,8 +25,10 @@ const STEPS = ['Photos', 'Details', 'Price', 'Location', 'Preview', 'Publish'];
 interface FormState {
   category: string; title: string; description: string; condition: string; brand: string; model: string; year_purchased: string;
   price: string; original_price: string; negotiable: boolean; place: PlaceSelection | null; address_line: string; landmark: string;
+  /** The seller's Upaya pickup area, chosen from Upaya's own list. */
+  area: AreaSelection | null;
 }
-const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, place: null, address_line: '', landmark: '' };
+const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, place: null, address_line: '', landmark: '', area: null };
 
 const label = 'mb-1.5 block text-sm font-semibold text-ink-soft';
 const field = 'w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10';
@@ -90,7 +93,8 @@ export default function ListingForm() {
       if (form.original_price && Number(form.original_price) <= p) return 'Original price should be higher than your price';
     }
     if (s === 3) {
-      if (!form.place) return 'Search for where the item is and pick it from the list';
+      if (!form.area) return 'Choose the pickup area our courier collects from';
+      if (!form.place) return 'Pin where the item is on the map';
       if (form.address_line.trim().length < 5) return 'Enter the house / street details';
       if (form.landmark.trim().length < 3) return 'Add a landmark so our rider can find it';
     }
@@ -108,7 +112,7 @@ export default function ListingForm() {
         brand: form.brand, model: form.model, year_purchased: form.year_purchased, price: form.price, original_price: form.original_price,
         negotiable: form.negotiable, location: form.place?.label ?? '', preferred_meeting_point: '',
         photo_refs: photos.map((p) => p.ref).filter(Boolean),
-        pickup: form.place ? { place: form.place, address_line: form.address_line.trim(), landmark: form.landmark.trim() } : undefined,
+        pickup: form.place ? { place: form.place, address_line: form.address_line.trim(), landmark: form.landmark.trim(), ...(form.area ? { area_id: form.area.areaId } : {}) } : undefined,
       }));
       const res = await fetch('/api/products', { method: 'POST', body: fd });
       const json = await res.json().catch(() => ({}));
@@ -229,8 +233,9 @@ export default function ListingForm() {
             {/* 4 · Location */}
             {step === 3 && (
               <>
-                <div><h2 className="font-display text-2xl font-bold text-ink">Where is the item?</h2><p className="mt-1 text-sm text-ink-muted">Our rider collects it from this address after a sale — you and the buyer never meet. The buyer&apos;s delivery fee is based on the distance from here, so the exact spot matters.</p></div>
-                <AddressSearch label="Search the area" showMap value={form.place} onChange={(place) => set('place', place)} />
+                <div><h2 className="font-display text-2xl font-bold text-ink">Where is the item?</h2><p className="mt-1 text-sm text-ink-muted">Our rider collects it from this address after a sale — you and the buyer never meet. Our courier collects from the pickup area you choose, so pick the right one.</p></div>
+                <AreaPicker label="Pickup area" hint="These are the areas our courier collects from. Pick the one this item is in." value={form.area} onChange={(area) => set('area', area)} />
+                <AddressSearch label="Pin the exact spot" showMap value={form.place} onChange={(place) => set('place', place)} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div><label className={label} htmlFor="al">House / building & street</label><input id="al" className={field} placeholder="e.g. House 23, Ward 10" value={form.address_line} onChange={(e) => set('address_line', e.target.value)} /></div>
                   <div><label className={label} htmlFor="lm">Landmark</label><input id="lm" className={field} placeholder="e.g. Near the blue gate" value={form.landmark} onChange={(e) => set('landmark', e.target.value)} /></div>
@@ -251,7 +256,7 @@ export default function ListingForm() {
               <>
                 <div><h2 className="font-display text-2xl font-bold text-ink">Ready to publish?</h2><p className="mt-1 text-sm text-ink-muted">Moderators review new listings quickly, then it goes live.</p></div>
                 <dl className="divide-y divide-gray-100 rounded-2xl border border-gray-200 text-sm">
-                  {[['Title', form.title], ['Category', CATEGORIES.find((c) => c.slug === form.category)?.name], ['Condition', PRODUCT_CONDITIONS.find((c) => c.value === form.condition)?.label], ['Price', formatPrice(Number(form.price))], ['Location', form.place?.label ?? '—'], ['Photos', `${uploadedCount(photos)} / ${PHOTO_MAX}`]].map(([k, v]) => (
+                  {[['Title', form.title], ['Category', CATEGORIES.find((c) => c.slug === form.category)?.name], ['Condition', PRODUCT_CONDITIONS.find((c) => c.value === form.condition)?.label], ['Price', formatPrice(Number(form.price))], ['Pickup area', form.area?.searchTitle ?? '—'], ['Photos', `${uploadedCount(photos)} / ${PHOTO_MAX}`]].map(([k, v]) => (
                     <div key={k as string} className="flex justify-between gap-4 px-4 py-3"><dt className="text-ink-muted">{k}</dt><dd className="text-right font-semibold text-ink">{v}</dd></div>
                   ))}
                 </dl>

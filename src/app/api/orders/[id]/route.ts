@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
-import { ORDER_SELECT, shapeOrder } from '@/lib/orders';
+import { ORDER_SELECT, isMissingColumn, shapeOrder, withoutCourierColumns } from '@/lib/orders';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
 import { z } from 'zod';
@@ -25,7 +25,12 @@ export async function GET(
     // ONE query. The database hides address columns from browsers, so the server reads the order itself, and only
     // hands it over after checking the (locally verified) caller is the buyer or the seller of THIS order.
     const admin = createAdminClient();
-    const { data: order, error } = await admin.from('orders').select(ORDER_SELECT).eq('id', id).maybeSingle();
+    let { data: order, error } = await admin.from('orders').select(ORDER_SELECT).eq('id', id).maybeSingle();
+    // The courier columns need supabase/run-016-upaya-delivery.sql. Until it is applied, fall back to
+    // the select without them, so a pending migration cannot take the order page down.
+    if (isMissingColumn(error)) {
+      ({ data: order, error } = await admin.from('orders').select(withoutCourierColumns(ORDER_SELECT)).eq('id', id).maybeSingle());
+    }
 
     // Same answer for "doesn't exist" and "not yours" so order IDs can't be probed
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

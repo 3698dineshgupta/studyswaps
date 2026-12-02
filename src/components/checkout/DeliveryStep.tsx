@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, Home, Loader2, MapPin, Package, Route, ShieldCheck, Store } from 'lucide-react';
 import AddressSearch from './AddressSearch';
+import AreaPicker from './AreaPicker';
 import Input from '@/components/ui/Input';
 import { DELIVERY, PLATFORM_FEE, type OrderPricing } from '@/lib/pricing';
 import { EASE, SPRING } from '@/lib/motion';
@@ -14,6 +15,8 @@ export interface QuoteState {
   estimated: boolean;
   loading: boolean;
   error: string | null;
+  /** Which source priced this quote: Upaya's own rate, or our fallback formula. */
+  rateSource?: 'upaya' | 'fallback';
 }
 
 interface DeliveryStepProps {
@@ -56,32 +59,39 @@ function MediatorFlow() {
   );
 }
 
-function DeliveryQuote({ quote, hasPlace }: { quote: QuoteState; hasPlace: boolean }) {
+function DeliveryQuote({ quote, hasArea }: { quote: QuoteState; hasArea: boolean }) {
+  // 'upaya' = the courier quoted this exact price. 'fallback' = the courier was unreachable and our
+  // own distance formula priced it, which is worth being honest about on screen.
+  const byCourier = quote.rateSource === 'upaya';
+
   return (
     <div className="rounded-2xl border border-gray-200/70 bg-white p-4 shadow-soft" aria-live="polite">
       <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink"><Route className="h-4 w-4 text-green-600" /> Delivery fee</div>
 
       <AnimatePresence mode="wait" initial={false}>
-        {!hasPlace ? (
-          <motion.p key="none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-sm text-ink-muted">Pick your address above to see your exact delivery fee.</motion.p>
+        {!hasArea ? (
+          <motion.p key="none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-sm text-ink-muted">Choose your delivery area above to see your exact delivery fee.</motion.p>
         ) : quote.loading ? (
-          <motion.p key="load" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2 text-sm text-ink-muted"><Loader2 className="h-4 w-4 animate-spin" /> Calculating distance…</motion.p>
+          <motion.p key="load" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2 text-sm text-ink-muted"><Loader2 className="h-4 w-4 animate-spin" /> Getting the courier&apos;s price…</motion.p>
         ) : quote.error ? (
           <motion.p key="err" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-start gap-2 text-sm text-red-600"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {quote.error}</motion.p>
         ) : quote.pricing ? (
           <motion.div key="ok" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={SPRING.soft}>
             <div className="flex items-baseline justify-between">
-              <p className="text-sm text-ink-soft"><span className="font-semibold text-ink">{quote.pricing.distanceKm} km</span> from the seller{quote.estimated && <span className="text-ink-muted"> (approx.)</span>}</p>
+              <p className="text-sm text-ink-soft">
+                {byCourier ? 'Courier rate to your area' : 'Estimated for your area'}
+                {quote.pricing.distanceKm > 0 && <span className="text-ink-muted"> · {quote.pricing.distanceKm} km from the seller</span>}
+              </p>
               <p className="font-display text-2xl font-extrabold text-ink">{formatPrice(quote.pricing.deliveryFee)}</p>
             </div>
-            {quote.estimated && <p className="mt-1 text-xs text-ink-muted">This seller hasn&apos;t pinned an exact spot, so distance is measured from the centre of their city.</p>}
+            {!byCourier && <p className="mt-1 text-xs text-ink-muted">This is our standard estimate — the final fee for your area is confirmed when your order is placed.</p>}
           </motion.div>
         ) : null}
       </AnimatePresence>
 
       <ul className="mt-3 space-y-1 border-t border-gray-100 pt-3 text-xs text-ink-muted">
-        <li>• <b className="text-ink-soft">{formatPrice(DELIVERY.baseFee)}</b> flat for anywhere within {DELIVERY.baseKm} km</li>
-        <li>• Beyond {DELIVERY.baseKm} km: <b className="text-ink-soft">+{formatPrice(DELIVERY.perExtraKm)}</b> for every extra km (each started km counts)</li>
+        <li>• Delivery is charged at our courier&apos;s own rate for your area — we add nothing on top</li>
+        <li>• The rate depends on the area and the parcel&apos;s weight, so it varies between orders</li>
         <li>• Plus a flat <b className="text-ink-soft">{formatPrice(PLATFORM_FEE)}</b> platform fee on every order · we deliver up to {DELIVERY.maxKm} km</li>
       </ul>
     </div>
@@ -96,7 +106,17 @@ export default function DeliveryStep({ value, onChange, quote }: DeliveryStepPro
       <div className="space-y-4 rounded-2xl border border-gray-100 bg-gray-50/60 p-4 sm:p-5">
         <div className="flex items-center gap-2 text-sm font-semibold text-ink"><MapPin className="h-4 w-4 text-green-600" /> Where should we deliver?</div>
 
-        <AddressSearch showMap value={value.place} onChange={(place) => onChange({ place })} />
+        {/* Upaya's own area list decides where the parcel goes — see AreaPicker. */}
+        <AreaPicker value={value.area} onChange={(area) => onChange({ area })} />
+
+        {/* Optional map pin. It no longer addresses the parcel; it just helps the rider and gives us
+            the distance to show, plus the fallback price if Upaya's rate call fails. */}
+        <AddressSearch
+          label="Pin the exact spot (optional)"
+          showMap
+          value={value.place}
+          onChange={(place) => onChange({ place })}
+        />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Input
@@ -117,7 +137,7 @@ export default function DeliveryStep({ value, onChange, quote }: DeliveryStepPro
         <p className="text-xs text-ink-muted">A clear landmark helps our rider find you quickly. We&apos;ll call the number you gave in the first step if needed.</p>
       </div>
 
-      <DeliveryQuote quote={quote} hasPlace={!!value.place} />
+      <DeliveryQuote quote={quote} hasArea={!!value.area} />
     </div>
   );
 }

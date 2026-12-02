@@ -30,22 +30,29 @@ export default function CheckoutPage() {
 
   const patchDelivery = (patch: Partial<DeliverySelection>) => setDelivery((p) => ({ ...p, ...patch }));
 
-  // Price the cart as soon as an address is chosen (the server recomputes again when the order is placed)
+  // Price the cart as soon as the delivery AREA is chosen: that is what the courier quotes against.
+  // The optional map pin is sent too, but only affects the distance shown and the fallback price.
+  // (The server recomputes everything again when the order is placed — this quote is display only.)
+  const area = delivery.area;
   const place = delivery.place;
   useEffect(() => {
-    if (!place) { setQuote({ pricing: null, estimated: false, loading: false, error: null }); return; }
+    if (!area) { setQuote({ pricing: null, estimated: false, loading: false, error: null }); return; }
     let cancelled = false;
     setQuote((q) => ({ ...q, loading: true, error: null }));
-    fetch('/api/delivery/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ place }) })
+    fetch('/api/delivery/quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ areaId: area.areaId, ...(place ? { place } : {}) }),
+    })
       .then(async (res) => {
         const json = await res.json().catch(() => ({}));
         if (cancelled) return;
         if (!res.ok) setQuote({ pricing: null, estimated: false, loading: false, error: json.error || 'Could not calculate delivery' });
-        else setQuote({ pricing: json.pricing, estimated: !!json.estimated, loading: false, error: null });
+        else setQuote({ pricing: json.pricing, estimated: !!json.estimated, loading: false, error: null, rateSource: json.rateSource });
       })
       .catch(() => !cancelled && setQuote({ pricing: null, estimated: false, loading: false, error: 'Network error — please try again' }));
     return () => { cancelled = true; };
-  }, [place]);
+  }, [area, place]);
 
   const p = quote.pricing;
   const deliveryFee = p?.deliveryFee ?? 0;
@@ -67,7 +74,7 @@ export default function CheckoutPage() {
 
   const handlePlaceOrder = async () => {
     const problem = validateDelivery(delivery);
-    if (problem || !delivery.place) { toast.error(problem || 'Choose your address'); setStep(1); return; }
+    if (problem || !delivery.area) { toast.error(problem || 'Choose your delivery area'); setStep(1); return; }
 
     setLoading(true);
     try {
@@ -75,7 +82,12 @@ export default function CheckoutPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          delivery: { place: delivery.place, address_line: delivery.address_line.trim(), landmark: delivery.landmark.trim() },
+          delivery: {
+            area_id: delivery.area.areaId,
+            ...(delivery.place ? { place: delivery.place } : {}),
+            address_line: delivery.address_line.trim(),
+            landmark: delivery.landmark.trim(),
+          },
           payment_method: 'esewa',
           contact,
         }),
@@ -196,7 +208,9 @@ export default function CheckoutPage() {
               <div className="flex justify-between"><dt className="text-gray-500">Items ({items.length})</dt><dd><AnimatedNumber value={total} format={formatPrice} /></dd></div>
               <div className="flex justify-between">
                 <dt className="text-gray-500">Delivery{p && <span className="text-xs text-gray-400"> · {p.distanceKm} km</span>}</dt>
-                <dd>{p ? <AnimatedNumber value={deliveryFee} format={formatPrice} /> : <span className="text-xs text-gray-400">from {formatPrice(DELIVERY.baseFee)}</span>}</dd>
+                {/* No "from Rs. X" any more: the fee is the courier's rate for the chosen area, so we
+                    do not know it, and cannot promise a floor, until an area is picked. */}
+                <dd>{p ? <AnimatedNumber value={deliveryFee} format={formatPrice} /> : <span className="text-xs text-gray-400">pick your area</span>}</dd>
               </div>
               <div className="flex justify-between"><dt className="text-gray-500">Platform fee</dt><dd>{formatPrice(PLATFORM_FEE)}</dd></div>
               <div className="flex justify-between border-t pt-3 text-base font-bold">
@@ -204,7 +218,7 @@ export default function CheckoutPage() {
                 <dd className="text-green-600">{p ? <AnimatedNumber value={grandTotal} format={formatPrice} /> : <span>{formatPrice(total + PLATFORM_FEE)}<span className="text-xs font-normal text-gray-400"> + delivery</span></span>}</dd>
               </div>
             </dl>
-            <p className="mt-3 text-[11px] leading-relaxed text-gray-400">The platform fee is a flat {formatPrice(PLATFORM_FEE)} per order. Delivery is priced by distance from the seller.</p>
+            <p className="mt-3 text-[11px] leading-relaxed text-gray-400">The platform fee is a flat {formatPrice(PLATFORM_FEE)} per order. Delivery is charged at our courier&apos;s own rate for your area — we add nothing on top.</p>
           </aside>
         </div>
       </div>

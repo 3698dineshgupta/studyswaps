@@ -64,10 +64,22 @@ describe('HOW_FAQ', () => {
     const all = HOW_FAQ.map((f) => f.answer).join(' ')
     expect(all).toContain(COMMISSION_PCT)
     expect(all).toContain(formatPrice(PLATFORM_FEE))
-    expect(all).toContain(formatPrice(DELIVERY.baseFee))
-    expect(all).toContain(formatPrice(DELIVERY.perExtraKm))
     expect(all).toContain(formatPrice(WITHDRAWAL.minAmount))
     expect(all).toContain(WITHDRAWAL.processingText)
+    // Delivery is deliberately absent from this list: it is no longer a number we can state. See below.
+  })
+
+  it('does not promise a fixed delivery price, because we no longer set one', () => {
+    // Delivery is charged at the courier's own rate for the buyer's area, passed through exactly.
+    // Quoting "Rs 150 within 10 km" here would be advertising a price we do not control — the whole
+    // point of the change. The distance formula survives only as an outage fallback.
+    const faq = HOW_FAQ.find((f) => /how much does delivery cost/i.test(f.question))
+    expect(faq).toBeDefined()
+    expect(faq!.answer).not.toContain(formatPrice(DELIVERY.baseFee))
+    expect(faq!.answer).not.toContain(formatPrice(DELIVERY.perExtraKm))
+    expect(faq!.answer).toMatch(/courier/i)
+    // It should still tell people how far we go, which is our own promise rather than the courier's.
+    expect(faq!.answer).toContain(String(DELIVERY.maxKm))
   })
 
   it('links only to sections that exist on /policies', () => {

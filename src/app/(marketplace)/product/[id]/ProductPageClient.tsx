@@ -235,7 +235,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
               <motion.button type="button" whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }} onClick={onBuyNow} disabled={sold || isAdding} className="btn-primary h-12 flex-1 rounded-full text-sm font-bold shadow-[0_14px_30px_-12px_rgba(22,163,74,0.8)]"><Zap className="h-4 w-4" /> Buy Now</motion.button>
               {wishBtn(cn('flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 transition-colors', wished ? 'border-rose-300 bg-rose-50' : 'border-gray-200 bg-white text-gray-400 hover:border-rose-300 hover:text-rose-400'))}
             </div>
-            <p className="flex items-center gap-2 text-xs text-ink-muted"><CreditCard className="h-3.5 w-3.5 text-green-600" /> Secure payment via eSewa · Rs. {DELIVERY.baseFee} delivery within {DELIVERY.baseKm} km · Rs. {PLATFORM_FEE} platform fee</p>
+            <p className="flex items-center gap-2 text-xs text-ink-muted"><CreditCard className="h-3.5 w-3.5 text-green-600" /> Secure payment via eSewa · delivery at our courier’s rate for your area · Rs. {PLATFORM_FEE} platform fee</p>
           </motion.div>
 
           <motion.section variants={fadeUp} className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-soft" aria-labelledby="about-h">
@@ -267,7 +267,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
             <h2 id="loc-h" className="mb-3 font-display text-lg font-bold text-ink">Location &amp; delivery</h2>
             <div className="space-y-3">
               <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-700"><MapPin className="h-[18px] w-[18px]" /></span><div><p className="text-sm font-semibold text-ink">{(product.location || 'Nepal').split(',').slice(0, 3).join(',').trim()}</p><p className="text-xs text-ink-muted">Where the item is. The exact address stays private.</p></div></div>
-              <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><Truck className="h-[18px] w-[18px]" /></span><div><p className="text-sm font-semibold text-ink">Delivered to your address</p><p className="text-xs text-ink-muted">{formatPrice(DELIVERY.baseFee)} within {DELIVERY.baseKm} km, +{formatPrice(DELIVERY.perExtraKm)} per extra km. No meet-ups — we collect and deliver.</p></div></div>
+              <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><Truck className="h-[18px] w-[18px]" /></span><div><p className="text-sm font-semibold text-ink">Delivered to your address</p><p className="text-xs text-ink-muted">Charged at our courier’s own rate for your area, shown before you pay. No meet-ups — we collect and deliver.</p></div></div>
             </div>
           </motion.section>
 
