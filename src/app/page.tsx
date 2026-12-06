@@ -5,20 +5,17 @@ import { cityBySlug, cityOrFilter } from '@/lib/cities';
 import Header from '@/components/layout/Header';
 import MobileNav from '@/components/layout/MobileNav';
 import SiteFooter from '@/components/layout/SiteFooter';
-import ProductGrid from '@/components/marketplace/ProductGrid';
 import type { CardProduct } from '@/components/marketplace/ProductCard';
-import Hero from '@/components/hero/Hero';
-import CategoriesSection from '@/components/home/CategoriesSection';
-import NearYouSection from '@/components/home/NearYouSection';
-import SectionHeading from '@/components/home/SectionHeading';
+import DeliveryBar from '@/components/app/DeliveryBar';
+import { CategoryRail, ItemRail, RailHeading } from '@/components/app/Rails';
+import ItemCard from '@/components/app/ItemCard';
 import SellCta from '@/components/home/SellCta';
 import TrustSection from '@/components/home/TrustSection';
-import { APP_NAME } from '@/lib/constants';
+import { APP_NAME, CATEGORIES } from '@/lib/constants';
 import { DEFAULT_SHARE_IMAGE, HOME_TITLE, SITE_DESCRIPTION } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/jsonld';
 
-// `absolute` skips the layout's "%s | StudySwaps" template, which would print the brand twice
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
   description: SITE_DESCRIPTION,
@@ -29,28 +26,39 @@ export const metadata: Metadata = {
 // Listings change often and depend on RLS/session; never cache this page
 export const dynamic = 'force-dynamic';
 
+/** A rail is only worth its heading if it has enough to scroll. */
+const MIN_RAIL = 3;
+
 export default async function HomePage() {
   const supabase = await createClient();
   // Kathmandu and Butwal shoppers each see their own city's listings
   const city = await resolveCityForUser(supabase);
+  const place = cityBySlug(city);
 
+  /**
+   * One query, many rails.
+   *
+   * The shop is built from groupings of the same pool rather than a query per rail: a second-hand
+   * marketplace in two cities does not have the volume to justify six round trips, and slicing in
+   * memory keeps every rail consistent with the others.
+   */
   let latest = supabase
-      .from('products')
-      .select(`
+    .from('products')
+    .select(`
         id, title, price, original_price, condition, location, is_negotiable, quantity, created_at,
         profiles!products_seller_id_fkey(full_name, verification_status, profile_photo),
         product_images(storage_path, is_primary),
         categories(name, slug)
       `)
-      .eq('status', 'ACTIVE')
-      .order('created_at', { ascending: false })
-      .limit(12);
+    .eq('status', 'ACTIVE')
+    .order('created_at', { ascending: false })
+    .limit(80);
   let slugs = supabase.from('products').select('categories(slug)').eq('status', 'ACTIVE').limit(1000);
   if (city) { latest = latest.or(cityOrFilter(city)); slugs = slugs.or(cityOrFilter(city)); }
   const [{ data: listings }, { data: catRows }] = await Promise.all([latest, slugs]);
 
   /* eslint-disable @typescript-eslint/no-explicit-any */
-  const products: CardProduct[] = ((listings ?? []) as any[]).map((p) => ({
+  const all: CardProduct[] = ((listings ?? []) as any[]).map((p) => ({
     ...p,
     images: p.product_images,
     seller: p.profiles,
@@ -60,27 +68,101 @@ export default async function HomePage() {
   const counts: Record<string, number> = {};
   for (const r of (catRows ?? []) as any[]) { const slug = r.categories?.slug; if (slug) counts[slug] = (counts[slug] ?? 0) + 1; }
 
+  const inCategory = (slug: string) => all.filter((p) => (p.category ?? (p as any).categories)?.slug === slug);
+
+  // Rails, in the order a student actually shops: what is new, what is cheap, then by subject.
+  const budget = all.filter((p) => Number(p.price) <= 500);
+  const deals = all.filter((p) => Number(p.original_price ?? 0) > Number(p.price));
+  // The two biggest categories get their own rail; the rest stay in the category strip.
+  const featured = [...CATEGORIES]
+    .map((c) => ({ ...c, items: inCategory(c.slug) }))
+    .filter((c) => c.items.length >= MIN_RAIL)
+    .sort((a, b) => b.items.length - a.items.length)
+    .slice(0, 3);
+
+  const empty = all.length === 0;
+
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
       <Header />
-      <main className="pb-24 lg:pb-0">
-        {/* Hero — animated orbiting-marketplace scene (see components/hero) */}
-        <Hero />
 
-        <CategoriesSection counts={counts} />
+      <DeliveryBar />
 
-        <section aria-labelledby="fresh-heading" className="page-container py-6 sm:py-10">
-          <SectionHeading eyebrow={cityBySlug(city) ? `Just listed in ${cityBySlug(city)!.name}` : 'Just listed'} title="Fresh on the marketplace" text="New finds from verified students, updated all day." action={{ label: 'View all', href: '/browse' }} />
-          <span id="fresh-heading" className="sr-only">Latest listings</span>
-          <ProductGrid products={products.slice(0, 10)} onView emptyMessage={cityBySlug(city) ? `No listings in ${cityBySlug(city)!.name} yet — be the first to sell something here!` : undefined} />
-        </section>
+      <main className="min-h-[60vh] bg-canvas pb-24 lg:pb-0">
+        <div className="page-container">
+          <section className="py-4" aria-label="Browse by category">
+            <CategoryRail counts={counts} />
+          </section>
 
-        <NearYouSection products={products} />
+          {empty ? (
+            // An empty shop is an invitation, not an apology.
+            <section className="rounded-2xl border border-black/5 bg-paper px-5 py-12 text-center">
+              <h2 className="app-title text-xl text-ink">
+                Nothing listed in {place?.name ?? 'your city'} yet
+              </h2>
+              <p className="mx-auto mt-2 max-w-sm text-sm text-ink-soft">
+                Be the first. List a textbook you have finished with and a student nearby gets it tomorrow.
+              </p>
+              <a href="/sell" className="btn-primary mt-5 inline-flex px-5 py-2.5">List an item</a>
+            </section>
+          ) : (
+            <>
+              <ItemRail
+                priority
+                eyebrow={place ? `Just listed in ${place.name}` : 'Just listed'}
+                title="Fresh finds"
+                href="/browse"
+                count={all.length}
+                products={all.slice(0, 14)}
+              />
+
+              {deals.length >= MIN_RAIL && (
+                <ItemRail
+                  eyebrow="Below what the seller paid"
+                  title="Price drops"
+                  href="/browse"
+                  products={deals.slice(0, 14)}
+                />
+              )}
+
+              {budget.length >= MIN_RAIL && (
+                <ItemRail
+                  eyebrow="Rs 500 and under"
+                  title="Student budget"
+                  href="/browse"
+                  products={budget.slice(0, 14)}
+                />
+              )}
+
+              {featured.map((c) => (
+                <ItemRail
+                  key={c.slug}
+                  eyebrow={`${counts[c.slug] ?? c.items.length} listed`}
+                  title={c.name}
+                  href={`/browse?category=${c.slug}`}
+                  products={c.items.slice(0, 14)}
+                />
+              ))}
+
+              {/* The grid at the bottom is the "and everything else" drawer, after the curated rails. */}
+              {all.length > 14 && (
+                <section className="py-4">
+                  <RailHeading eyebrow="Everything available" title={`All in ${place?.name ?? 'your area'}`} href="/browse" count={all.length} />
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                    {all.slice(0, 20).map((p) => (
+                      <ItemCard key={`grid-${p.id}`} product={p} className="w-full" />
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
+          )}
+        </div>
+
         <SellCta />
         <TrustSection />
-
         <SiteFooter />
       </main>
       <MobileNav />

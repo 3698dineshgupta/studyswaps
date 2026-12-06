@@ -30,6 +30,31 @@ const config: Config = {
           'green-dark': '#166534',
           'green-light': '#dcfce7',
         },
+
+        /**
+         * App shell palette — the quick-commerce surfaces (delivery bar, rails, item cards).
+         *
+         * Deep forest rather than the near-black every premium app reaches for, because the green is
+         * StudySwaps' own and every competitor in this market is purple or yellow. Lime is reserved:
+         * prices, the add control, and the live ETA pulse. Nothing else may use it, which is what
+         * makes a price readable at a glance down a scrolling rail.
+         */
+        forest: {
+          DEFAULT: '#0B2B1F',
+          700: '#123E2D',
+          600: '#1A5440',
+          300: '#7FA893',
+        },
+        /** Warm card surface. Slightly off-white so photographed goods do not glare against it. */
+        paper: '#FFFDF7',
+        lime: {
+          DEFAULT: '#B6F24A',
+          600: '#8FD421',
+          dark: '#2F4A09',
+        },
+        sage: '#5E7A6B',
+        /** Scarcity only: last one, reserved, just sold. Never decoration. */
+        ember: '#FF6B35',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
