@@ -17,20 +17,25 @@ import type { AreaSelection } from '@/lib/delivery';
  * full string stays underneath for disambiguation. Names without that shape ("Baneshwor shantinagar")
  * are shown as they are, with no second line.
  */
-export function splitAreaLabel(searchTitle: string, areaName: string): { primary: string; secondary: string | null } {
+export function splitAreaLabel(searchTitle: string, areaName: string, hubName?: string): { primary: string; secondary: string | null } {
   const full = (searchTitle || areaName || '').trim()
   const parts = full.split('-').map((p) => p.trim()).filter(Boolean)
 
-  if (parts.length >= 3) {
-    // Everything between the leading city and the trailing district.
-    const middle = parts.slice(1, -1).join(' - ')
-    if (middle) return { primary: middle, secondary: full }
-  }
-  if (parts.length === 2) return { primary: parts[1], secondary: full }
+  const label = (primary: string, secondary: string | null) => ({
+    primary,
+    // Never repeat the headline underneath it.
+    secondary: secondary && secondary.toLowerCase() !== primary.toLowerCase() ? secondary : null,
+  })
 
-  // No structure to exploit: one line only, rather than the same text repeated.
-  const primary = full || areaName
-  return { primary, secondary: areaName && areaName !== primary ? areaName : null }
+  if (parts.length >= 3) {
+    const middle = parts.slice(1, -1).join(' - ')
+    if (middle) return label(middle, full)
+  }
+  if (parts.length === 2) return label(parts[1], full)
+
+  // No structure to exploit. Several distinct areas share a bare name like "Milanchowk", so fall back
+  // to the hub to tell them apart — otherwise the list shows the same word several times over.
+  return label(full || areaName, hubName?.trim() || null)
 }
 
 interface AreaPickerProps {
@@ -194,7 +199,7 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
               </li>
             ) : (
               results.map((a, i) => {
-                const { primary, secondary } = splitAreaLabel(a.searchTitle, a.areaName)
+                const { primary, secondary } = splitAreaLabel(a.searchTitle, a.areaName, a.hubName)
                 return (
                   <li key={a.areaId} role="option" aria-selected={i === active}>
                     <button

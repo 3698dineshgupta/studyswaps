@@ -306,22 +306,95 @@ export async function resolveArea(
   return matchArea(text, candidates)
 }
 
-/** Area search for the admin UI — the list an operator picks from when a match was not confident. */
-export async function searchAreas(admin: SupabaseClient, query: string, limit = 20): Promise<AreaCandidate[]> {
+/**
+ * The distinctive part of an Upaya area name.
+ *
+ * Production names areas "City-Area-District" — "Kathmandu-New Baneshwore Chowk-Kathmandu" — so the
+ * middle segment is the neighbourhood and the outer two are the city, which every area in that hub
+ * repeats. Searching has to weigh the middle part far more heavily, or typing "butwal" returns all
+ * 272 Butwal areas tied on the hub name and the list looks random.
+ *
+ * (AreaPicker has its own copy for display. Deliberate: this module reaches the database and must not
+ * be pulled into a client bundle.)
+ */
+export function areaPrimaryName(area: { searchTitle?: string; areaName?: string }): string {
+  const full = (area.searchTitle || area.areaName || '').trim()
+  const parts = full.split('-').map((p) => p.trim()).filter(Boolean)
+  if (parts.length >= 3) return parts.slice(1, -1).join(' - ') || full
+  if (parts.length === 2) return parts[1]
+  return full
+}
+
+/**
+ * Rank areas for a typed query.
+ *
+ * Weighted so a match in the area's own name always beats a match in the city or hub that every one
+ * of its neighbours shares, and a prefix beats a mid-word hit. Without that, the first suggestion for
+ * "butwal" is whichever Butwal area happens to sort first alphabetically.
+ */
+export function rankAreas(query: string, candidates: AreaCandidate[], limit = 20): AreaCandidate[] {
   const q = normalizeText(query)
   if (q.length < 2) return []
-  const candidates = await loadAreaCandidates(admin)
   const tokens = tokenize(query)
+
   return candidates
     .map((c) => {
-      const haystack = normalizeText(`${c.searchTitle} ${c.areaName} ${c.locationName} ${c.hubName}`)
+      const primary = normalizeText(areaPrimaryName(c))
+      const full = normalizeText(`${c.searchTitle} ${c.areaName}`)
+      const wider = normalizeText(`${c.locationName} ${c.hubName}`)
+
       let score = 0
-      if (haystack.includes(q)) score += 2
-      score += tokens.filter((t) => haystack.includes(t)).length
-      return { c, score }
+      // The area's own name: what the person is actually typing.
+      if (primary.startsWith(q)) score += 100
+      else if (primary.split(' ').some((w) => w.startsWith(q))) score += 70
+      else if (primary.includes(q)) score += 50
+      else if (tokens.length && tokens.every((t) => primary.includes(t))) score += 35
+
+      // The full title, which also carries the city.
+      if (!score && full.includes(q)) score += 12
+      score += tokens.filter((t) => full.includes(t)).length * 3
+
+      // City or hub only: enough to stay in the list, never enough to lead it.
+      if (!score && (wider.includes(q) || tokens.some((t) => wider.includes(t)))) score += 1
+
+      return { c, score, len: primary.length }
     })
     .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score || a.c.areaName.localeCompare(b.c.areaName))
+    // Shorter names first on a tie: "Thamel" before "Thamel Marg Extension".
+    .sort((a, b) => b.score - a.score || a.len - b.len || a.c.areaName.localeCompare(b.c.areaName))
     .slice(0, limit)
     .map((r) => r.c)
+}
+
+/** Area search for the pickers and the admin tools. */
+export async function searchAreas(admin: SupabaseClient, query: string, limit = 20): Promise<AreaCandidate[]> {
+  if (normalizeText(query).length < 2) return []
+  return rankAreas(query, await loadAreaCandidates(admin), limit)
+}
+
+/**
+ * The same search, restricted to one launch city.
+ *
+ * The city filter has to run BEFORE the limit. Filtering a top-20 afterwards leaves a Butwal buyer
+ * with a handful of results, or none, whenever the nationwide leaders happen to sit elsewhere.
+ */
+export async function searchAreasInCity(
+  admin: SupabaseClient,
+  query: string,
+  keywords: string[] | null,
+  limit = 20,
+): Promise<{ areas: AreaCandidate[]; filtered: boolean }> {
+  if (normalizeText(query).length < 2) return { areas: [], filtered: false }
+  const all = await loadAreaCandidates(admin)
+
+  if (keywords?.length) {
+    const inCity = all.filter((a) => {
+      const text = `${a.hubName} ${a.locationName} ${a.searchTitle}`.toLowerCase()
+      return keywords.some((k) => text.includes(k))
+    })
+    const ranked = rankAreas(query, inCity, limit)
+    // Only fall back to the whole country when the city genuinely has nothing to offer.
+    if (ranked.length) return { areas: ranked, filtered: true }
+  }
+  return { areas: rankAreas(query, all, limit), filtered: false }
 }

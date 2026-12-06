@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getFastUser } from '@/lib/auth/session';
-import { searchAreas } from '@/lib/upaya/areas';
+import { searchAreasInCity } from '@/lib/upaya/areas';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
 import { cityBySlug, isCitySlug } from '@/lib/cities';
 
@@ -34,31 +34,26 @@ export async function GET(request: NextRequest) {
     if (q.length < 2) return NextResponse.json({ areas: [] });
 
     const admin = createAdminClient();
-    const found = await searchAreas(admin, q, 40);
 
     // Narrow to the city the visitor is browsing, when they are in one of our launch cities. Upaya
     // serves the whole country; we only operate in Kathmandu and Butwal, so offering a Pokhara area
     // here would let someone order a delivery we have no way to collect for.
+    //
+    // The narrowing happens inside the search, before the result limit — filtering a top-20 after the
+    // fact leaves a Butwal buyer with almost nothing whenever the nationwide leaders sit elsewhere.
     const citySlug = sp.get('city');
     const city = isCitySlug(citySlug) ? cityBySlug(citySlug) : null;
-    const inCity = city
-      ? found.filter((a) => {
-          const text = `${a.hubName} ${a.locationName} ${a.searchTitle}`.toLowerCase();
-          return city.keywords.some((k) => text.includes(k));
-        })
-      : found;
+    const { areas: found, filtered } = await searchAreasInCity(admin, q, city?.keywords ?? null, 20);
 
-    // Fall back to the unfiltered list rather than showing nothing: a buyer whose area sits just
-    // outside our keyword list should still be able to find it.
-    const areas = (inCity.length ? inCity : found).slice(0, 20).map((a) => ({
+    const areas = found.map((a) => ({
       areaId: a.areaId,
       areaName: a.areaName,
-      // What the picker shows, e.g. "New Baneshwor, Kathmandu".
+      // Upaya's own "City-Area-District" string; AreaPicker splits it for display.
       searchTitle: a.searchTitle || `${a.areaName}, ${a.hubName}`,
       hubName: a.hubName,
     }));
 
-    return NextResponse.json({ areas, filteredToCity: city ? inCity.length > 0 : false });
+    return NextResponse.json({ areas, filteredToCity: filtered });
   } catch (err) {
     console.error('[API] delivery areas error:', err instanceof Error ? err.message : 'unknown');
     return NextResponse.json({ error: 'Could not load delivery areas' }, { status: 500 });
