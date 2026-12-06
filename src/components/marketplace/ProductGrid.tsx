@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { ProductCard, type CardProduct } from './ProductCard'
+import { type CardProduct } from './ProductCard'
+import ItemCard from '@/components/app/ItemCard'
 import EmptyState from '@/components/ui/EmptyState'
 import { ProductGridSkeleton } from '@/components/ui/Skeleton'
 import { fadeUp, stagger, VIEWPORT } from '@/lib/motion'
@@ -37,7 +38,7 @@ export function ProductGrid({ products, loading, emptyMessage, priorityCount = 4
     <motion.div className={className ?? GRID} variants={stagger(0.045)} {...(onView ? { initial: "hidden", whileInView: "show", viewport: VIEWPORT } : { initial: false, animate: "show" })}>
       {products.map((product, i) => (
         <motion.div key={product.id} variants={fadeUp} className="h-full">
-          <ProductCard product={product} priority={i < priorityCount} />
+          <ItemCard product={product} priority={i < priorityCount} className="w-full" />
         </motion.div>
       ))}
     </motion.div>
