@@ -11,8 +11,7 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import { categoryMeta } from '@/components/marketplace/categoryMeta';
 import { CATEGORIES, PRODUCT_CONDITIONS } from '@/lib/constants';
-import type { AreaSelection, PlaceSelection } from '@/lib/delivery';
-import AddressSearch from '@/components/checkout/AddressSearch';
+import type { AreaSelection } from '@/lib/delivery';
 import AreaPicker from '@/components/checkout/AreaPicker';
 import PhotoUploader, { uploadedCount, type PhotoItem } from '@/components/seller/PhotoUploader';
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
@@ -24,11 +23,11 @@ const STEPS = ['Photos', 'Details', 'Price', 'Location', 'Preview', 'Publish'];
 
 interface FormState {
   category: string; title: string; description: string; condition: string; brand: string; model: string; year_purchased: string;
-  price: string; original_price: string; negotiable: boolean; place: PlaceSelection | null; address_line: string; landmark: string;
+  price: string; original_price: string; negotiable: boolean; address_line: string; landmark: string;
   /** The seller's Upaya pickup area, chosen from Upaya's own list. */
   area: AreaSelection | null;
 }
-const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, place: null, address_line: '', landmark: '', area: null };
+const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, address_line: '', landmark: '', area: null };
 
 const label = 'mb-1.5 block text-sm font-semibold text-ink-soft';
 const field = 'w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10';
@@ -94,7 +93,6 @@ export default function ListingForm() {
     }
     if (s === 3) {
       if (!form.area) return 'Choose the pickup area our courier collects from';
-      if (!form.place) return 'Pin where the item is on the map';
       if (form.address_line.trim().length < 5) return 'Enter the house / street details';
       if (form.landmark.trim().length < 3) return 'Add a landmark so our rider can find it';
     }
@@ -110,9 +108,9 @@ export default function ListingForm() {
       fd.append('data', JSON.stringify({
         category: form.category, title: form.title, description: form.description, condition: form.condition,
         brand: form.brand, model: form.model, year_purchased: form.year_purchased, price: form.price, original_price: form.original_price,
-        negotiable: form.negotiable, location: form.place?.label ?? '', preferred_meeting_point: '',
+        negotiable: form.negotiable, location: form.area?.searchTitle ?? '', preferred_meeting_point: '',
         photo_refs: photos.map((p) => p.ref).filter(Boolean),
-        pickup: form.place ? { place: form.place, address_line: form.address_line.trim(), landmark: form.landmark.trim(), ...(form.area ? { area_id: form.area.areaId } : {}) } : undefined,
+        pickup: form.area ? { area_id: form.area.areaId, address_line: form.address_line.trim(), landmark: form.landmark.trim() } : undefined,
       }));
       const res = await fetch('/api/products', { method: 'POST', body: fd });
       const json = await res.json().catch(() => ({}));
@@ -132,7 +130,7 @@ export default function ListingForm() {
     price: Number(form.price) || 0,
     original_price: form.original_price ? Number(form.original_price) : null,
     condition: form.condition,
-    location: form.place?.label ?? 'Your location',
+    location: form.area?.searchTitle ?? 'Your location',
     created_at: new Date().toISOString(),
     images: previews.map((u, i) => ({ storage_path: u, is_primary: i === 0 })),
     category: CATEGORIES.find((c) => c.slug === form.category) ? { name: CATEGORIES.find((c) => c.slug === form.category)!.name, slug: form.category } : null,
@@ -235,7 +233,6 @@ export default function ListingForm() {
               <>
                 <div><h2 className="font-display text-2xl font-bold text-ink">Where is the item?</h2><p className="mt-1 text-sm text-ink-muted">Our rider collects it from this address after a sale — you and the buyer never meet. Our courier collects from the pickup area you choose, so pick the right one.</p></div>
                 <AreaPicker label="Pickup area" hint="These are the areas our courier collects from. Pick the one this item is in." value={form.area} onChange={(area) => set('area', area)} />
-                <AddressSearch label="Pin the exact spot" showMap value={form.place} onChange={(place) => set('place', place)} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div><label className={label} htmlFor="al">House / building & street</label><input id="al" className={field} placeholder="e.g. House 23, Ward 10" value={form.address_line} onChange={(e) => set('address_line', e.target.value)} /></div>
                   <div><label className={label} htmlFor="lm">Landmark</label><input id="lm" className={field} placeholder="e.g. Near the blue gate" value={form.landmark} onChange={(e) => set('landmark', e.target.value)} /></div>

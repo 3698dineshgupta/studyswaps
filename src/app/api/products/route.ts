@@ -7,6 +7,7 @@ import { isCloudinaryConfigured, isOwnCloudinaryProductUrl, uploadImageToCloudin
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
 import { verifyPlace } from '@/lib/geo';
 import { cityFromText, cityOfPoint, cityOrFilter, isCitySlug, withCityName } from '@/lib/cities';
+import { centroidFor } from '@/lib/pricing';
 import { resolveCityForUser } from '@/lib/city';
 import { z } from 'zod';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
@@ -34,17 +35,18 @@ const listingSchema = z.object({
   negotiable: z.boolean().default(false),
   location: z.string().max(200).optional(),
   preferred_meeting_point: z.string().max(200).optional(),
-  // Where the item is collected from (an address from our search, signed by the server)
+  /**
+   * Where the item is collected from.
+   *
+   * `area_id` is the seller's chosen Upaya pickup area and is the real address — it is what a parcel
+   * is routed by. `place` is the old signed map point: still accepted so older clients keep working,
+   * but no longer collected by the listing form and no longer required.
+   */
   pickup: z.object({
-    place: z.object({ label: z.string().max(300), lat: z.number(), lon: z.number(), sig: z.string(), city: z.string().optional() }),
+    area_id: z.number().int().positive(),
+    place: z.object({ label: z.string().max(300), lat: z.number(), lon: z.number(), sig: z.string(), city: z.string().optional() }).optional(),
     address_line: z.string().trim().min(5).max(200),
     landmark: z.string().trim().min(3).max(150),
-    /**
-     * The seller's Upaya pickup area, chosen from Upaya's own list. Stored so a parcel collected from
-     * their door needs no address matching either. Optional for now: listings created before this
-     * existed have none, and bookDelivery still falls back to the matcher for those.
-     */
-    area_id: z.number().int().positive().optional(),
   }).optional(),
 });
 
@@ -153,11 +155,34 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Choose a valid category' }, { status: 400 });
     }
 
-    const pickup = data.pickup && verifyPlace(data.pickup.place) ? data.pickup : null;
-    // Listings must be inside a launch city; the location text always carries that city's name (used for city filtering)
-    const listingCity = pickup ? cityOfPoint(pickup.place.lat, pickup.place.lon) : cityFromText(data.location);
-    if (!listingCity) return NextResponse.json({ error: 'We currently serve Kathmandu and Butwal. Please choose a location inside one of them.' }, { status: 400 });
-    const listingLocation = withCityName(pickup?.place.label ?? data.location ?? '', listingCity);
+    // A map point is optional now, but one we did not sign is tampered with — drop it rather than trust it.
+    const pickup = data.pickup && (!data.pickup.place || verifyPlace(data.pickup.place)) ? data.pickup : null;
+
+    /**
+     * The seller's Upaya pickup area, resolved from our own cache. Only the id comes from the browser;
+     * everything the listing is placed by is read back here, so it cannot be substituted.
+     */
+    const { data: pickupArea } = pickup?.area_id
+      ? await admin.from('upaya_areas').select('area_id, area_name, search_title, location_id, hub_name').eq('area_id', pickup.area_id).maybeSingle()
+      : { data: null };
+    if (pickup?.area_id && !pickupArea) {
+      return NextResponse.json({ error: 'That pickup area is no longer available. Please choose it again.' }, { status: 422 });
+    }
+
+    /**
+     * Which launch city the listing belongs to, used for city filtering across the marketplace.
+     *
+     * The chosen area decides it now: its name carries the city ("Kathmandu-New Baneshwore Chowk-
+     * Kathmandu", "Butwal-Belbaas-Rupandehi"). The map point is only consulted for older clients that
+     * still send one, and the free-text location last of all.
+     */
+    const areaText = pickupArea ? `${pickupArea.search_title ?? ''} ${pickupArea.hub_name ?? ''}` : '';
+    const listingCity =
+      cityFromText(areaText) ??
+      (pickup?.place ? cityOfPoint(pickup.place.lat, pickup.place.lon) : null) ??
+      cityFromText(data.location);
+    if (!listingCity) return NextResponse.json({ error: 'We currently serve Kathmandu and Butwal. Please choose a pickup area inside one of them.' }, { status: 400 });
+    const listingLocation = withCityName(pickupArea?.search_title ?? pickup?.place?.label ?? data.location ?? '', listingCity);
     const { data: product, error: productError } = await admin.from('products').insert({
         seller_id: profile.id,
         category_id: category.id,
@@ -179,17 +204,17 @@ export async function POST(request: NextRequest) {
     if (productError || !product) throw productError;
 
     if (pickup) {
-      // Resolve the chosen Upaya area server-side: the browser supplies only the id, and the location
-      // it maps to is read from our own cache so it cannot be substituted.
-      const { data: pickupArea } = pickup.area_id
-        ? await admin.from('upaya_areas').select('area_id, location_id').eq('area_id', pickup.area_id).maybeSingle()
-        : { data: null };
-
+      /**
+       * Coordinates are optional now that the area addresses the parcel. Where they are absent we
+       * store the centre of the listing's city, because other things still read them: "near you",
+       * map display, and the straight-line distance behind the fallback delivery price.
+       */
+      const point = pickup.place ?? centroidFor(listingLocation);
       const { error: pickupError } = await admin.from('product_pickups').insert({
         product_id: product.id,
-        latitude: pickup.place.lat,
-        longitude: pickup.place.lon,
-        address: pickup.address_line + ', ' + pickup.place.label,
+        latitude: pickup.place ? pickup.place.lat : point.lat,
+        longitude: pickup.place ? pickup.place.lon : point.lon,
+        address: [pickup.address_line, pickupArea?.search_title ?? pickup.place?.label].filter(Boolean).join(', '),
         landmark: pickup.landmark,
         ...(pickupArea ? { upaya_area_id: pickupArea.area_id, upaya_location_id: pickupArea.location_id } : {}),
       });

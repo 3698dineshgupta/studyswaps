@@ -34,7 +34,6 @@ export default function CheckoutPage() {
   // The optional map pin is sent too, but only affects the distance shown and the fallback price.
   // (The server recomputes everything again when the order is placed — this quote is display only.)
   const area = delivery.area;
-  const place = delivery.place;
   useEffect(() => {
     if (!area) { setQuote({ pricing: null, estimated: false, loading: false, error: null }); return; }
     let cancelled = false;
@@ -42,7 +41,7 @@ export default function CheckoutPage() {
     fetch('/api/delivery/quote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ areaId: area.areaId, ...(place ? { place } : {}) }),
+      body: JSON.stringify({ areaId: area.areaId }),
     })
       .then(async (res) => {
         const json = await res.json().catch(() => ({}));
@@ -52,7 +51,7 @@ export default function CheckoutPage() {
       })
       .catch(() => !cancelled && setQuote({ pricing: null, estimated: false, loading: false, error: 'Network error — please try again' }));
     return () => { cancelled = true; };
-  }, [area, place]);
+  }, [area]);
 
   const p = quote.pricing;
   const deliveryFee = p?.deliveryFee ?? 0;
@@ -84,7 +83,6 @@ export default function CheckoutPage() {
         body: JSON.stringify({
           delivery: {
             area_id: delivery.area.areaId,
-            ...(delivery.place ? { place: delivery.place } : {}),
             address_line: delivery.address_line.trim(),
             landmark: delivery.landmark.trim(),
           },

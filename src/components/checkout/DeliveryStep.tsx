@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, Home, Loader2, MapPin, Package, Route, ShieldCheck, Store } from 'lucide-react';
-import AddressSearch from './AddressSearch';
 import AreaPicker from './AreaPicker';
 import Input from '@/components/ui/Input';
 import { DELIVERY, PLATFORM_FEE, type OrderPricing } from '@/lib/pricing';
@@ -106,17 +105,11 @@ export default function DeliveryStep({ value, onChange, quote }: DeliveryStepPro
       <div className="space-y-4 rounded-2xl border border-gray-100 bg-gray-50/60 p-4 sm:p-5">
         <div className="flex items-center gap-2 text-sm font-semibold text-ink"><MapPin className="h-4 w-4 text-green-600" /> Where should we deliver?</div>
 
-        {/* Upaya's own area list decides where the parcel goes — see AreaPicker. */}
+        {/* The courier's own area list is the ONLY way an address is given now. A map pin used to sit
+            here as well, but two address controls is one too many: the pin never routed the parcel,
+            and leaving it on screen implied it did. Street details and a landmark below are what the
+            rider actually reads once the area has put the parcel on the right van. */}
         <AreaPicker value={value.area} onChange={(area) => onChange({ area })} />
-
-        {/* Optional map pin. It no longer addresses the parcel; it just helps the rider and gives us
-            the distance to show, plus the fallback price if Upaya's rate call fails. */}
-        <AddressSearch
-          label="Pin the exact spot (optional)"
-          showMap
-          value={value.place}
-          onChange={(place) => onChange({ place })}
-        />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Input
