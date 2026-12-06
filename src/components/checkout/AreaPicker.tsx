@@ -86,14 +86,25 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
         const res = await fetch(`/api/delivery/areas?q=${encodeURIComponent(q)}${city ? `&city=${city}` : ''}`);
         const json = await res.json().catch(() => ({}));
         if (mine !== seq.current) return;
-        if (!res.ok) throw new Error(json.error || 'Could not load areas');
+        if (!res.ok) {
+          // Carry the status: "401" means the session lapsed, "500" is ours. Without it a failure is
+          // indistinguishable from an area that genuinely does not exist.
+          throw new Error(json.error || `Could not load areas (${res.status})`);
+        }
         setResults(json.areas ?? []);
-        setOpen(true);
         setActive(-1);
       } catch (e) {
-        if (mine === seq.current) setFailed((e as Error).message);
+        if (mine !== seq.current) return;
+        setResults([]);
+        setFailed(e instanceof Error ? e.message : 'Could not load areas');
       } finally {
-        if (mine === seq.current) setLoading(false);
+        if (mine === seq.current) {
+          setLoading(false);
+          // Open on BOTH paths. This used to live in the success branch only, so a failed request set
+          // the error and left the dropdown shut — the field looked completely dead while typing,
+          // with no way to tell a broken request from "no such area".
+          setOpen(true);
+        }
       }
     }, 250);
     return () => clearTimeout(t);

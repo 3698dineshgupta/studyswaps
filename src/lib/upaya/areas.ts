@@ -372,11 +372,19 @@ export async function searchAreas(admin: SupabaseClient, query: string, limit = 
   return rankAreas(query, await loadAreaCandidates(admin), limit)
 }
 
+/** Strip the characters PostgREST reads as filter syntax, so a typed query cannot break the query. */
+const forFilter = (value: string) => value.replace(/[,()%*\\:"'`.]/g, ' ').replace(/\s+/g, ' ').trim()
+
 /**
- * The same search, restricted to one launch city.
+ * Search the areas table itself, rather than every row in memory.
  *
- * The city filter has to run BEFORE the limit. Filtering a top-20 afterwards leaves a Butwal buyer
- * with a handful of results, or none, whenever the nationwide leaders happen to sit elsewhere.
+ * The first version loaded all 6465 areas on each cold start and filtered them in JavaScript. That
+ * measured at ~5.9 seconds against the live account — enough to blow a serverless function's default
+ * 10s budget once auth and rate limiting are added, so the picker's request simply died and the field
+ * looked dead while typing. Postgres does the narrowing now and only a small pool is ranked here.
+ *
+ * The city restriction is applied in the same query, so it happens BEFORE the row limit: filtering a
+ * top-N afterwards leaves a Butwal buyer with nothing whenever the nationwide leaders sit elsewhere.
  */
 export async function searchAreasInCity(
   admin: SupabaseClient,
@@ -384,17 +392,43 @@ export async function searchAreasInCity(
   keywords: string[] | null,
   limit = 20,
 ): Promise<{ areas: AreaCandidate[]; filtered: boolean }> {
-  if (normalizeText(query).length < 2) return { areas: [], filtered: false }
-  const all = await loadAreaCandidates(admin)
+  const term = forFilter(query)
+  if (normalizeText(term).length < 2) return { areas: [], filtered: false }
+
+  const SELECT = 'area_id, area_name, search_title, location_id, location_name, hub_name'
+  const toCandidate = (r: Record<string, unknown>): AreaCandidate => ({
+    areaId: Number(r.area_id),
+    areaName: String(r.area_name ?? ''),
+    searchTitle: String(r.search_title ?? ''),
+    locationId: Number(r.location_id),
+    locationName: String(r.location_name ?? ''),
+    hubName: String(r.hub_name ?? ''),
+  })
+
+  // A generous pool, because ranking still has to pick the best few out of it.
+  const POOL = 300
+  const matches = `area_name.ilike.%${term}%,search_title.ilike.%${term}%`
+
+  const run = async (cityKeywords: string[] | null) => {
+    let q = admin.from('upaya_areas').select(SELECT).or(matches)
+    if (cityKeywords?.length) {
+      // Two .or() filters are ANDed by PostgREST: matches the text AND sits in this city.
+      const city = cityKeywords
+        .map(forFilter)
+        .filter(Boolean)
+        .flatMap((k) => [`search_title.ilike.%${k}%`, `hub_name.ilike.%${k}%`, `location_name.ilike.%${k}%`])
+        .join(',')
+      if (city) q = q.or(city)
+    }
+    const { data, error } = await q.limit(POOL)
+    if (error) throw new Error(`Could not search Upaya areas: ${error.message}`)
+    return (data ?? []).map((r) => toCandidate(r as Record<string, unknown>))
+  }
 
   if (keywords?.length) {
-    const inCity = all.filter((a) => {
-      const text = `${a.hubName} ${a.locationName} ${a.searchTitle}`.toLowerCase()
-      return keywords.some((k) => text.includes(k))
-    })
-    const ranked = rankAreas(query, inCity, limit)
-    // Only fall back to the whole country when the city genuinely has nothing to offer.
+    const ranked = rankAreas(query, await run(keywords), limit)
+    // Only widen to the whole country when this city genuinely has nothing to offer.
     if (ranked.length) return { areas: ranked, filtered: true }
   }
-  return { areas: rankAreas(query, all, limit), filtered: false }
+  return { areas: rankAreas(query, await run(null), limit), filtered: false }
 }

@@ -20,6 +20,10 @@ import { cityBySlug, isCitySlug } from '@/lib/cities';
  * Only `areaId` is trusted from whatever the browser sends back. Everything that affects money — the
  * destination `location_id` the rate is quoted for — is re-read server-side from this same table.
  */
+// Belt and braces. The search is a single indexed query (~400ms), but a cold start still pays for
+// the connection, and a timeout here makes the picker look dead rather than slow.
+export const maxDuration = 20;
+
 export async function GET(request: NextRequest) {
   try {
     // Reference data about where we deliver, but there is no reason for anonymous traffic to crawl it.
