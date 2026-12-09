@@ -36,7 +36,7 @@ export async function GET() {
       .select(`
         id, quantity, added_at${withOfferId ? ', offer_id' : ''},
         products(
-          id, title, price, original_price, condition, status, location, quantity,
+          id, title, price, original_price, condition, status, location, quantity, seller_id, delivery_paid_by,
           profiles!products_seller_id_fkey(full_name, verification_status),
           product_images(storage_path, is_primary)
         )

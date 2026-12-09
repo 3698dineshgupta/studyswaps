@@ -177,7 +177,7 @@ export async function POST(request: NextRequest) {
     const sellerIds = new Set(lines.map((l: any) => l.product.seller_id));
     if (sellerIds.size > 1) {
       return NextResponse.json(
-        { error: 'Your cart has items from different sellers. Please check out one seller at a time.' },
+        { error: 'Your cart has items from different sellers. Check out one seller at a time — delivery is charged per seller, and any free-delivery offer only applies to that seller\'s items.' },
         { status: 400 }
       );
     }

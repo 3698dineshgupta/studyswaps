@@ -48,12 +48,28 @@ export async function POST(request: NextRequest) {
 
     const { data: cart } = await supabase.from('carts').select('id').eq('profile_id', profile.id).maybeSingle();
     const { data: items } = cart
-      ? await supabase.from('cart_items').select('quantity, products(id, price, location, status, weight_kg, delivery_paid_by, categories(slug))').eq('cart_id', cart.id)
+      ? await supabase.from('cart_items').select('quantity, products(id, price, location, status, seller_id, weight_kg, delivery_paid_by, categories(slug))').eq('cart_id', cart.id)
       : { data: null };
 
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const lines = ((items ?? []) as any[]).filter((i) => i.products?.status === 'ACTIVE');
     if (!lines.length) return NextResponse.json({ error: 'Your cart is empty' }, { status: 400 });
+
+    /**
+     * One order is one seller, and the quote has to say so too.
+     *
+     * Checkout has always refused a mixed cart, but this route did not — so a buyer could be shown a
+     * delivery price for a basket that could never be bought. It also matters for free delivery: the
+     * offer belongs to one seller's listings, and there is no sensible way to divide one courier
+     * charge between two sellers who each made their own choice.
+     */
+    const sellerIds = new Set(lines.map((l: any) => l.products?.seller_id));
+    if (sellerIds.size > 1) {
+      return NextResponse.json(
+        { error: 'Your cart has items from different sellers. Check out one seller at a time — delivery is charged per seller, and any free-delivery offer only applies to that seller\'s items.' },
+        { status: 409 },
+      );
+    }
 
     const subtotal = lines.reduce((s, l) => s + Number(l.products.price) * l.quantity, 0);
     const admin = createAdminClient();
@@ -66,8 +82,13 @@ export async function POST(request: NextRequest) {
     // sellers were asked for one.
     const declared = lines.reduce((sum: number, l: any) => sum + (Number(l.products?.weight_kg) || 0) * Number(l.quantity ?? 1), 0);
     const weightKg = declared > 0 ? declared : estimateWeightKg(lines[0].products?.categories?.slug, totalQty);
-    // One order is one seller, so the first line decides who pays. A cart mixing both is priced as
-    // buyer-paid unless every item is free-delivery, which is the conservative reading.
+    /**
+     * Free delivery applies only when every item in the order is one the seller marked for it.
+     *
+     * The order is already guaranteed to be from a single seller, so this is purely about that
+     * seller's own mix: they set the offer per listing, and an item they did not mark should not
+     * ride along free just because it shares a parcel with one that is.
+     */
     const deliveryPaidBy = lines.every((l: any) => l.products?.delivery_paid_by === 'SELLER') ? 'SELLER' : 'BUYER';
 
     // Without a pin, measure from the buyer's city centre: only used for the distance on screen and

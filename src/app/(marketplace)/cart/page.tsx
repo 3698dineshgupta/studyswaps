@@ -55,6 +55,14 @@ export default function CartPage() {
     return sum + (p?.original_price && p.original_price > p.price ? (p.original_price - p.price) * it.quantity : 0);
   }, 0);
 
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  // An order is one seller's items, so a cart spanning sellers becomes several orders.
+  const sellerCount = new Set((items as CartItem[]).map((it) => (it.product as any)?.seller_id).filter(Boolean)).size;
+  // Free delivery only when every item is one the seller marked for it — an unmarked item should not
+  // ride along free just because it shares a parcel.
+  const freeDelivery =
+    items.length > 0 && (items as CartItem[]).every((it) => (it.product as any)?.delivery_paid_by === 'SELLER');
+
   return (
     <div className="page-container max-w-6xl py-8 sm:py-10">
       <CheckoutProgress current={0} />
@@ -70,7 +78,29 @@ export default function CartPage() {
         <EmptyState illustration="backpack" title="Your cart is empty" text="Save a few finds and they'll be waiting here. Your next campus bargain is one tap away." action={{ label: 'Explore Marketplace', href: '/browse' }} />
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-3">
-          <ul className="space-y-3 lg:col-span-2">
+          <div className="space-y-3 lg:col-span-2">
+            {/* One order is one seller: delivery is one courier charge, and a free-delivery offer
+                belongs to one seller's listings. Say so here rather than at the checkout button,
+                which is where a buyer used to find out. */}
+            {sellerCount > 1 && (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                <p className="font-display font-bold">Items from {sellerCount} sellers</p>
+                <p className="mt-1 text-amber-800">
+                  Each seller is delivered separately, so you check out one at a time. Delivery is charged per
+                  seller, and a seller&apos;s free-delivery offer only covers their own items.
+                </p>
+              </div>
+            )}
+            {freeDelivery && sellerCount === 1 && (
+              <div className="rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-900">
+                <p className="font-display font-bold">Free delivery on this order</p>
+                <p className="mt-1 text-green-800">
+                  This seller is covering the courier. You pay the item price and the platform fee, nothing for
+                  delivery.
+                </p>
+              </div>
+            )}
+          <ul className="space-y-3">
             <AnimatePresence initial={false} mode="popLayout">
               {(items as CartItem[]).map((item) => {
                 const p = item.product;
@@ -112,6 +142,7 @@ export default function CartPage() {
               })}
             </AnimatePresence>
           </ul>
+          </div>
 
           {/* Summary */}
           <aside className="lg:sticky lg:top-32">
