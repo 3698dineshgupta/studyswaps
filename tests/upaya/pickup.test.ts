@@ -13,6 +13,7 @@ import {
   PICKUP_PREFIX_CANDIDATES,
   pickupFieldsFromPrefix,
   pickupMode,
+  pickupNote,
   pickupPayload,
   readProbeResult,
   summariseProbe,
@@ -245,5 +246,39 @@ describe('summariseProbe', () => {
     expect(summary.prefix).toBeNull()
     expect(summary.recommendation).toContain('does not prove the feature is absent')
     expect(summary.recommendation).toContain('Ask Upaya')
+  })
+})
+
+describe('note mode — Upaya collects from the seller, but v1 has no field for it', () => {
+  const details = { name: 'Ramesh Gurung', contact: '9856012345', address: 'Butwal-Golpark-Rupandehi', landmark: 'Near the blue gate', areaId: 8016 }
+
+  it('is a mode of its own, distinct from seller and account', () => {
+    process.env.UPAYA_PICKUP_MODE = 'note'
+    expect(pickupMode()).toBe('note')
+  })
+
+  it('puts who and where into a note a rider can act on', () => {
+    const note = pickupNote(details)
+    expect(note).toContain('COLLECT FROM')
+    expect(note).toContain('Ramesh Gurung')
+    expect(note).toContain('9856012345')
+    expect(note).toContain('Butwal-Golpark-Rupandehi')
+    expect(note).toContain('Near the blue gate')
+  })
+
+  it('fits inside the 250-character client_note limit, with room for the prepaid warning', () => {
+    const long = pickupNote({ ...details, name: 'N'.repeat(200), address: 'A'.repeat(200), landmark: 'L'.repeat(200) })
+    expect(long.length).toBeLessThanOrEqual(230)
+  })
+
+  it('still leads with "prepaid" on the order, because cash is the costlier mistake', () => {
+    const input = buildOrderInput({
+      orderNumber: 'SM-1', subtotal: 2450, receiverName: 'Sita', receiverPhone: '9812345678',
+      addressLine: 'House 12', placeLabel: 'New Baneshwor', landmark: 'Everest Bank',
+      areaId: 9118, itemSummary: 'Book x1', pickupNote: pickupNote(details),
+    })
+    expect(input.client_note!.startsWith('Prepaid')).toBe(true)
+    expect(input.client_note).toContain('COLLECT FROM')
+    expect(input.client_note!.length).toBeLessThanOrEqual(250)
   })
 })

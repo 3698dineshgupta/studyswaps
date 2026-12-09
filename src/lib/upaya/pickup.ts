@@ -89,10 +89,30 @@ export function configuredPickupFields(): PickupFieldNames | null {
  *
  * Defaults to 'account', because that is the behaviour the published docs guarantee.
  */
-export type PickupMode = 'seller' | 'account'
+export type PickupMode = 'seller' | 'note' | 'account'
 
 export function pickupMode(): PickupMode {
-  return process.env.UPAYA_PICKUP_MODE === 'seller' ? 'seller' : 'account'
+  const mode = process.env.UPAYA_PICKUP_MODE
+  if (mode === 'seller' || mode === 'note') return mode
+  return 'account'
+}
+
+/**
+ * The seller's address written into `client_note`, for when Upaya collects from the seller but the
+ * API has no field to say so.
+ *
+ * 168 candidate pickup field names were probed against production — snake_case and camelCase,
+ * address-shaped and id-shaped — and the validator recognised none of them, while naming the fields
+ * it does know in the same response. So a parcel cannot be *routed* to a pickup address through v1.
+ *
+ * `client_note` is documented, 250 characters, and shown to the rider. It cannot route anything, but
+ * it does mean the address travels with the parcel instead of living only in our database, which is
+ * what an operator needs when the collection is arranged through the portal or by Upaya's ops.
+ */
+export function pickupNote(details: PickupDetails): string {
+  const parts = [`COLLECT FROM: ${details.name}`, details.contact, details.address]
+  if (details.landmark) parts.push(`near ${details.landmark}`)
+  return parts.filter(Boolean).join(' · ').slice(0, 230)
 }
 
 export interface PickupDetails {

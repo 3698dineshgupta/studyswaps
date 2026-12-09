@@ -25,6 +25,7 @@ import {
   buildPickupProbes,
   configuredPickupFields,
   pickupMode,
+  pickupNote,
   pickupPayload,
   readProbeResult,
   summariseProbe,
@@ -165,6 +166,11 @@ export interface BookableOrder {
    * see lib/upaya/pickup.ts for why an unconfigured guess is refused rather than attempted.
    */
   pickup?: { fields: PickupFieldNames; details: PickupDetails }
+  /**
+   * The seller's address as a note, when Upaya collects from them but the API has no field for it.
+   * Carries the address to the rider; it cannot route the parcel. See pickupNote in pickup.ts.
+   */
+  pickupNote?: string
 }
 
 /**
@@ -198,10 +204,14 @@ export function buildOrderInput(order: BookableOrder): UpayaOrderInput {
     weight: order.weightKg ?? estimateWeightKg(order.categorySlug),
     order_type: 'delivery_order',
     order_reference_id: toUpayaReference(order.orderNumber),
+    // Prepaid always leads: it is the one instruction that prevents a rider asking for money. The
+    // pickup address follows when there is no structured field to carry it.
     client_note: clip(
-      order.pickup
-        ? 'Prepaid via StudySwaps — collect no cash. Collect from the pickup address, not our warehouse. Call before arriving.'
-        : 'Prepaid via StudySwaps — collect no cash. Call before arriving.',
+      order.pickupNote
+        ? `Prepaid — collect no cash. ${order.pickupNote}`
+        : order.pickup
+          ? 'Prepaid via StudySwaps — collect no cash. Collect from the pickup address, not our warehouse. Call before arriving.'
+          : 'Prepaid via StudySwaps — collect no cash. Call before arriving.',
       250,
     ),
   }
@@ -563,6 +573,7 @@ export async function bookDelivery(
    * never see each other's details — that is the whole point of StudySwaps being the mediator.
    */
   let pickup: { fields: PickupFieldNames; details: PickupDetails } | undefined
+  let sellerNote: string | undefined
   if (pickupMode() === 'seller') {
     const fields = configuredPickupFields()
     if (!fields) {
@@ -577,6 +588,18 @@ export async function bookDelivery(
     const resolved = await resolveSellerPickup(admin, orderId, order.seller_id, lines)
     if (!resolved.ok) return resolved.failure
     pickup = { fields, details: resolved.details }
+  } else if (pickupMode() === 'note') {
+    /**
+     * Upaya collects from the seller, but v1 has no field to say where.
+     *
+     * Used when the collection is arranged outside the API — a pickup request in the portal, or
+     * Upaya's own ops — and the parcel just needs to carry the address. Unlike 'seller' mode this
+     * never refuses to book, because it is not claiming to route anything: it is putting the address
+     * in front of whoever collects.
+     */
+    const resolved = await resolveSellerPickup(admin, orderId, order.seller_id, lines)
+    if (!resolved.ok) return resolved.failure
+    sellerNote = pickupNote(resolved.details)
   }
 
   // The reference is persisted BEFORE the create call, so a timeout is always recoverable: whatever
@@ -611,6 +634,7 @@ export async function bookDelivery(
     weightKg: opts.weightKg ?? (declaredKg > 0 ? declaredKg : estimateWeightKg(categorySlug, totalQty)),
     categoryId: opts.categoryId,
     pickup,
+    pickupNote: sellerNote,
   })
 
   let created: UpayaCreatedOrder[]
