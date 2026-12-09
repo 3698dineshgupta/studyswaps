@@ -51,6 +51,17 @@ export const ncmDefaultBranch = () => (process.env.NCM_DEFAULT_BRANCH || '').tri
 /** Door2Door by default: NCM collects and delivers, which is the whole point of using them. */
 export const ncmDeliveryType = () => (process.env.NCM_DELIVERY_TYPE || 'Door2Door').trim()
 
+/**
+ * Where NCM collects from.
+ *
+ *   branch  the parcel leaves from our registered address for its origin branch. The default, and
+ *           what POST /order/create can express on its own.
+ *   ticket  a Pickup ticket is raised per order carrying the SELLER's address, which is NCM's
+ *           documented route for collecting somewhere other than a branch. The order still names a
+ *           branch, because create has no sender address field.
+ */
+export const ncmPickupMode = () => (process.env.NCM_PICKUP_MODE === 'ticket' ? 'ticket' : 'branch')
+
 function token(): string {
   const t = (process.env.NCM_TOKEN || '').trim()
   if (!t) throw new NcmError('NCM is not configured (NCM_TOKEN is unset)', { status: 0, code: 'not_configured' })

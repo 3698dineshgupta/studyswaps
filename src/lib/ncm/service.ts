@@ -10,7 +10,8 @@
  * COD field means "including delivery", which makes a non-zero value doubly wrong for us.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { NcmError, ncmDefaultBranch, ncmDeliveryType, ncmFetch } from './client'
+import { TelegramService } from '@/lib/telegram/service'
+import { NcmError, ncmDefaultBranch, ncmDeliveryType, ncmFetch, ncmPickupMode } from './client'
 import {
   NCM_RATE_TYPE,
   type NcmBranch,
@@ -285,7 +286,7 @@ export type BookFailure =
   | 'ncm_error'
 
 export type BookResult =
-  | { ok: true; orderId: number; adopted: boolean; alreadyBooked: boolean }
+  | { ok: true; orderId: number; adopted: boolean; alreadyBooked: boolean; pickupTicket?: number | null }
   | { ok: false; reason: BookFailure; message: string; uncertain?: boolean }
 
 /**
@@ -407,12 +408,87 @@ export async function bookDelivery(
     })
   }
 
+  /**
+   * Ask NCM to collect from the seller's door.
+   *
+   * The order itself cannot say this: create takes `fbranch`, a branch from our assigned list, and
+   * its only address field is the receiver's. A Pickup ticket is NCM's documented route for a
+   * collection somewhere other than a branch — it carries the address as text and must name an
+   * assigned branch, which is why the ticket's branch is the order's origin branch.
+   *
+   * Opt-in via NCM_PICKUP_MODE=ticket, and deliberately never fatal: the parcel exists either way,
+   * and a failed ticket is an ops problem, not a reason to lose a booked order. When it fails, the
+   * seller's address is still on the order record and in the alert.
+   */
+  let pickupTicket: number | null = null
+  if (ncmPickupMode() === 'ticket') {
+    const seller = await resolveSellerPickup(admin, orderId, order.seller_id)
+    if (seller) {
+      pickupTicket = await requestPickup({
+        branch: fromBranch,
+        phone: seller.phone,
+        packets: Math.max(1, lines.length),
+        address: seller.address,
+      }).catch((e) => {
+        console.error('[NCM] pickup ticket failed:', e instanceof Error ? e.message : 'unknown')
+        return null
+      })
+
+      if (pickupTicket) {
+        await admin.from('deliveries').update({ ncm_pickup_ticket: pickupTicket }).eq('order_id', orderId)
+      } else {
+        TelegramService.sendAdminNotification(
+          `NCM: pickup ticket FAILED\nOrder: ${order.order_number}\nNCM order: ${created.orderid}\nCollect from: ${seller.name} · ${seller.phone} · ${seller.address}\nThe parcel exists; arrange the collection by hand.`,
+        ).catch(() => {})
+      }
+    }
+  }
+
   await admin.from('audit_logs').insert({
     action: 'NCM_ORDER_CREATED',
     entity_type: 'order',
     entity_id: orderId,
-    new_data: { ncmOrderId: created.orderid, fromBranch, toBranch },
+    new_data: { ncmOrderId: created.orderid, fromBranch, toBranch, pickupTicket },
   })
 
-  return { ok: true, orderId: created.orderid, adopted: false, alreadyBooked: false }
+  return { ok: true, orderId: created.orderid, adopted: false, alreadyBooked: false, pickupTicket }
+}
+
+/**
+ * Where the seller is, for a pickup ticket.
+ *
+ * The map pin the seller saved when listing is the best address we hold; their profile location is
+ * the fallback for older listings. Returns null rather than throwing — a missing address should not
+ * cost us an already-created parcel.
+ */
+async function resolveSellerPickup(
+  admin: SupabaseClient,
+  orderId: string,
+  sellerId: string,
+): Promise<{ name: string; phone: string; address: string } | null> {
+  const { data: seller } = await admin
+    .from('profiles')
+    .select('full_name, phone, location')
+    .eq('id', sellerId)
+    .maybeSingle()
+  const phone = toNepaliMobile(seller?.phone)
+  if (!phone) return null
+
+  const { data: firstItem } = await admin
+    .from('order_items')
+    .select('product_id')
+    .eq('order_id', orderId)
+    .limit(1)
+    .maybeSingle()
+  const { data: pin } = firstItem?.product_id
+    ? await admin.from('product_pickups').select('address, landmark').eq('product_id', firstItem.product_id).maybeSingle()
+    : { data: null }
+
+  const address = [pin?.address ?? seller?.location ?? '', pin?.landmark ? `near ${pin.landmark}` : '']
+    .filter(Boolean)
+    .join(', ')
+    .trim()
+  if (!address) return null
+
+  return { name: clip(seller?.full_name ?? 'StudySwaps seller', 60), phone, address: clip(address, 200) }
 }

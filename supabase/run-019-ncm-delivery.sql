@@ -149,3 +149,14 @@ CREATE INDEX IF NOT EXISTS idx_ncm_rate_cache_fetched ON ncm_rate_cache (fetched
 ALTER TABLE ncm_rate_cache ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON ncm_rate_cache FROM anon;
 REVOKE ALL ON ncm_rate_cache FROM authenticated;
+
+-- ---------------------------------------------------------------------------
+-- The Pickup ticket raised for this parcel, when NCM_PICKUP_MODE=ticket.
+--
+-- POST /order/create has no sender address: it takes `fbranch`, a branch from our
+-- assigned list. A Pickup ticket is NCM's documented route for collecting
+-- somewhere else — it carries the address as free text and must name an assigned
+-- branch. This records which ticket covers which parcel, so an operator chasing a
+-- collection is not guessing.
+-- ---------------------------------------------------------------------------
+ALTER TABLE deliveries ADD COLUMN IF NOT EXISTS ncm_pickup_ticket BIGINT;
