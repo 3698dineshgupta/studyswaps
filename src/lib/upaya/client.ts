@@ -39,9 +39,31 @@ export function upayaEnvironment(): UpayaEnvironment {
   return process.env.UPAYA_ENVIRONMENT === 'production' ? 'production' : 'staging'
 }
 
+/** The documented path every Upaya client endpoint hangs off. */
+const API_PATH = '/api/v1/client'
+
+/**
+ * The base URL, with the commonest misconfiguration repaired.
+ *
+ * Setting UPAYA_BASE_URL to the bare host is an easy mistake — the portal, the docs and the API all
+ * live on upaya.com.np — and it fails in the worst possible way: their web app answers with an HTML
+ * 404 page, our rate call treats it as an unavailable rate, and every order quietly falls back to the
+ * old distance formula. Nothing errors, and the only symptom is a margin that drifts.
+ *
+ * So an override with no API path gets one, loudly.
+ */
 export function upayaBaseUrl(): string {
   const override = (process.env.UPAYA_BASE_URL || '').trim().replace(/\/+$/, '')
-  return override || BASE_URLS[upayaEnvironment()]
+  if (!override) return BASE_URLS[upayaEnvironment()]
+
+  if (!override.includes('/api/')) {
+    console.warn(
+      `[Upaya] UPAYA_BASE_URL is "${override}", which has no API path — using "${override}${API_PATH}". ` +
+        `Set it to the full base URL (e.g. ${BASE_URLS.production}) or leave it empty to use the built-in one.`,
+    )
+    return `${override}${API_PATH}`
+  }
+  return override
 }
 
 /** The service type to book with. Only the types in our contract are accepted, so this is configurable. */
@@ -191,6 +213,22 @@ function buildUrl(path: string, query?: UpayaRequest['query']): string {
 /** Pull a usable message out of whatever came back, without ever surfacing our own request. */
 function errorFrom(status: number, retryAfter: number | undefined, body: Envelope | null, text: string): UpayaError {
   const first = body?.errors?.[0]
+
+  /**
+   * An HTML answer means we did not reach the API at all.
+   *
+   * Upaya's web app serves a styled 404 for any path it does not recognise, so a wrong base URL comes
+   * back as a page rather than an error. Dumping that page into a Telegram alert tells an operator
+   * nothing; naming the actual cause tells them exactly what to change.
+   */
+  if (!body && /<\s*(!doctype|html)\b/i.test(text)) {
+    return new UpayaError(
+      `Upaya returned an HTML page, not JSON (HTTP ${status}). The base URL is almost certainly wrong — ` +
+        `it should end in ${API_PATH}, and is currently "${upayaBaseUrl()}". Check UPAYA_BASE_URL.`,
+      { status, code: 'not_an_api_response', retryable: false },
+    )
+  }
+
   const detail = first?.detail || first?.title || body?.message || (text ? text.slice(0, 300) : '')
   const message = detail || `Upaya request failed with HTTP ${status}`
   const details = (body?.errors ?? [])

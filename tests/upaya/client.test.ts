@@ -215,3 +215,47 @@ describe('upayaFetch', () => {
     }
   })
 })
+
+describe('base URL misconfiguration', () => {
+  const saved = { ...process.env }
+  afterEach(() => {
+    process.env.UPAYA_BASE_URL = saved.UPAYA_BASE_URL
+    process.env.UPAYA_ENVIRONMENT = saved.UPAYA_ENVIRONMENT
+    jest.restoreAllMocks()
+  })
+
+  it('repairs an override that is only the host', async () => {
+    // The real misconfiguration: the portal, the docs and the API all live on upaya.com.np, so the
+    // bare host is an easy paste. Their web app then answers every path with a styled HTML 404.
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined)
+    process.env.UPAYA_BASE_URL = 'https://portal-api.upaya.com.np'
+    const { upayaBaseUrl } = await import('@/lib/upaya/client')
+    expect(upayaBaseUrl()).toBe('https://portal-api.upaya.com.np/api/v1/client')
+  })
+
+  it('leaves a genuine custom API path alone', async () => {
+    process.env.UPAYA_BASE_URL = 'https://sandbox.example.com/api/v2/client'
+    const { upayaBaseUrl } = await import('@/lib/upaya/client')
+    expect(upayaBaseUrl()).toBe('https://sandbox.example.com/api/v2/client')
+  })
+
+  it('names the cause when Upaya answers with a web page instead of JSON', async () => {
+    process.env.UPAYA_API_KEY = 'k'.repeat(32)
+    delete process.env.UPAYA_BASE_URL
+    jest.spyOn(console, 'error').mockImplementation(() => undefined)
+    const { upayaFetch } = await import('@/lib/upaya/client')
+
+    global.fetch = jest.fn(async () => ({
+      ok: false,
+      status: 404,
+      headers: { get: () => null },
+      text: async () => '<!DOCTYPE html><html><head><title>Not found</title></head></html>',
+    })) as any
+
+    // The alert must say "your base URL is wrong", not paste the page into Telegram.
+    await expect(upayaFetch({ path: '/order-rates', method: 'POST', body: {} })).rejects.toMatchObject({
+      code: 'not_an_api_response',
+    })
+    await expect(upayaFetch({ path: '/order-rates', method: 'POST', body: {} })).rejects.toThrow(/base URL/i)
+  })
+})
