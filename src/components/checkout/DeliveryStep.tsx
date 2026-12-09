@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, Home, Loader2, MapPin, Package, Route, ShieldCheck, Store } from 'lucide-react';
-import AreaPicker from './AreaPicker';
+import BranchPicker from './BranchPicker';
 import Input from '@/components/ui/Input';
 import { DELIVERY, PLATFORM_FEE, type OrderPricing } from '@/lib/pricing';
 import { EASE, SPRING } from '@/lib/motion';
@@ -58,7 +58,7 @@ function MediatorFlow() {
   );
 }
 
-function DeliveryQuote({ quote, hasArea }: { quote: QuoteState; hasArea: boolean }) {
+function DeliveryQuote({ quote, hasBranch }: { quote: QuoteState; hasBranch: boolean }) {
   // 'upaya' = the courier quoted this exact price. 'fallback' = the courier was unreachable and our
   // own distance formula priced it, which is worth being honest about on screen.
   const byCourier = quote.rateSource === 'upaya';
@@ -68,8 +68,8 @@ function DeliveryQuote({ quote, hasArea }: { quote: QuoteState; hasArea: boolean
       <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink"><Route className="h-4 w-4 text-green-600" /> Delivery fee</div>
 
       <AnimatePresence mode="wait" initial={false}>
-        {!hasArea ? (
-          <motion.p key="none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-sm text-ink-muted">Choose your delivery area above to see your exact delivery fee.</motion.p>
+        {!hasBranch ? (
+          <motion.p key="none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-sm text-ink-muted">Choose your branch above to see your exact delivery fee.</motion.p>
         ) : quote.loading ? (
           <motion.p key="load" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2 text-sm text-ink-muted"><Loader2 className="h-4 w-4 animate-spin" /> Getting the courier&apos;s price…</motion.p>
         ) : quote.error ? (
@@ -81,8 +81,8 @@ function DeliveryQuote({ quote, hasArea }: { quote: QuoteState; hasArea: boolean
                 {quote.pricing?.deliveryPaidBy === 'SELLER'
                   ? 'The seller is covering delivery'
                   : byCourier
-                    ? 'Courier rate to your area'
-                    : 'Estimated for your area'}
+                    ? 'Courier rate to your branch'
+                    : 'Estimated for your branch'}
                 {quote.pricing.distanceKm > 0 && <span className="text-ink-muted"> · {quote.pricing.distanceKm} km from the seller</span>}
               </p>
               {/* The seller offered to cover the courier, so the buyer is charged nothing. The real
@@ -99,8 +99,8 @@ function DeliveryQuote({ quote, hasArea }: { quote: QuoteState; hasArea: boolean
       </AnimatePresence>
 
       <ul className="mt-3 space-y-1 border-t border-gray-100 pt-3 text-xs text-ink-muted">
-        <li>• Delivery is charged at our courier&apos;s own rate for your area — we add nothing on top</li>
-        <li>• The rate depends on the area and the parcel&apos;s weight, so it varies between orders</li>
+        <li>• Delivery is charged at our courier&apos;s own rate for your branch — we add nothing on top</li>
+        <li>• The rate depends on which branch covers your address, so it varies between orders</li>
         <li>• Plus a flat <b className="text-ink-soft">{formatPrice(PLATFORM_FEE)}</b> platform fee on every order · we deliver up to {DELIVERY.maxKm} km</li>
       </ul>
     </div>
@@ -119,7 +119,7 @@ export default function DeliveryStep({ value, onChange, quote }: DeliveryStepPro
             here as well, but two address controls is one too many: the pin never routed the parcel,
             and leaving it on screen implied it did. Street details and a landmark below are what the
             rider actually reads once the area has put the parcel on the right van. */}
-        <AreaPicker value={value.area} onChange={(area) => onChange({ area })} />
+        <BranchPicker value={value.branch} onChange={(branch) => onChange({ branch })} />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Input
@@ -140,7 +140,7 @@ export default function DeliveryStep({ value, onChange, quote }: DeliveryStepPro
         <p className="text-xs text-ink-muted">A clear landmark helps our rider find you quickly. We&apos;ll call the number you gave in the first step if needed.</p>
       </div>
 
-      <DeliveryQuote quote={quote} hasArea={!!value.area} />
+      <DeliveryQuote quote={quote} hasBranch={!!value.branch} />
     </div>
   );
 }

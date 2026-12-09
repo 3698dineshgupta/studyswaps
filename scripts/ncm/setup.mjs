@@ -239,7 +239,9 @@ async function status(orderId) {
 }
 
 console.log(`\nNCM  ${HOST}`)
-if (/(^|\.)demo\./i.test(HOST)) console.log('This is the DEMO host. Nothing here affects real parcels.')
+// Parse the hostname: /(^|\.)demo\./ never matches "https://demo.…", because there the "demo." is
+// preceded by a slash — and announcing a sandbox as production is the wrong way round to be wrong.
+if (/^demo\./i.test(new URL(HOST).hostname)) console.log('This is the DEMO host. Nothing here affects real parcels.')
 else console.log('This is a PRODUCTION host. No command here creates a parcel.')
 
 let fine = true

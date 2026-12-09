@@ -20,25 +20,33 @@ export interface PlaceSelection {
 }
 
 /**
- * An Upaya delivery area, chosen from Upaya's own list via /api/delivery/areas.
- *
- * This is the authoritative destination: Upaya addresses parcels by `areaId`, so picking from their
- * list means there is nothing to match later and no way for a parcel to end up in the wrong
- * neighbourhood. Only `areaId` is trusted when this comes back to the server — the location the rate
- * is quoted against is re-read from our own area cache, so it cannot be edited to lower the fee.
+ * An Upaya delivery area. Kept for orders placed before the courier switch; new orders use a branch.
  */
 export interface AreaSelection {
   areaId: number
   areaName: string
-  /** "New Baneshwor, Kathmandu" — what the picker displays. */
   searchTitle: string
   hubName?: string
 }
 
+/**
+ * An NCM branch, chosen from NCM's own list via /api/delivery/branches.
+ *
+ * This is the whole of addressing now. NCM routes a parcel from one branch to another, so picking
+ * from their list IS the address — nothing is matched afterwards, and two neighbourhoods sharing a
+ * name cannot send a parcel to the wrong one. Only the name comes back from the browser; everything
+ * the rate depends on is re-read server-side from our own branch cache.
+ */
+export interface BranchSelection {
+  name: string
+  district?: string
+  coveredAreas?: string
+}
+
 /** What checkout collects (client state). */
 export interface DeliverySelection {
-  /** Upaya's area — required, and what the parcel is actually addressed to. */
-  area: AreaSelection | null
+  /** The NCM branch that covers the buyer's address. Required. */
+  branch: BranchSelection | null
   /**
    * Optional map point. Not used to address the parcel any more; it still drives the distance shown
    * on screen, city filtering, and the fallback price if Upaya's rate call fails.
@@ -49,11 +57,11 @@ export interface DeliverySelection {
   landmark: string
 }
 
-export const initialDelivery: DeliverySelection = { area: null, place: null, address_line: '', landmark: '' }
+export const initialDelivery: DeliverySelection = { branch: null, place: null, address_line: '', landmark: '' }
 
 /** Returns an error message for the current selection, or null when it is complete. */
 export function validateDelivery(d: DeliverySelection): string | null {
-  if (!d.area) return 'Choose your delivery area from the list'
+  if (!d.branch) return 'Choose the branch that covers your address'
   if (d.address_line.trim().length < 5) return 'Enter your house / street details'
   if (d.landmark.trim().length < 3) return 'Add a landmark so our rider can find you'
   return null
@@ -61,9 +69,9 @@ export function validateDelivery(d: DeliverySelection): string | null {
 
 /** Short human summary for the review step. */
 export function describeDelivery(d: DeliverySelection): { title: string; detail: string } {
-  if (!d.area) return { title: 'Home delivery', detail: '—' }
+  if (!d.branch) return { title: 'Home delivery', detail: '—' }
   return {
     title: 'Home delivery',
-    detail: `${d.address_line.trim()}, ${d.area.searchTitle} — near ${d.landmark.trim()}`,
+    detail: `${d.address_line.trim()} — near ${d.landmark.trim()} (${d.branch.name} branch)`,
   }
 }

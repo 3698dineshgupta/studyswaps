@@ -15,7 +15,7 @@ export const ORDER_SELECT = `
     products(id, title, location, original_price, product_images(storage_path, is_primary))
   ),
   payments(id, status, method, amount, created_at),
-  deliveries(id, current_status, upaya_tracking_code, upaya_status, upaya_last_event_at, delivery_events(id, status, description, created_at, actor_type))
+  deliveries(id, current_status, ncm_order_id, ncm_status, ncm_last_event_at, delivery_events(id, status, description, created_at, actor_type))
 `
 
 /** Same as ORDER_SELECT, but joins the buyer as required so a query can filter on `buyer.auth_user_id` in ONE round trip. */
@@ -30,7 +30,7 @@ export const ORDER_SELECT_MINE = ORDER_SELECT.replace('buyer:profiles!orders_buy
  * approach as the `42703` fallback in lib/notify.ts. Both of these can go once 016 is applied
  * everywhere; `withoutCourierColumns` is the only thing to delete.
  */
-const COURIER_COLUMNS = ', upaya_tracking_code, upaya_status, upaya_last_event_at'
+const COURIER_COLUMNS = ', ncm_order_id, ncm_status, ncm_last_event_at'
 export const withoutCourierColumns = (select: string) => select.replace(COURIER_COLUMNS, '')
 
 /** PostgREST's "undefined column" error — the migration has not run on this database. */
@@ -80,12 +80,12 @@ export function shapeOrder(order: any, viewer: 'buyer' | 'seller' = 'buyer') {
      * The courier parcel, when one exists. Both sides may see the tracking code — it is the thing they
      * quote to support — but nothing else about the Upaya account is exposed.
      */
-    courier: delivery?.upaya_tracking_code
+    courier: delivery?.ncm_order_id
       ? {
-          carrier: 'Upaya',
-          tracking_code: delivery.upaya_tracking_code as string,
-          status: (delivery.upaya_status ?? null) as string | null,
-          updated_at: (delivery.upaya_last_event_at ?? null) as string | null,
+          carrier: 'NCM',
+          tracking_code: String(delivery.ncm_order_id),
+          status: (delivery.ncm_status ?? null) as string | null,
+          updated_at: (delivery.ncm_last_event_at ?? null) as string | null,
         }
       : null,
   }

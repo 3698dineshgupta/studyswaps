@@ -28,8 +28,20 @@ export function ncmHost(): string {
   return (process.env.NCM_HOST || DEFAULT_HOST).trim().replace(/\/+$/, '')
 }
 
-/** False while pointed at the documented demo host, which is the default. */
-export const isNcmProduction = () => !/(^|\.)demo\./i.test(ncmHost())
+/**
+ * False while pointed at the documented demo host, which is the default.
+ *
+ * Parses the hostname rather than matching the URL: `/(^|\.)demo\./` never matches
+ * "https://demo.nepalcanmove.com", because there the "demo." is preceded by a slash. That bug made
+ * the sandbox announce itself as production, which is the wrong way round for a mistake like this.
+ */
+export function isNcmProduction(): boolean {
+  try {
+    return !/^demo\./i.test(new URL(ncmHost()).hostname)
+  } catch {
+    return false
+  }
+}
 
 export const isNcmConfigured = () => (process.env.NCM_TOKEN || '').trim().length > 0
 

@@ -3,7 +3,8 @@ import { z } from 'zod';
 import { createServerClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { verifyPlace } from '@/lib/geo';
-import { getOrigin, quoteWithUpaya } from '@/lib/geoQuote';
+import { getOrigin, quoteWithNcm } from '@/lib/geoQuote';
+import { ncmDefaultBranch } from '@/lib/ncm/client';
 import { estimateWeightKg } from '@/lib/upaya/service';
 import { centroidFor } from '@/lib/pricing';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
@@ -20,7 +21,7 @@ import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
  * reached and the fallback formula has to run.
  */
 const schema = z.object({
-  areaId: z.number().int().positive(),
+  branch: z.string().trim().min(2).max(60),
   place: z
     .object({ label: z.string(), lat: z.number(), lon: z.number(), sig: z.string(), city: z.string().optional() })
     .optional(),
@@ -35,9 +36,9 @@ export async function POST(request: NextRequest) {
 
     const parsed = schema.safeParse(await request.json());
     if (!parsed.success) {
-      return NextResponse.json({ error: 'Please choose your delivery area' }, { status: 400 });
+      return NextResponse.json({ error: 'Please choose the branch that covers your address' }, { status: 400 });
     }
-    const { areaId, place } = parsed.data;
+    const { branch, place } = parsed.data;
     // A pin is optional, but a pin we did not sign is a tampered one — refuse rather than ignore.
     if (place && !verifyPlace(place)) {
       return NextResponse.json({ error: 'Please choose the map location from the search results' }, { status: 400 });
@@ -48,7 +49,7 @@ export async function POST(request: NextRequest) {
 
     const { data: cart } = await supabase.from('carts').select('id').eq('profile_id', profile.id).maybeSingle();
     const { data: items } = cart
-      ? await supabase.from('cart_items').select('quantity, products(id, price, location, status, seller_id, weight_kg, delivery_paid_by, categories(slug))').eq('cart_id', cart.id)
+      ? await supabase.from('cart_items').select('quantity, products(id, price, location, status, seller_id, weight_kg, delivery_paid_by, ncm_branch, categories(slug))').eq('cart_id', cart.id)
       : { data: null };
 
     /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -91,11 +92,13 @@ export async function POST(request: NextRequest) {
      */
     const deliveryPaidBy = lines.every((l: any) => l.products?.delivery_paid_by === 'SELLER') ? 'SELLER' : 'BUYER';
 
-    // Without a pin, measure from the buyer's city centre: only used for the distance on screen and
-    // for the fallback price, never for the Upaya rate itself.
+    // Without a pin, measure from the buyer's city centre. Only used for the distance shown and for
+    // the fallback price — NCM prices branch to branch and never sees a coordinate.
     const dest = place ?? centroidFor(lines[0].products.location);
 
-    const result = await quoteWithUpaya(admin, { subtotal, origin, dest, areaId, weightKg, deliveryPaidBy });
+    // The origin branch comes from the listing; the destination is what the buyer picked.
+    const fromBranch = String(lines[0].products?.ncm_branch ?? '') || ncmDefaultBranch();
+    const result = await quoteWithNcm(admin, { subtotal, origin, dest, fromBranch, toBranch: branch, deliveryPaidBy });
     if (!result.ok) return NextResponse.json({ error: result.error }, { status: 422 });
 
     return NextResponse.json({

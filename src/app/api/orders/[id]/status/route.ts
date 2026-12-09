@@ -7,8 +7,8 @@ import { releaseOrderFunds } from '@/lib/wallet/release';
 import { notify } from '@/lib/notify';
 import { WITHDRAWAL } from '@/lib/pricing';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
-import { bookDelivery } from '@/lib/upaya/service';
-import { isUpayaConfigured } from '@/lib/upaya/client';
+import { bookDelivery } from '@/lib/ncm/service';
+import { isNcmConfigured } from '@/lib/ncm/client';
 
 const updateStatusSchema = z.object({
   status: z.enum([
@@ -90,12 +90,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (COURIER_OWNED.includes(newStatus)) {
       const { data: parcel } = await admin
         .from('deliveries')
-        .select('upaya_tracking_code')
+        .select('ncm_order_id')
         .eq('order_id', id)
         .maybeSingle();
-      if (parcel?.upaya_tracking_code) {
+      if (parcel?.ncm_order_id) {
         return NextResponse.json(
-          { error: 'This parcel is with Upaya — its delivery status updates automatically. Contact support if something looks wrong.' },
+          { error: 'This parcel is with our courier — its delivery status updates automatically. Contact support if something looks wrong.' },
           { status: 409 }
         );
       }
@@ -176,16 +176,16 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
      * in the admin dispatch queue and ops is told. `courier` lets the caller show that.
      */
     let courier: { booked: boolean; trackingCode?: string; reason?: string; message?: string } | undefined;
-    if (newStatus === 'PICKED_UP' && isUpayaConfigured()) {
-      const result = await bookDelivery(admin, id, { actorId: profile.id }).catch((e) => {
-        console.error('[Upaya] booking threw during status change:', e instanceof Error ? e.message : 'unknown');
+    if (newStatus === 'PICKED_UP' && isNcmConfigured()) {
+      const result = await bookDelivery(admin, id).catch((e) => {
+        console.error('[NCM] booking threw during status change:', e instanceof Error ? e.message : 'unknown');
         return null;
       });
       courier = result
         ? result.ok
-          ? { booked: true, trackingCode: result.trackingCode }
+          ? { booked: true, trackingCode: String(result.orderId) }
           : { booked: false, reason: result.reason, message: result.message }
-        : { booked: false, reason: 'upaya_error', message: 'Could not reach Upaya' };
+        : { booked: false, reason: 'ncm_error', message: 'Could not reach our courier' };
     }
 
     return NextResponse.json({ success: true, orderId: id, newStatus, released, courier });

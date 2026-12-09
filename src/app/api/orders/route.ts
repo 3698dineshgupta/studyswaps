@@ -5,7 +5,8 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { COMPLETED_STATUSES, ORDER_SELECT_MINE, isMissingColumn, shapeOrder, withoutCourierColumns } from '@/lib/orders';
 import { getFastUser } from '@/lib/auth/session';
 import { verifyPlace } from '@/lib/geo';
-import { getOrigin, quoteWithUpaya } from '@/lib/geoQuote';
+import { getOrigin, quoteWithNcm } from '@/lib/geoQuote';
+import { ncmDefaultBranch } from '@/lib/ncm/client';
 import { estimateWeightKg } from '@/lib/upaya/service';
 import { centroidFor } from '@/lib/pricing';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
@@ -19,7 +20,7 @@ const createOrderSchema = z.object({
      * and only the id is trusted: the destination it prices against is re-read server-side from our
      * own area cache.
      */
-    area_id: z.number().int().positive(),
+    branch: z.string().trim().min(2).max(60),
     /** Optional map pin: rider guidance, the distance we display, and the fallback price. */
     place: z.object({ label: z.string().max(300), lat: z.number(), lon: z.number(), sig: z.string(), city: z.string().optional() }).optional(),
     address_line: z.string().trim().min(5).max(200),
@@ -114,13 +115,13 @@ export async function POST(request: NextRequest) {
 
     // The area must be one Upaya actually serves. Checked here as well as at quote time, because this
     // is the request that creates a real parcel.
-    const { data: chosenArea } = await createAdminClient()
-      .from('upaya_areas')
-      .select('area_id, area_name, search_title, location_id, hub_name')
-      .eq('area_id', input.delivery.area_id)
+    const { data: chosenBranch } = await createAdminClient()
+      .from('ncm_branches')
+      .select('name, district')
+      .eq('name', input.delivery.branch.toUpperCase())
       .maybeSingle();
-    if (!chosenArea) {
-      return NextResponse.json({ error: 'That delivery area is no longer available. Please choose it again.' }, { status: 422 });
+    if (!chosenBranch) {
+      return NextResponse.json({ error: 'That delivery branch is no longer available. Please choose it again.' }, { status: 422 });
     }
 
     /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -136,7 +137,7 @@ export async function POST(request: NextRequest) {
       if (o.status !== 'ACCEPTED') return NextResponse.json({ error: 'This offer is not accepted' }, { status: 409 });
       if (!o.expires_at || new Date(o.expires_at).getTime() < Date.now()) return NextResponse.json({ error: 'This offer has expired' }, { status: 409 });
 
-      const { data: product } = await admin.from('products').select('id, title, condition, price, status, seller_id, location, quantity, weight_kg, delivery_paid_by, categories(slug)').eq('id', o.product_id).maybeSingle();
+      const { data: product } = await admin.from('products').select('id, title, condition, price, status, seller_id, location, quantity, weight_kg, delivery_paid_by, ncm_branch, categories(slug)').eq('id', o.product_id).maybeSingle();
       if (!product || product.status !== 'ACTIVE' || product.seller_id !== o.seller_id) {
         return NextResponse.json({ error: 'This item is no longer available' }, { status: 409 });
       }
@@ -152,7 +153,7 @@ export async function POST(request: NextRequest) {
       const { data: cartItems } = cart
         ? await supabase
             .from('cart_items')
-            .select('id, quantity, products(id, title, condition, price, status, seller_id, location, quantity, weight_kg, delivery_paid_by, categories(slug))')
+            .select('id, quantity, products(id, title, condition, price, status, seller_id, location, quantity, weight_kg, delivery_paid_by, ncm_branch, categories(slug))')
             .eq('cart_id', cart.id)
         : { data: null };
 
@@ -200,20 +201,19 @@ export async function POST(request: NextRequest) {
     // No pin: the distance shown (and the fallback price) is measured from the buyer's city centre.
     const dest = place ?? centroidFor(lines[0].product.location);
 
-    const quote = await quoteWithUpaya(admin, {
+    const quote = await quoteWithNcm(admin, {
       subtotal,
       origin,
       dest,
-      areaId: chosenArea.area_id,
-      weightKg,
+      fromBranch: String(lines[0].product?.ncm_branch ?? '') || ncmDefaultBranch(),
+      toBranch: chosenBranch.name,
       deliveryPaidBy,
     });
     if (!quote.ok) return NextResponse.json({ error: quote.error }, { status: 422 });
     const { pricing } = quote;
     const rate = quote.rate;
 
-    const areaLabel = String(chosenArea.search_title || chosenArea.area_name);
-    const deliveryLabel = `${input.delivery.address_line}, ${areaLabel} (near ${input.delivery.landmark})`;
+    const deliveryLabel = `${input.delivery.address_line} (near ${input.delivery.landmark}) — ${chosenBranch.name} branch`;
 
     const { data: order, error: orderError } = await admin
       .from('orders')
@@ -246,14 +246,8 @@ export async function POST(request: NextRequest) {
           contact: input.contact,
           address_line: input.delivery.address_line,
           landmark: input.delivery.landmark,
-          // The Upaya area this parcel is addressed to. Stored so dispatch needs no address matching.
-          area: {
-            area_id: chosenArea.area_id,
-            area_name: chosenArea.area_name,
-            search_title: chosenArea.search_title,
-            location_id: chosenArea.location_id,
-            hub_name: chosenArea.hub_name,
-          },
+          // The NCM branch this parcel is addressed to. Stored so dispatch needs no address matching.
+          branch: { name: chosenBranch.name, district: chosenBranch.district ?? null },
           place: place ? { label: place.label, lat: place.lat, lon: place.lon } : null,
           distance_km: pricing.distanceKm,
           distance_estimated: origin.estimated,

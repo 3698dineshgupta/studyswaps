@@ -47,7 +47,7 @@ const listingSchema = z.object({
    * but no longer collected by the listing form and no longer required.
    */
   pickup: z.object({
-    area_id: z.number().int().positive(),
+    branch: z.string().trim().min(2).max(60),
     place: z.object({ label: z.string().max(300), lat: z.number(), lon: z.number(), sig: z.string(), city: z.string().optional() }).optional(),
     address_line: z.string().trim().min(5).max(200),
     landmark: z.string().trim().min(3).max(150),
@@ -172,30 +172,30 @@ export async function POST(request: NextRequest) {
     const pickup = data.pickup && (!data.pickup.place || verifyPlace(data.pickup.place)) ? data.pickup : null;
 
     /**
-     * The seller's Upaya pickup area, resolved from our own cache. Only the id comes from the browser;
-     * everything the listing is placed by is read back here, so it cannot be substituted.
+     * The seller's pickup branch, resolved from our own cache. Only the name comes from the browser,
+     * and it must be one WE may send from — `is_assigned` — or a parcel could be booked from a branch
+     * our account cannot originate at, which NCM would reject at create time.
      */
-    const { data: pickupArea } = pickup?.area_id
-      ? await admin.from('upaya_areas').select('area_id, area_name, search_title, location_id, hub_name').eq('area_id', pickup.area_id).maybeSingle()
+    const { data: pickupBranch } = pickup?.branch
+      ? await admin.from('ncm_branches').select('name, district, is_assigned').eq('name', pickup.branch.toUpperCase()).maybeSingle()
       : { data: null };
-    if (pickup?.area_id && !pickupArea) {
-      return NextResponse.json({ error: 'That pickup area is no longer available. Please choose it again.' }, { status: 422 });
+    if (pickup?.branch && (!pickupBranch || !pickupBranch.is_assigned)) {
+      return NextResponse.json({ error: 'That pickup branch is not one we can collect from. Please choose another.' }, { status: 422 });
     }
 
     /**
      * Which launch city the listing belongs to, used for city filtering across the marketplace.
      *
-     * The chosen area decides it now: its name carries the city ("Kathmandu-New Baneshwore Chowk-
-     * Kathmandu", "Butwal-Belbaas-Rupandehi"). The map point is only consulted for older clients that
-     * still send one, and the free-text location last of all.
+     * The chosen branch decides it: its name and district carry the town. The map point is only
+     * consulted for older clients that still send one, and the free-text location last of all.
      */
-    const areaText = pickupArea ? `${pickupArea.search_title ?? ''} ${pickupArea.hub_name ?? ''}` : '';
+    const branchText = pickupBranch ? `${pickupBranch.name} ${pickupBranch.district ?? ''}` : '';
     const listingCity =
-      cityFromText(areaText) ??
+      cityFromText(branchText) ??
       (pickup?.place ? cityOfPoint(pickup.place.lat, pickup.place.lon) : null) ??
       cityFromText(data.location);
-    if (!listingCity) return NextResponse.json({ error: 'We currently serve Kathmandu and Butwal. Please choose a pickup area inside one of them.' }, { status: 400 });
-    const listingLocation = withCityName(pickupArea?.search_title ?? pickup?.place?.label ?? data.location ?? '', listingCity);
+    if (!listingCity) return NextResponse.json({ error: 'We currently serve Kathmandu and Butwal. Please choose a pickup branch inside one of them.' }, { status: 400 });
+    const listingLocation = withCityName(pickupBranch?.district || pickupBranch?.name || pickup?.place?.label || data.location || '', listingCity);
     const { data: product, error: productError } = await admin.from('products').insert({
         seller_id: profile.id,
         category_id: category.id,
@@ -208,6 +208,8 @@ export async function POST(request: NextRequest) {
         original_price: data.original_price ?? null,
         is_negotiable: data.negotiable,
         weight_kg: data.weight_kg ?? null,
+        // The branch our courier collects this listing from. bookDelivery reads it as fbranch.
+        ncm_branch: pickupBranch?.name ?? null,
         delivery_paid_by: deliveryPaidBy,
         location: listingLocation,
         preferred_meeting_point: data.preferred_meeting_point || null,
@@ -229,11 +231,11 @@ export async function POST(request: NextRequest) {
         product_id: product.id,
         latitude: pickup.place ? pickup.place.lat : point.lat,
         longitude: pickup.place ? pickup.place.lon : point.lon,
-        address: [pickup.address_line, pickupArea?.search_title ?? pickup.place?.label].filter(Boolean).join(', '),
+        address: [pickup.address_line, pickupBranch?.name ?? pickup.place?.label].filter(Boolean).join(', '),
         landmark: pickup.landmark,
-        ...(pickupArea ? { upaya_area_id: pickupArea.area_id, upaya_location_id: pickupArea.location_id } : {}),
+
       });
-      if (pickupError) console.error('[products] pickup location not saved (run migrations 006 / 017):', pickupError.message);
+      if (pickupError) console.error('[products] pickup location not saved (run migration 006):', pickupError.message);
     }
 
     // Photos: Cloudinary resizes/compresses on upload and serves from a CDN.

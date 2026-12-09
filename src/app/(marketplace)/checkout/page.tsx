@@ -33,15 +33,15 @@ export default function CheckoutPage() {
   // Price the cart as soon as the delivery AREA is chosen: that is what the courier quotes against.
   // The optional map pin is sent too, but only affects the distance shown and the fallback price.
   // (The server recomputes everything again when the order is placed — this quote is display only.)
-  const area = delivery.area;
+  const branch = delivery.branch;
   useEffect(() => {
-    if (!area) { setQuote({ pricing: null, estimated: false, loading: false, error: null }); return; }
+    if (!branch) { setQuote({ pricing: null, estimated: false, loading: false, error: null }); return; }
     let cancelled = false;
     setQuote((q) => ({ ...q, loading: true, error: null }));
     fetch('/api/delivery/quote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ areaId: area.areaId }),
+      body: JSON.stringify({ branch: branch.name }),
     })
       .then(async (res) => {
         const json = await res.json().catch(() => ({}));
@@ -51,7 +51,7 @@ export default function CheckoutPage() {
       })
       .catch(() => !cancelled && setQuote({ pricing: null, estimated: false, loading: false, error: 'Network error — please try again' }));
     return () => { cancelled = true; };
-  }, [area]);
+  }, [branch]);
 
   const p = quote.pricing;
   // What the BUYER is charged: zero when the seller offered to cover the courier.
@@ -75,7 +75,7 @@ export default function CheckoutPage() {
 
   const handlePlaceOrder = async () => {
     const problem = validateDelivery(delivery);
-    if (problem || !delivery.area) { toast.error(problem || 'Choose your delivery area'); setStep(1); return; }
+    if (problem || !delivery.branch) { toast.error(problem || 'Choose your delivery branch'); setStep(1); return; }
 
     setLoading(true);
     try {
@@ -84,7 +84,7 @@ export default function CheckoutPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           delivery: {
-            area_id: delivery.area.areaId,
+            branch: delivery.branch.name,
             address_line: delivery.address_line.trim(),
             landmark: delivery.landmark.trim(),
           },
