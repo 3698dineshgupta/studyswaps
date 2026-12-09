@@ -57,7 +57,12 @@ export async function GET(request: NextRequest) {
       hubName: a.hubName,
     }));
 
-    return NextResponse.json({ areas, filteredToCity: filtered });
+    // Upaya's area list is refreshed daily, so an answer is good for far longer than this. `private`
+    // because the response is tied to a signed-in session; a shared cache must never hold it.
+    return NextResponse.json(
+      { areas, filteredToCity: filtered },
+      { headers: { 'Cache-Control': 'private, max-age=600' } },
+    );
   } catch (err) {
     console.error('[API] delivery areas error:', err instanceof Error ? err.message : 'unknown');
     return NextResponse.json({ error: 'Could not load delivery areas' }, { status: 500 });

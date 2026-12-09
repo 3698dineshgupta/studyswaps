@@ -113,6 +113,29 @@ if (!env.NEXT_PUBLIC_SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
     }
   }
 
+  /**
+   * Schema smoke test.
+   *
+   * PostgREST answers a select naming a column that does not exist with an error, not an exception,
+   * so a typo surfaces as an empty result somewhere far away. That is exactly how `products(category)`
+   * — the column is `category_id`, with a `categories` relation — reached production and made
+   * checkout report "Your cart is empty" while the order summary showed two items.
+   *
+   * These are the real selects from the delivery path, run against the real database.
+   */
+  const selects = [
+    ['cart quote', () => db.from('cart_items').select('quantity, products(id, price, location, status, categories(slug))').limit(1)],
+    ['order items for booking', () => db.from('order_items').select('title, quantity, products(categories(slug))').limit(1)],
+    ['order lines', () => db.from('order_items').select('id, quantity, products(id, title, condition, price, status, seller_id, location, quantity, categories(slug))').limit(1)],
+    ['delivery + courier columns', () => db.from('deliveries').select('order_id, upaya_tracking_code, upaya_status, upaya_area_id, upaya_reference, upaya_booking_attempts').limit(1)],
+    ['seller pickup', () => db.from('product_pickups').select('address, upaya_area_id, upaya_location_id').limit(1)],
+  ]
+  for (const [name, run] of selects) {
+    const { error } = await run()
+    if (error) no(`select "${name}" is invalid: ${error.code ?? ''} ${error.message}`)
+    else ok(`select "${name}" matches the schema.`)
+  }
+
   if (areaCount === 0) {
     no('upaya_areas is EMPTY. Both address pickers return nothing and every delivery quote falls back. Run the area sync.')
   } else if (areaCount !== null) {

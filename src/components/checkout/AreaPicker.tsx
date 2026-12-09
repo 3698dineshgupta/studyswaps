@@ -38,6 +38,16 @@ export function splitAreaLabel(searchTitle: string, areaName: string, hubName?: 
   return label(full || areaName, hubName?.trim() || null)
 }
 
+/**
+ * Answers already fetched, shared by every picker on the page and kept for the whole visit.
+ *
+ * Upaya's area list is refreshed once a day, so an answer stays good far longer than a checkout
+ * lasts. Caching it means backspacing over a word costs nothing and a buyer who edits their address
+ * twice does not wait twice. Keyed by city as well as text, because the same query returns a
+ * different list in Kathmandu and in Butwal.
+ */
+const AREA_CACHE = new Map<string, AreaSelection[]>()
+
 interface AreaPickerProps {
   value: AreaSelection | null;
   onChange: (area: AreaSelection | null) => void;
@@ -78,6 +88,22 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
       setFailed(null);
       return;
     }
+
+    // Already answered this exact query: show it immediately and spend no request. Typing forwards
+    // and backspacing over the same word is the normal way people use a picker like this, so most
+    // keystrokes after the first few are repeats.
+    const key = `${city ?? '*'}|${q.toLowerCase()}`;
+    const hit = AREA_CACHE.get(key);
+    if (hit) {
+      seq.current++;
+      setResults(hit);
+      setFailed(null);
+      setLoading(false);
+      setActive(-1);
+      setOpen(true);
+      return;
+    }
+
     const mine = ++seq.current;
     const t = setTimeout(async () => {
       setLoading(true);
@@ -91,7 +117,11 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
           // indistinguishable from an area that genuinely does not exist.
           throw new Error(json.error || `Could not load areas (${res.status})`);
         }
-        setResults(json.areas ?? []);
+        const areas: AreaSelection[] = json.areas ?? [];
+        AREA_CACHE.set(key, areas);
+        // Bounded: a long checkout session must not grow this without limit.
+        if (AREA_CACHE.size > 200) AREA_CACHE.delete(AREA_CACHE.keys().next().value as string);
+        setResults(areas);
         setActive(-1);
       } catch (e) {
         if (mine !== seq.current) return;

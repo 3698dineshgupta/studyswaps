@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
 
     const { data: cart } = await supabase.from('carts').select('id').eq('profile_id', profile.id).maybeSingle();
     const { data: items } = cart
-      ? await supabase.from('cart_items').select('quantity, products(id, price, location, status, category)').eq('cart_id', cart.id)
+      ? await supabase.from('cart_items').select('quantity, products(id, price, location, status, categories(slug))').eq('cart_id', cart.id)
       : { data: null };
 
     /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -61,7 +61,8 @@ export async function POST(request: NextRequest) {
 
     // Upaya prices by weight, and listings do not record one, so it is estimated from the category.
     const totalQty = lines.reduce((s, l) => s + Number(l.quantity ?? 1), 0) || 1;
-    const weightKg = estimateWeightKg(lines[0].products.category, totalQty);
+    // `products` has category_id, not category — the slug comes through the categories relation.
+    const weightKg = estimateWeightKg(lines[0].products?.categories?.slug, totalQty);
 
     // Without a pin, measure from the buyer's city centre: only used for the distance on screen and
     // for the fallback price, never for the Upaya rate itself.

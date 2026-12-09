@@ -539,11 +539,11 @@ export async function bookDelivery(
   // Items, for the declared value and the description the warehouse sees.
   const { data: items } = await admin
     .from('order_items')
-    .select('title, quantity, products(category)')
+    .select('title, quantity, products(categories(slug))')
     .eq('order_id', orderId)
   const lines = items ?? []
   const itemSummary = lines.map((l: any) => `${l.title} x${l.quantity ?? 1}`).join('; ')
-  const categorySlug = (lines[0] as any)?.products?.category ?? null
+  const categorySlug = (lines[0] as any)?.products?.categories?.slug ?? null
   const totalQty = lines.reduce((sum: number, l: any) => sum + Number(l.quantity ?? 1), 0) || 1
 
   /**

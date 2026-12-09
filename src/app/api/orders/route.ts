@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
       if (o.status !== 'ACCEPTED') return NextResponse.json({ error: 'This offer is not accepted' }, { status: 409 });
       if (!o.expires_at || new Date(o.expires_at).getTime() < Date.now()) return NextResponse.json({ error: 'This offer has expired' }, { status: 409 });
 
-      const { data: product } = await admin.from('products').select('id, title, condition, price, status, seller_id, location, quantity').eq('id', o.product_id).maybeSingle();
+      const { data: product } = await admin.from('products').select('id, title, condition, price, status, seller_id, location, quantity, categories(slug)').eq('id', o.product_id).maybeSingle();
       if (!product || product.status !== 'ACTIVE' || product.seller_id !== o.seller_id) {
         return NextResponse.json({ error: 'This item is no longer available' }, { status: 409 });
       }
@@ -152,7 +152,7 @@ export async function POST(request: NextRequest) {
       const { data: cartItems } = cart
         ? await supabase
             .from('cart_items')
-            .select('id, quantity, products(id, title, condition, price, status, seller_id, location, quantity)')
+            .select('id, quantity, products(id, title, condition, price, status, seller_id, location, quantity, categories(slug))')
             .eq('cart_id', cart.id)
         : { data: null };
 
@@ -190,7 +190,8 @@ export async function POST(request: NextRequest) {
     // Delivery is charged at Upaya's own rate for the chosen area, passed through exactly. Upaya
     // prices by weight and listings do not record one, so it is estimated from the category.
     const totalQty = lines.reduce((sum: number, l: any) => sum + Number(l.quantity ?? 1), 0) || 1;
-    const weightKg = estimateWeightKg(lines[0].product.category, totalQty);
+    //  has category_id, not category — the slug comes through the categories relation.
+    const weightKg = estimateWeightKg(lines[0].product?.categories?.slug, totalQty);
     // No pin: the distance shown (and the fallback price) is measured from the buyer's city centre.
     const dest = place ?? centroidFor(lines[0].product.location);
 
