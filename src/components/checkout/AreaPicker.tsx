@@ -197,8 +197,14 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
       <AnimatePresence>
         {open && !value && (results.length > 0 || failed || (!loading && query.trim().length >= 2)) && (
           <motion.ul
-            {...popover}
             id={`${id}-list`}
+            // `popover` is a variants object, so it must be passed as `variants`. Spreading it put a
+            // truthy `hidden` prop on the element — a real HTML attribute — and the browser applied
+            // display:none. The list rendered correctly every time and was never visible.
+            variants={popover}
+            initial="hidden"
+            animate="show"
+            exit="hidden"
             role="listbox"
             className="absolute z-30 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border border-gray-200 bg-white py-1 shadow-lg"
           >
