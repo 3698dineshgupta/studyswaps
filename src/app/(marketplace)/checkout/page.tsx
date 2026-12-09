@@ -54,7 +54,9 @@ export default function CheckoutPage() {
   }, [area]);
 
   const p = quote.pricing;
-  const deliveryFee = p?.deliveryFee ?? 0;
+  // What the BUYER is charged: zero when the seller offered to cover the courier.
+  const deliveryFee = p?.buyerDeliveryFee ?? 0;
+  const sellerPaysDelivery = p?.deliveryPaidBy === 'SELLER';
   const grandTotal = p ? p.total : total + PLATFORM_FEE;
   const details = describeDelivery(delivery);
 
@@ -208,7 +210,7 @@ export default function CheckoutPage() {
                 <dt className="text-gray-500">Delivery{p && <span className="text-xs text-gray-400"> · {p.distanceKm} km</span>}</dt>
                 {/* No "from Rs. X" any more: the fee is the courier's rate for the chosen area, so we
                     do not know it, and cannot promise a floor, until an area is picked. */}
-                <dd>{p ? <AnimatedNumber value={deliveryFee} format={formatPrice} /> : <span className="text-xs text-gray-400">pick your area</span>}</dd>
+                <dd>{p ? (sellerPaysDelivery ? <span className="font-semibold text-green-600">Free</span> : <AnimatedNumber value={deliveryFee} format={formatPrice} />) : <span className="text-xs text-gray-400">pick your area</span>}</dd>
               </div>
               <div className="flex justify-between"><dt className="text-gray-500">Platform fee</dt><dd>{formatPrice(PLATFORM_FEE)}</dd></div>
               <div className="flex justify-between border-t pt-3 text-base font-bold">

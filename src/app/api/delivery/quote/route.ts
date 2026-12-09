@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
 
     const { data: cart } = await supabase.from('carts').select('id').eq('profile_id', profile.id).maybeSingle();
     const { data: items } = cart
-      ? await supabase.from('cart_items').select('quantity, products(id, price, location, status, categories(slug))').eq('cart_id', cart.id)
+      ? await supabase.from('cart_items').select('quantity, products(id, price, location, status, weight_kg, delivery_paid_by, categories(slug))').eq('cart_id', cart.id)
       : { data: null };
 
     /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -62,13 +62,19 @@ export async function POST(request: NextRequest) {
     // Upaya prices by weight, and listings do not record one, so it is estimated from the category.
     const totalQty = lines.reduce((s, l) => s + Number(l.quantity ?? 1), 0) || 1;
     // `products` has category_id, not category — the slug comes through the categories relation.
-    const weightKg = estimateWeightKg(lines[0].products?.categories?.slug, totalQty);
+    // The seller's declared weight wins; the category estimate is only for listings made before
+    // sellers were asked for one.
+    const declared = lines.reduce((sum: number, l: any) => sum + (Number(l.products?.weight_kg) || 0) * Number(l.quantity ?? 1), 0);
+    const weightKg = declared > 0 ? declared : estimateWeightKg(lines[0].products?.categories?.slug, totalQty);
+    // One order is one seller, so the first line decides who pays. A cart mixing both is priced as
+    // buyer-paid unless every item is free-delivery, which is the conservative reading.
+    const deliveryPaidBy = lines.every((l: any) => l.products?.delivery_paid_by === 'SELLER') ? 'SELLER' : 'BUYER';
 
     // Without a pin, measure from the buyer's city centre: only used for the distance on screen and
     // for the fallback price, never for the Upaya rate itself.
     const dest = place ?? centroidFor(lines[0].products.location);
 
-    const result = await quoteWithUpaya(admin, { subtotal, origin, dest, areaId, weightKg });
+    const result = await quoteWithUpaya(admin, { subtotal, origin, dest, areaId, weightKg, deliveryPaidBy });
     if (!result.ok) return NextResponse.json({ error: result.error }, { status: 422 });
 
     return NextResponse.json({

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { Check, ImageOff, Plus } from 'lucide-react'
+import { Check, ImageOff, Plus, Truck } from 'lucide-react'
 import { useCartControls } from '@/hooks/useCartItem'
 import type { CardProduct } from '@/components/marketplace/ProductCard'
 import { cn, formatPrice, formatRelativeTime, getSupabaseImageUrl, isCloudinaryUrl } from '@/lib/utils'
@@ -150,6 +150,15 @@ export default function ItemCard({
         </div>
 
         <p className="line-clamp-2 text-xs leading-snug text-ink-soft">{product.title}</p>
+
+        {/* The seller is covering the courier. Worth its own line: it is the difference between the
+            price shown and the price paid, which is the thing buyers compare on. */}
+        {product.delivery_paid_by === 'SELLER' && !soldOut && (
+          <span className="micro mt-auto inline-flex w-fit items-center gap-1 rounded bg-lime/25 px-1.5 py-1 text-lime-dark">
+            <Truck className="h-3 w-3" />
+            Free delivery
+          </span>
+        )}
       </div>
     </Link>
   )

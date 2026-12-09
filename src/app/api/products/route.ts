@@ -7,7 +7,7 @@ import { isCloudinaryConfigured, isOwnCloudinaryProductUrl, uploadImageToCloudin
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
 import { verifyPlace } from '@/lib/geo';
 import { cityFromText, cityOfPoint, cityOrFilter, isCitySlug, withCityName } from '@/lib/cities';
-import { centroidFor } from '@/lib/pricing';
+import { canOfferFreeDelivery, centroidFor } from '@/lib/pricing';
 import { resolveCityForUser } from '@/lib/city';
 import { z } from 'zod';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
@@ -33,6 +33,10 @@ const listingSchema = z.object({
   price: z.coerce.number().positive().max(9999999),
   original_price: optionalNumber(z.number().positive().max(9999999)),
   negotiable: z.boolean().default(false),
+  /** Parcel weight in kg, declared by the seller. The courier prices by it. */
+  weight_kg: z.coerce.number().positive().max(200).optional(),
+  /** Who pays the courier. SELLER means the listing advertises free delivery. */
+  delivery_paid_by: z.enum(['BUYER', 'SELLER']).default('BUYER'),
   location: z.string().max(200).optional(),
   preferred_meeting_point: z.string().max(200).optional(),
   /**
@@ -155,6 +159,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Choose a valid category' }, { status: 400 });
     }
 
+    /**
+     * Free delivery is re-checked here, never taken on the browser's word.
+     *
+     * The seller agrees to absorb the courier's charge out of this sale, so a listing priced too low
+     * to cover one would hand them a payout of nothing. The form disables the choice in that case;
+     * this is the server saying the same thing, because the form can be bypassed.
+     */
+    const deliveryPaidBy = data.delivery_paid_by === 'SELLER' && canOfferFreeDelivery(data.price) ? 'SELLER' : 'BUYER';
+
     // A map point is optional now, but one we did not sign is tampered with — drop it rather than trust it.
     const pickup = data.pickup && (!data.pickup.place || verifyPlace(data.pickup.place)) ? data.pickup : null;
 
@@ -194,6 +207,8 @@ export async function POST(request: NextRequest) {
         price: data.price,
         original_price: data.original_price ?? null,
         is_negotiable: data.negotiable,
+        weight_kg: data.weight_kg ?? null,
+        delivery_paid_by: deliveryPaidBy,
         location: listingLocation,
         preferred_meeting_point: data.preferred_meeting_point || null,
         year_purchased: data.year_purchased ?? null,

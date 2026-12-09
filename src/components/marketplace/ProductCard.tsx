@@ -25,6 +25,10 @@ export interface CardProduct {
   is_negotiable?: boolean
   /** Units in stock (defaults to 1 — most listings are one-of-a-kind) */
   quantity?: number
+  /** 'SELLER' means the seller is covering the courier, so the buyer pays no delivery. */
+  delivery_paid_by?: 'BUYER' | 'SELLER' | null
+  /** Parcel weight in kg, as the seller declared it. */
+  weight_kg?: number | null
   images?: { storage_path: string; is_primary?: boolean }[]
   product_images?: { storage_path: string; is_primary?: boolean }[]
   seller?: { full_name?: string; verification_status?: string; profile_photo?: string | null } | null

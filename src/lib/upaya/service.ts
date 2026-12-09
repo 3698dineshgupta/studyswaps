@@ -539,12 +539,18 @@ export async function bookDelivery(
   // Items, for the declared value and the description the warehouse sees.
   const { data: items } = await admin
     .from('order_items')
-    .select('title, quantity, products(categories(slug))')
+    .select('title, quantity, products(weight_kg, categories(slug))')
     .eq('order_id', orderId)
   const lines = items ?? []
   const itemSummary = lines.map((l: any) => `${l.title} x${l.quantity ?? 1}`).join('; ')
   const categorySlug = (lines[0] as any)?.products?.categories?.slug ?? null
   const totalQty = lines.reduce((sum: number, l: any) => sum + Number(l.quantity ?? 1), 0) || 1
+  // The seller declared this when listing, and they are the only one who can know it. The category
+  // estimate is now just a fallback for listings created before sellers were asked.
+  const declaredKg = lines.reduce(
+    (sum: number, l: any) => sum + (Number(l.products?.weight_kg) || 0) * Number(l.quantity ?? 1),
+    0,
+  )
 
   /**
    * Where Upaya collects from.
@@ -602,7 +608,7 @@ export async function bookDelivery(
     areaId,
     categorySlug,
     itemSummary,
-    weightKg: opts.weightKg ?? estimateWeightKg(categorySlug, totalQty),
+    weightKg: opts.weightKg ?? (declaredKg > 0 ? declaredKg : estimateWeightKg(categorySlug, totalQty)),
     categoryId: opts.categoryId,
     pickup,
   })

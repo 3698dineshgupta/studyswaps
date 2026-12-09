@@ -54,10 +54,20 @@ export function deliveryFeeForKm(km: number): number {
 
 export const commissionFor = (subtotal: number) => round2(subtotal * SELLER_COMMISSION_RATE)
 
+/** Who the courier's charge falls on. Set per listing by the seller. */
+export type DeliveryPaidBy = 'BUYER' | 'SELLER'
+
 export interface OrderPricing {
   distanceKm: number
   subtotal: number
+  /** The courier's charge for this parcel, whoever ends up paying it. */
   deliveryFee: number
+  /** Who pays it. */
+  deliveryPaidBy: DeliveryPaidBy
+  /** The part of the delivery fee charged to the buyer: 0 when the seller is absorbing it. */
+  buyerDeliveryFee: number
+  /** The part the seller absorbs. 0 on a normal order. */
+  sellerDeliveryCost: number
   platformFee: number
   /** What the buyer pays in total */
   total: number
@@ -72,21 +82,61 @@ export interface OrderPricing {
  * exact pass-through, no markup (see lib/upaya/rate.ts). The distance formula below is only used when
  * Upaya could not be reached, so an outage reproduces the old pricing instead of blocking the sale.
  */
-export function priceOrder(subtotal: number, distanceKm: number, deliveryFeeOverride?: number): OrderPricing {
+export function priceOrder(
+  subtotal: number,
+  distanceKm: number,
+  deliveryFeeOverride?: number,
+  deliveryPaidBy: DeliveryPaidBy = 'BUYER',
+): OrderPricing {
   const deliveryFee =
     typeof deliveryFeeOverride === 'number' && Number.isFinite(deliveryFeeOverride) && deliveryFeeOverride >= 0
       ? deliveryFeeOverride
       : deliveryFeeForKm(distanceKm)
   const commission = commissionFor(subtotal)
+
+  const sellerPays = deliveryPaidBy === 'SELLER'
+  const buyerDeliveryFee = sellerPays ? 0 : deliveryFee
+
+  /**
+   * A seller offering free delivery cannot end up owing us money.
+   *
+   * The seller commits to this when listing, before anyone knows the buyer's area or what the hub
+   * will weigh, so the real charge can land above what the sale leaves them. Capping their
+   * contribution at their own earnings means the platform absorbs the rest — rare, because the
+   * listing form only offers the choice when the price comfortably covers a typical delivery, and
+   * far better than a payout that reads as a debt.
+   */
+  const sellerDeliveryCost = sellerPays ? Math.min(deliveryFee, round2(subtotal - commission)) : 0
+
   return {
     distanceKm,
     subtotal: round2(subtotal),
     deliveryFee,
+    deliveryPaidBy,
+    buyerDeliveryFee,
+    sellerDeliveryCost: round2(sellerDeliveryCost),
     platformFee: PLATFORM_FEE,
-    total: round2(subtotal + deliveryFee + PLATFORM_FEE),
+    total: round2(subtotal + buyerDeliveryFee + PLATFORM_FEE),
     commission,
-    sellerNet: round2(subtotal - commission),
+    sellerNet: Math.max(0, round2(subtotal - commission - sellerDeliveryCost)),
   }
+}
+
+/**
+ * Can this seller afford to offer free delivery on this listing?
+ *
+ * The guard is what keeps the cap above from ever mattering: a Rs 200 item cannot absorb a Rs 180
+ * courier charge and leave the seller anything worth having. Requiring the earnings to cover roughly
+ * twice a typical delivery keeps the offer to items where it is a real discount rather than a
+ * donation, and leaves headroom for a heavier-than-expected parcel.
+ */
+export const FREE_DELIVERY_MIN_MARGIN = 2
+
+// `number`, not the inferred literal: DELIVERY is `as const`, so the default would otherwise narrow
+// the parameter to 150 and reject every other fee a caller passes.
+export function canOfferFreeDelivery(price: number, typicalDeliveryFee: number = DELIVERY.baseFee): boolean {
+  const net = round2(price - commissionFor(price))
+  return net >= typicalDeliveryFee * FREE_DELIVERY_MIN_MARGIN
 }
 
 /** Rough centres of the cities we launched in — used only when a listing has no exact coordinates. */

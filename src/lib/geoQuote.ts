@@ -2,7 +2,7 @@
  * Where an item ships from, and what an order costs to a given address. Server-side.
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { centroidFor, haversineKm, priceOrder, DELIVERY, type OrderPricing } from '@/lib/pricing'
+import { centroidFor, haversineKm, priceOrder, DELIVERY, type DeliveryPaidBy, type OrderPricing } from '@/lib/pricing'
 import { deliveryFeeFor, type DeliveryRate } from '@/lib/upaya/rate'
 
 export interface Origin { lat: number; lon: number; estimated: boolean; address?: string | null }
@@ -48,6 +48,8 @@ export async function quoteWithUpaya(
     dest: { lat: number; lon: number }
     areaId: number
     weightKg: number
+    /** Set from the listing. 'SELLER' means the buyer is charged nothing for delivery. */
+    deliveryPaidBy?: DeliveryPaidBy
   },
 ): Promise<QuoteResult> {
   const km = haversineKm(input.origin, input.dest)
@@ -58,7 +60,7 @@ export async function quoteWithUpaya(
   const rate = await deliveryFeeFor(admin, { areaId: input.areaId, weightKg: input.weightKg, fallbackKm: km })
   return {
     ok: true,
-    pricing: priceOrder(input.subtotal, km, rate.fee),
+    pricing: priceOrder(input.subtotal, km, rate.fee, input.deliveryPaidBy ?? 'BUYER'),
     estimated: input.origin.estimated,
     rate,
   }

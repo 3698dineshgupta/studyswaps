@@ -78,10 +78,20 @@ function DeliveryQuote({ quote, hasArea }: { quote: QuoteState; hasArea: boolean
           <motion.div key="ok" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={SPRING.soft}>
             <div className="flex items-baseline justify-between">
               <p className="text-sm text-ink-soft">
-                {byCourier ? 'Courier rate to your area' : 'Estimated for your area'}
+                {quote.pricing?.deliveryPaidBy === 'SELLER'
+                  ? 'The seller is covering delivery'
+                  : byCourier
+                    ? 'Courier rate to your area'
+                    : 'Estimated for your area'}
                 {quote.pricing.distanceKm > 0 && <span className="text-ink-muted"> · {quote.pricing.distanceKm} km from the seller</span>}
               </p>
-              <p className="font-display text-2xl font-extrabold text-ink">{formatPrice(quote.pricing.deliveryFee)}</p>
+              {/* The seller offered to cover the courier, so the buyer is charged nothing. The real
+                  charge is not hidden — it is simply not theirs to pay. */}
+              {quote.pricing.deliveryPaidBy === 'SELLER' ? (
+                <p className="font-display text-2xl font-extrabold text-green-600">Free</p>
+              ) : (
+                <p className="font-display text-2xl font-extrabold text-ink">{formatPrice(quote.pricing.buyerDeliveryFee)}</p>
+              )}
             </div>
             {!byCourier && <p className="mt-1 text-xs text-ink-muted">This is our standard estimate — the final fee for your area is confirmed when your order is placed.</p>}
           </motion.div>

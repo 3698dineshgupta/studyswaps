@@ -13,6 +13,7 @@ import { categoryMeta } from '@/components/marketplace/categoryMeta';
 import { CATEGORIES, PRODUCT_CONDITIONS } from '@/lib/constants';
 import type { AreaSelection } from '@/lib/delivery';
 import AreaPicker from '@/components/checkout/AreaPicker';
+import DeliveryChoice from './DeliveryChoice';
 import PhotoUploader, { uploadedCount, type PhotoItem } from '@/components/seller/PhotoUploader';
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
 import { commissionFor, SELLER_COMMISSION_RATE, WITHDRAWAL } from '@/lib/pricing';
@@ -26,8 +27,12 @@ interface FormState {
   price: string; original_price: string; negotiable: boolean; address_line: string; landmark: string;
   /** The seller's Upaya pickup area, chosen from Upaya's own list. */
   area: AreaSelection | null;
+  /** Parcel weight in kg. The courier prices by it, and only the seller can know it. */
+  weight_kg: string;
+  /** Who pays the courier: the buyer at checkout, or the seller out of their earnings. */
+  delivery_paid_by: 'BUYER' | 'SELLER';
 }
-const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, address_line: '', landmark: '', area: null };
+const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, address_line: '', landmark: '', area: null, weight_kg: '1', delivery_paid_by: 'BUYER' };
 
 const label = 'mb-1.5 block text-sm font-semibold text-ink-soft';
 const field = 'w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10';
@@ -90,6 +95,9 @@ export default function ListingForm() {
       const p = Number(form.price);
       if (!p || p <= 0) return 'Enter a price';
       if (form.original_price && Number(form.original_price) <= p) return 'Original price should be higher than your price';
+      const w = Number(form.weight_kg);
+      if (!w || w <= 0) return 'Tell us roughly how heavy the parcel is';
+      if (w > 200) return 'That is heavier than our courier carries (200 kg max)';
     }
     if (s === 3) {
       if (!form.area) return 'Choose the pickup area our courier collects from';
@@ -109,6 +117,7 @@ export default function ListingForm() {
         category: form.category, title: form.title, description: form.description, condition: form.condition,
         brand: form.brand, model: form.model, year_purchased: form.year_purchased, price: form.price, original_price: form.original_price,
         negotiable: form.negotiable, location: form.area?.searchTitle ?? '', preferred_meeting_point: '',
+        weight_kg: Number(form.weight_kg), delivery_paid_by: form.delivery_paid_by,
         photo_refs: photos.map((p) => p.ref).filter(Boolean),
         pickup: form.area ? { area_id: form.area.areaId, address_line: form.address_line.trim(), landmark: form.landmark.trim() } : undefined,
       }));
@@ -215,6 +224,19 @@ export default function ListingForm() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div><label className={label} htmlFor="p">Your price (Rs.)</label><input id="p" type="number" inputMode="numeric" min={1} className={cn(field, 'text-lg font-bold')} placeholder="0" value={form.price} onChange={(e) => set('price', e.target.value)} /></div>
                   <div><label className={label} htmlFor="op">Original price (optional)</label><input id="op" type="number" inputMode="numeric" min={1} className={field} placeholder="What it cost new" value={form.original_price} onChange={(e) => set('original_price', e.target.value)} /></div>
+                  {/* Weight and who pays for delivery: both are the seller's to decide, and both
+                      follow directly from the price they just set. */}
+                  <div className="sm:col-span-2">
+                    <DeliveryChoice
+                      weightKg={form.weight_kg}
+                      onWeight={(v) => set('weight_kg', v)}
+                      paidBy={form.delivery_paid_by}
+                      onPaidBy={(v) => set('delivery_paid_by', v)}
+                      price={Number(form.price) || 0}
+                      labelClass={label}
+                      fieldClass={field}
+                    />
+                  </div>
                 </div>
                 {form.price && form.original_price && Number(form.original_price) > Number(form.price) && (
                   <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl bg-green-50 p-3.5 text-sm font-medium text-green-800">

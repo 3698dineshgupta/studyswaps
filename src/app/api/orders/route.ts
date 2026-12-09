@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
       if (o.status !== 'ACCEPTED') return NextResponse.json({ error: 'This offer is not accepted' }, { status: 409 });
       if (!o.expires_at || new Date(o.expires_at).getTime() < Date.now()) return NextResponse.json({ error: 'This offer has expired' }, { status: 409 });
 
-      const { data: product } = await admin.from('products').select('id, title, condition, price, status, seller_id, location, quantity, categories(slug)').eq('id', o.product_id).maybeSingle();
+      const { data: product } = await admin.from('products').select('id, title, condition, price, status, seller_id, location, quantity, weight_kg, delivery_paid_by, categories(slug)').eq('id', o.product_id).maybeSingle();
       if (!product || product.status !== 'ACTIVE' || product.seller_id !== o.seller_id) {
         return NextResponse.json({ error: 'This item is no longer available' }, { status: 409 });
       }
@@ -152,7 +152,7 @@ export async function POST(request: NextRequest) {
       const { data: cartItems } = cart
         ? await supabase
             .from('cart_items')
-            .select('id, quantity, products(id, title, condition, price, status, seller_id, location, quantity, categories(slug))')
+            .select('id, quantity, products(id, title, condition, price, status, seller_id, location, quantity, weight_kg, delivery_paid_by, categories(slug))')
             .eq('cart_id', cart.id)
         : { data: null };
 
@@ -191,7 +191,12 @@ export async function POST(request: NextRequest) {
     // prices by weight and listings do not record one, so it is estimated from the category.
     const totalQty = lines.reduce((sum: number, l: any) => sum + Number(l.quantity ?? 1), 0) || 1;
     //  has category_id, not category — the slug comes through the categories relation.
-    const weightKg = estimateWeightKg(lines[0].product?.categories?.slug, totalQty);
+    // The seller's declared weight wins; the category estimate only covers listings made before
+    // sellers were asked for one.
+    const declaredKg = lines.reduce((sum: number, l: any) => sum + (Number(l.product?.weight_kg) || 0) * Number(l.quantity ?? 1), 0);
+    const weightKg = declaredKg > 0 ? declaredKg : estimateWeightKg(lines[0].product?.categories?.slug, totalQty);
+    // Free delivery only when every line offers it — the conservative reading of a mixed cart.
+    const deliveryPaidBy = lines.every((l: any) => l.product?.delivery_paid_by === 'SELLER') ? 'SELLER' : 'BUYER';
     // No pin: the distance shown (and the fallback price) is measured from the buyer's city centre.
     const dest = place ?? centroidFor(lines[0].product.location);
 
@@ -201,6 +206,7 @@ export async function POST(request: NextRequest) {
       dest,
       areaId: chosenArea.area_id,
       weightKg,
+      deliveryPaidBy,
     });
     if (!quote.ok) return NextResponse.json({ error: quote.error }, { status: 422 });
     const { pricing } = quote;
@@ -225,6 +231,16 @@ export async function POST(request: NextRequest) {
         // every such order by this column.
         delivery_rate_source: rate?.source ?? 'fallback',
         delivery_rate_quoted: rate?.quoted ?? null,
+        /**
+         * Who paid the courier, and what the seller actually earns.
+         *
+         * seller_net is settled here rather than recomputed later. The old rule — subtotal minus
+         * commission — was simple enough to repeat in five places; once the seller can also absorb
+         * the delivery charge, repeating it is five chances to disagree about a real payout.
+         */
+        delivery_paid_by: pricing.deliveryPaidBy,
+        seller_delivery_cost: pricing.sellerDeliveryCost,
+        seller_net: pricing.sellerNet,
         delivery_address: {
           type: 'home',
           contact: input.contact,

@@ -113,7 +113,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
     queryKey: ['seller-more', seller?.id, id], enabled: !!seller?.id && later,
     queryFn: async () => {
       const { data } = await (await getSupabase()).from('products')
-        .select('id, title, price, original_price, condition, location, is_negotiable, quantity, created_at, profiles!products_seller_id_fkey(full_name, verification_status, profile_photo), product_images(storage_path, is_primary), categories(name, slug)')
+        .select('id, title, price, original_price, condition, location, is_negotiable, quantity, delivery_paid_by, weight_kg, created_at, profiles!products_seller_id_fkey(full_name, verification_status, profile_photo), product_images(storage_path, is_primary), categories(name, slug)')
         .eq('seller_id', seller.id).eq('status', 'ACTIVE').neq('id', id).order('created_at', { ascending: false }).limit(5);
       return ((data ?? []) as any[]).map((p) => ({ ...p, images: p.product_images, seller: p.profiles, category: p.categories })) as CardProduct[];
     },

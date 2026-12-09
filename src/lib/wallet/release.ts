@@ -17,7 +17,7 @@ const fmt = (n: number) => `Rs. ${n.toLocaleString('en-NP')}`
 export async function releaseOrderFunds(admin: SupabaseClient, orderId: string): Promise<ReleaseOutcome> {
   const { data: order } = await admin
     .from('orders')
-    .select('id, order_number, seller_id, subtotal')
+    .select('id, order_number, seller_id, subtotal, seller_net')
     .eq('id', orderId)
     .single()
   if (!order) return { released: false, reason: 'order_not_found' }
@@ -32,8 +32,18 @@ export async function releaseOrderFunds(admin: SupabaseClient, orderId: string):
   if (types.has('SALE_RELEASED')) return { released: false, reason: 'already_released' }
   if (!types.has('SALE_PENDING')) return { released: false, reason: 'not_credited' }
 
+  /**
+   * The payout settled when the order was created.
+   *
+   * It already accounts for any delivery the seller agreed to absorb, which this function cannot
+   * work out from the subtotal alone. Orders placed before migration 018 have no stored value and
+   * fall back to the original rule.
+   */
   const subtotal = Number(order.subtotal)
-  const net = Math.round((subtotal - commissionFor(subtotal)) * 100) / 100
+  const net =
+    order.seller_net === null || order.seller_net === undefined
+      ? Math.round((subtotal - commissionFor(subtotal)) * 100) / 100
+      : Number(order.seller_net)
 
   const { error } = await admin.rpc('release_pending_to_available', {
     p_seller_id: order.seller_id,

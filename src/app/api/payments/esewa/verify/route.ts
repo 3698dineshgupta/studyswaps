@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
 
     const { data: order } = await admin
       .from('orders')
-      .select('id, order_number, subtotal, total, seller_id, buyer_id')
+      .select('id, order_number, subtotal, total, seller_id, buyer_id, seller_net, seller_delivery_cost, delivery_paid_by')
       .eq('id', payment.order_id)
       .single();
 
@@ -189,7 +189,12 @@ Transaction: ${callback.transaction_code}`).catch(() => {});
     // Delivery and platform fees belong to StudySwaps and are never credited to the seller.
     const subtotal = Number(order.subtotal);
     const commission = commissionFor(subtotal);
-    const sellerNet = Math.round((subtotal - commission) * 100) / 100;
+    // Settled when the order was created, so it already reflects any delivery the seller absorbed.
+    // Orders from before migration 018 have no stored value and fall back to the original rule.
+    const sellerNet = order.seller_net === null || order.seller_net === undefined
+      ? Math.round((subtotal - commission) * 100) / 100
+      : Number(order.seller_net);
+    const absorbed = Number(order.seller_delivery_cost ?? 0);
     const { error: creditError } = await admin.rpc('credit_seller_pending', {
       p_seller_id: order.seller_id,
       p_amount: sellerNet,
@@ -201,7 +206,7 @@ Transaction: ${callback.transaction_code}`).catch(() => {});
         .from('wallet_ledger')
         .update({
           reference: `Order ${order.order_number}`,
-          description: `Sale Rs. ${subtotal} − ${SELLER_COMMISSION_RATE * 100}% StudySwaps fee Rs. ${commission} = Rs. ${sellerNet} (held until delivery is confirmed)`,
+          description: `Sale Rs. ${subtotal} − ${SELLER_COMMISSION_RATE * 100}% StudySwaps fee Rs. ${commission}${absorbed > 0 ? ` − Rs. ${absorbed} delivery you covered` : ''} = Rs. ${sellerNet} (held until delivery is confirmed)`,
         })
         .eq('order_id', order.id)
         .eq('transaction_type', 'SALE_PENDING');
@@ -221,7 +226,7 @@ Transaction: ${callback.transaction_code}`).catch(() => {});
 
     await Promise.all([
       notify(order.buyer_id, { type: 'PAYMENT_UPDATE', title: 'Payment received', body: `We received your payment for order ${order.order_number}. The seller has been notified.`, actionUrl: `/orders/${order.id}`, email: { subject: `Payment received for order ${order.order_number}`, cta: 'View my order' } }),
-      notify(order.seller_id, { type: 'ORDER_UPDATE', title: 'New order to prepare', body: `Order ${order.order_number} has been paid. You'll earn Rs. ${sellerNet.toLocaleString()} (after the ${SELLER_COMMISSION_RATE * 100}% fee) once delivery is confirmed. Please get the item ready for handover.`, actionUrl: `/dashboard/orders`, email: { subject: `New order ${order.order_number} — please get the item ready`, cta: 'See the order' } }),
+      notify(order.seller_id, { type: 'ORDER_UPDATE', title: 'New order to prepare', body: `Order ${order.order_number} has been paid. You'll earn Rs. ${sellerNet.toLocaleString()} (after the ${SELLER_COMMISSION_RATE * 100}% fee${absorbed > 0 ? ` and the Rs. ${absorbed} delivery you offered to cover` : ''}) once delivery is confirmed. Please get the item ready for handover.`, actionUrl: `/dashboard/orders`, email: { subject: `New order ${order.order_number} — please get the item ready`, cta: 'See the order' } }),
     ]);
 
     TelegramService.sendAdminNotification(
