@@ -23,9 +23,9 @@ import { cn, formatPrice, formatRelativeTime, getSupabaseImageUrl, isCloudinaryU
  */
 
 const CONDITION: Record<string, { label: string; tone: string }> = {
-  NEW: { label: 'New', tone: 'bg-jade-100 text-jade-800' },
-  LIKE_NEW: { label: 'Like new', tone: 'bg-jade-100 text-jade-800' },
-  GOOD: { label: 'Good', tone: 'bg-forest/10 text-forest' },
+  NEW: { label: 'New', tone: 'bg-violet-100 text-violet-800' },
+  LIKE_NEW: { label: 'Like new', tone: 'bg-violet-100 text-violet-800' },
+  GOOD: { label: 'Good', tone: 'bg-violet-900/10 text-violet-900' },
   FAIR: { label: 'Fair', tone: 'bg-amber-100 text-amber-800' },
   POOR: { label: 'Well used', tone: 'bg-stone-200 text-stone-700' },
 }
@@ -61,10 +61,10 @@ function AddOne({ product }: { product: CardProduct }) {
       }}
       aria-label={inCart ? `${product.title} is in your cart` : `Add ${product.title} to cart`}
       className={cn(
-        'absolute bottom-2 right-2 z-10 flex h-9 w-9 items-center justify-center rounded-xl border-2 shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-1',
+        'absolute bottom-2 right-2 z-10 flex h-9 w-9 items-center justify-center rounded-xl border-2 shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-900 focus-visible:ring-offset-1',
         inCart
-          ? 'cursor-default border-forest bg-forest text-lime'
-          : 'border-lime-600/70 bg-lime text-jade-800 hover:scale-105 active:scale-95',
+          ? 'cursor-default border-violet-900 bg-violet-900 text-sun'
+          : 'border-sun-600/70 bg-sun text-violet-800 hover:scale-105 active:scale-95',
       )}
     >
       {inCart ? <Check className="h-4 w-4" strokeWidth={3} /> : <Plus className="h-4 w-4" strokeWidth={3} />}
@@ -94,7 +94,7 @@ export default function ItemCard({
     <Link
       href={`/product/${product.id}`}
       className={cn(
-        'pressable group relative flex w-[150px] flex-col overflow-hidden rounded-2xl border border-black/5 bg-paper text-left shadow-[0_1px_2px_rgba(11,43,31,0.05)] transition-shadow hover:shadow-[0_8px_24px_-12px_rgba(11,43,31,0.35)] sm:w-[168px]',
+        'pressable group relative flex w-[150px] flex-col overflow-hidden rounded-2xl border border-black/5 bg-paper text-left shadow-[0_1px_2px_rgba(22,10,58,0.05)] transition-shadow hover:shadow-[0_8px_24px_-12px_rgba(22,10,58,0.35)] sm:w-[168px]',
         soldOut && 'opacity-60',
         className,
       )}
@@ -117,7 +117,7 @@ export default function ItemCard({
 
         {/* The seal. Quiet, but on nearly every card — it is the fact that defines the marketplace. */}
         {!soldOut && units === 1 && (
-          <span className="micro absolute left-2 top-2 rounded-md bg-forest/90 px-1.5 py-1 text-paper backdrop-blur-sm">
+          <span className="micro absolute left-2 top-2 rounded-md bg-violet-900/90 px-1.5 py-1 text-paper backdrop-blur-sm">
             1 of 1
           </span>
         )}
@@ -154,7 +154,7 @@ export default function ItemCard({
         {/* The seller is covering the courier. Worth its own line: it is the difference between the
             price shown and the price paid, which is the thing buyers compare on. */}
         {product.delivery_paid_by === 'SELLER' && !soldOut && (
-          <span className="micro mt-auto inline-flex w-fit items-center gap-1 rounded bg-jade-100 px-1.5 py-1 text-jade-800">
+          <span className="micro mt-auto inline-flex w-fit items-center gap-1 rounded bg-violet-100 px-1.5 py-1 text-violet-800">
             <Truck className="h-3 w-3" />
             Free delivery
           </span>

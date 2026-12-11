@@ -39,8 +39,8 @@ export default function ForgotPasswordPage() {
     return (
       <div className="w-full max-w-md">
         <div className="bg-paper rounded-2xl shadow-xl border border-gray-100 p-8 text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-jade-100 rounded-full mb-5">
-            <CheckCircle className="w-8 h-8 text-jade-600" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-violet-100 rounded-full mb-5">
+            <CheckCircle className="w-8 h-8 text-violet-600" />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Check your email</h2>
           <p className="text-gray-500 mb-6">

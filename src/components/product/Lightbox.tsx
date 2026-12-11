@@ -120,7 +120,7 @@ export default function Lightbox({ images, title, open, index, onIndexChange, on
                 <motion.button
                   key={img.storage_path + i} type="button" onClick={() => go(i)} aria-label={`Show photo ${i + 1}`} aria-current={i === index}
                   whileTap={{ scale: 0.94 }} transition={SPRING.snappy}
-                  className={cn('relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 transition-all sm:h-16 sm:w-16', i === index ? 'border-forest-600' : 'border-transparent opacity-55 hover:opacity-100')}
+                  className={cn('relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 transition-all sm:h-16 sm:w-16', i === index ? 'border-violet-700' : 'border-transparent opacity-55 hover:opacity-100')}
                 >
                   <Image src={src(i, 160)} alt="" fill sizes="64px" unoptimized={isCloudinaryUrl(src(i, 160))} className="object-cover" />
                 </motion.button>

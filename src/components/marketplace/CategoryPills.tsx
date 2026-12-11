@@ -39,14 +39,14 @@ function AllCategoriesSheet({ open, onClose, active }: { open: boolean; onClose:
               <button type="button" onClick={onClose} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-ink-soft"><X className="h-4 w-4" /></button>
             </div>
             <div className="grid grid-cols-3 gap-2.5">
-              <Link href="/browse" onClick={onClose} className={cn('flex flex-col items-center gap-2 rounded-2xl border p-3 text-center text-xs font-semibold', !active ? 'border-jade-300 bg-jade-50 text-forest' : 'border-gray-100 bg-gray-50 text-ink-soft')}>
+              <Link href="/browse" onClick={onClose} className={cn('flex flex-col items-center gap-2 rounded-2xl border p-3 text-center text-xs font-semibold', !active ? 'border-violet-300 bg-violet-50 text-violet-900' : 'border-gray-100 bg-gray-50 text-ink-soft')}>
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper shadow-soft"><LayoutGrid className="h-5 w-5" /></span>All items
               </Link>
               {CATEGORIES.map((cat, i) => {
                 const { Icon, tint } = categoryMeta(cat.slug)
                 return (
                   <motion.div key={cat.slug} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * (i + 1), duration: 0.25 }}>
-                    <Link href={`/browse?category=${cat.slug}`} onClick={onClose} className={cn('flex h-full flex-col items-center gap-2 rounded-2xl border p-3 text-center text-xs font-semibold', active === cat.slug ? 'border-jade-300 bg-jade-50 text-forest' : 'border-gray-100 bg-gray-50 text-ink-soft')}>
+                    <Link href={`/browse?category=${cat.slug}`} onClick={onClose} className={cn('flex h-full flex-col items-center gap-2 rounded-2xl border p-3 text-center text-xs font-semibold', active === cat.slug ? 'border-violet-300 bg-violet-50 text-violet-900' : 'border-gray-100 bg-gray-50 text-ink-soft')}>
                       <span className={cn('flex h-10 w-10 items-center justify-center rounded-xl', tint)}><Icon className="h-5 w-5" /></span>
                       {cat.name}
                     </Link>
@@ -76,7 +76,7 @@ export default function CategoryPills({ className }: { className?: string }) {
     <LayoutGroup id="category-pills">
       <div className="flex items-center gap-1">
       {/* Opens the full list — every category in one view, right beside the strip */}
-      <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" aria-label="Show all categories" className="flex shrink-0 items-center gap-1.5 rounded-full bg-forest px-3 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_-8px_rgba(11,43,31,0.8)] transition-transform active:scale-95 lg:hidden">
+      <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" aria-label="Show all categories" className="flex shrink-0 items-center gap-1.5 rounded-full bg-violet-900 px-3 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_-8px_rgba(22,10,58,0.8)] transition-transform active:scale-95 lg:hidden">
         <LayoutGrid className="h-4 w-4" /> All
       </button>
       <nav aria-label="Categories" className={cn('no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-2', className)}>
@@ -90,10 +90,10 @@ export default function CategoryPills({ className }: { className?: string }) {
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
                   'group relative flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors',
-                  isActive ? 'text-forest' : 'text-ink-soft hover:bg-paper hover:text-ink hover:shadow-soft'
+                  isActive ? 'text-violet-900' : 'text-ink-soft hover:bg-paper hover:text-ink hover:shadow-soft'
                 )}
               >
-                {isActive && <motion.span layoutId="category-active" transition={SPRING.snappy} className="absolute inset-0 rounded-full bg-jade-100 ring-1 ring-jade-100" />}
+                {isActive && <motion.span layoutId="category-active" transition={SPRING.snappy} className="absolute inset-0 rounded-full bg-violet-100 ring-1 ring-violet-100" />}
                 <Icon className="relative h-4 w-4 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" strokeWidth={2} aria-hidden />
                 <span className="relative">{cat.name}</span>
               </Link>

@@ -89,7 +89,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
     : 0
 
   return (
-    <article className={cn('group card-hover relative flex h-full flex-col has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-forest-600 has-[a:focus-visible]:ring-offset-2', className)}>
+    <article className={cn('group card-hover relative flex h-full flex-col has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-violet-700 has-[a:focus-visible]:ring-offset-2', className)}>
       {/* Image is the visual focus */}
       <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
         {src ? (
@@ -116,7 +116,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
         </div>
 
         {discount > 0 && (
-          <span className="absolute bottom-2.5 left-2.5 rounded-md bg-forest px-2 py-0.5 text-[11px] font-bold text-white shadow-soft">-{discount}%</span>
+          <span className="absolute bottom-2.5 left-2.5 rounded-md bg-violet-900 px-2 py-0.5 text-[11px] font-bold text-white shadow-soft">-{discount}%</span>
         )}
 
         {/* Quick add — sits above the stretched link, so tapping it never opens the product */}
@@ -126,7 +126,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-3.5">
-        {category?.name && <span className="text-[11px] font-semibold uppercase tracking-wider text-jade-600">{category.name}</span>}
+        {category?.name && <span className="text-[11px] font-semibold uppercase tracking-wider text-violet-600">{category.name}</span>}
 
         <h3 className="line-clamp-2 font-display text-[15px] font-semibold leading-snug text-ink">
           {/* Stretched link: the whole card is clickable without nesting the heart button inside an <a> */}

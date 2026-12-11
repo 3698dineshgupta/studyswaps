@@ -67,7 +67,7 @@ function Description({ text }: { text: string }) {
         <p className="whitespace-pre-line text-[15px] leading-relaxed text-ink-soft">{text}</p>
         {!open && long && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent" />}
       </motion.div>
-      {long && <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-2 text-sm font-semibold text-jade-600 hover:text-forest">{open ? 'Show less' : 'Show more'}</button>}
+      {long && <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="mt-2 text-sm font-semibold text-violet-600 hover:text-violet-900">{open ? 'Show less' : 'Show more'}</button>}
     </div>
   );
 }
@@ -167,7 +167,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
 
   const cartButton = (className?: string) => inCart > 0 ? (
     <div className={cn('flex gap-2', className)}>
-      <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={() => router.push('/cart')} className="flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-forest bg-jade-50 px-3 text-sm font-bold text-forest">
+      <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={() => router.push('/cart')} className="flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-2 border-violet-900 bg-violet-50 px-3 text-sm font-bold text-violet-900">
         <Check className="h-4 w-4 shrink-0" strokeWidth={3} /> View cart
       </motion.button>
       <button type="button" onClick={() => decrement()} aria-label="Remove from cart" className="flex h-12 w-10 shrink-0 items-center justify-center rounded-full border-2 border-gray-200 bg-paper text-gray-400 transition-colors hover:border-red-200 hover:text-red-500"><X className="h-4 w-4" /></button>
@@ -206,15 +206,15 @@ function ProductView({ product, id }: { product: any; id: string }) {
         <motion.div variants={stagger(0.07, 0.05)} initial={false} animate="show" className="space-y-6">
           <motion.div variants={fadeUp} className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              {verified && <span className="flex items-center gap-1 rounded-full bg-forest px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-lime"><BadgeCheck className="h-3.5 w-3.5" /> Verified seller</span>}
-              <span className="flex items-center gap-1 rounded-full bg-forest px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-lime"><Truck className="h-3.5 w-3.5" /> Doorstep delivery</span>
+              {verified && <span className="flex items-center gap-1 rounded-full bg-violet-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-sun"><BadgeCheck className="h-3.5 w-3.5" /> Verified seller</span>}
+              <span className="flex items-center gap-1 rounded-full bg-violet-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-sun"><Truck className="h-3.5 w-3.5" /> Doorstep delivery</span>
               {condition && <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ink-soft">{condition.label}</span>}
               {sold && <span className="rounded-full bg-red-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-red-700">Sold</span>}
             </div>
             <h1 className="font-display text-[26px] font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">{product.title}</h1>
             <div className="flex flex-wrap items-center gap-3">
               <Price value={Number(product.price)} original={product.original_price} size="xl" showDiscount />
-              {product.negotiable && <span className="rounded-full bg-jade-100 px-2.5 py-1 text-xs font-bold text-jade-800 ring-1 ring-jade-300">Negotiable</span>}
+              {product.negotiable && <span className="rounded-full bg-violet-100 px-2.5 py-1 text-xs font-bold text-violet-800 ring-1 ring-violet-300">Negotiable</span>}
               {product.negotiable && !sold && (
                 <MakeOfferTrigger productId={product.id} sellerId={product.seller_id} price={Number(product.price)} />
               )}
@@ -232,10 +232,10 @@ function ProductView({ product, id }: { product: any; id: string }) {
           <motion.div variants={fadeUp} className="hidden space-y-3 lg:block">
             <div className="flex gap-3">
               {cartButton('flex-1')}
-              <motion.button type="button" whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }} onClick={onBuyNow} disabled={sold || isAdding} className="btn-primary h-12 flex-1 rounded-full text-sm font-bold shadow-[0_14px_30px_-12px_rgba(11,43,31,0.8)]"><Zap className="h-4 w-4" /> Buy Now</motion.button>
+              <motion.button type="button" whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }} onClick={onBuyNow} disabled={sold || isAdding} className="btn-primary h-12 flex-1 rounded-full text-sm font-bold shadow-[0_14px_30px_-12px_rgba(22,10,58,0.8)]"><Zap className="h-4 w-4" /> Buy Now</motion.button>
               {wishBtn(cn('flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 transition-colors', wished ? 'border-rose-300 bg-rose-50' : 'border-gray-200 bg-paper text-gray-400 hover:border-rose-300 hover:text-rose-400'))}
             </div>
-            <p className="flex items-center gap-2 text-xs text-ink-muted"><CreditCard className="h-3.5 w-3.5 text-jade-600" /> Secure payment via eSewa · delivery at our courier’s rate for your area · Rs. {PLATFORM_FEE} platform fee</p>
+            <p className="flex items-center gap-2 text-xs text-ink-muted"><CreditCard className="h-3.5 w-3.5 text-violet-600" /> Secure payment via eSewa · delivery at our courier’s rate for your area · Rs. {PLATFORM_FEE} platform fee</p>
           </motion.div>
 
           <motion.section variants={fadeUp} className="rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft" aria-labelledby="about-h">
@@ -250,7 +250,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
               <Avatar name={seller?.full_name} src={seller?.profile_photo} size="lg" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display font-bold text-ink">{seller?.full_name}</p>
-                {verified && <p className="flex items-center gap-1 text-xs font-semibold text-jade-600"><BadgeCheck className="h-3.5 w-3.5" /> Verified seller</p>}
+                {verified && <p className="flex items-center gap-1 text-xs font-semibold text-violet-600"><BadgeCheck className="h-3.5 w-3.5" /> Verified seller</p>}
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-ink-muted">
                   <Rating value={seller?.seller_rating} count={seller?.seller_review_count} />
                   {!!listingCount && <span>{listingCount} {listingCount === 1 ? 'listing' : 'listings'}</span>}
@@ -266,17 +266,17 @@ function ProductView({ product, id }: { product: any; id: string }) {
           <motion.section variants={fadeUp} className="rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft" aria-labelledby="loc-h">
             <h2 id="loc-h" className="mb-3 font-display text-lg font-bold text-ink">Location &amp; delivery</h2>
             <div className="space-y-3">
-              <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-jade-50 text-jade-600"><MapPin className="h-[18px] w-[18px]" /></span><div><p className="text-sm font-semibold text-ink">{(product.location || 'Nepal').split(',').slice(0, 3).join(',').trim()}</p><p className="text-xs text-ink-muted">Where the item is. The exact address stays private.</p></div></div>
-              <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-forest text-lime"><Truck className="h-[18px] w-[18px]" /></span><div><p className="text-sm font-semibold text-ink">Delivered to your address</p><p className="text-xs text-ink-muted">Charged at our courier’s own rate for your area, shown before you pay. No meet-ups — we collect and deliver.</p></div></div>
+              <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600"><MapPin className="h-[18px] w-[18px]" /></span><div><p className="text-sm font-semibold text-ink">{(product.location || 'Nepal').split(',').slice(0, 3).join(',').trim()}</p><p className="text-xs text-ink-muted">Where the item is. The exact address stays private.</p></div></div>
+              <div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-900 text-sun"><Truck className="h-[18px] w-[18px]" /></span><div><p className="text-sm font-semibold text-ink">Delivered to your address</p><p className="text-xs text-ink-muted">Charged at our courier’s own rate for your area, shown before you pay. No meet-ups — we collect and deliver.</p></div></div>
             </div>
           </motion.section>
 
-          <motion.section variants={fadeUp} className="rounded-2xl bg-jade-50 p-5 ring-1 ring-jade-100" aria-labelledby="trust-h">
-            <h2 id="trust-h" className="mb-2.5 flex items-center gap-2 font-display text-base font-bold text-forest"><ShieldCheck className="h-5 w-5 text-jade-600" /> Buy with confidence</h2>
-            <ul className="grid gap-1.5 text-sm text-forest sm:grid-cols-2">
-              {['Identity-verified seller', 'Secure payment via eSewa', 'We collect & deliver — no meet-ups', 'Report problems before you confirm'].map((t) => <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-jade-600" strokeWidth={3} /> {t}</li>)}
+          <motion.section variants={fadeUp} className="rounded-2xl bg-violet-50 p-5 ring-1 ring-violet-100" aria-labelledby="trust-h">
+            <h2 id="trust-h" className="mb-2.5 flex items-center gap-2 font-display text-base font-bold text-violet-900"><ShieldCheck className="h-5 w-5 text-violet-600" /> Buy with confidence</h2>
+            <ul className="grid gap-1.5 text-sm text-violet-900 sm:grid-cols-2">
+              {['Identity-verified seller', 'Secure payment via eSewa', 'We collect & deliver — no meet-ups', 'Report problems before you confirm'].map((t) => <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-violet-600" strokeWidth={3} /> {t}</li>)}
             </ul>
-            <Link href="/policies#refunds" className="mt-3 inline-block text-xs font-semibold text-forest underline-offset-2 hover:underline">Read our refund &amp; delivery policy</Link>
+            <Link href="/policies#refunds" className="mt-3 inline-block text-xs font-semibold text-violet-900 underline-offset-2 hover:underline">Read our refund &amp; delivery policy</Link>
           </motion.section>
         </motion.div>
       </div>
@@ -297,7 +297,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
 
       {!!more?.length && (
         <section className="mt-12" aria-labelledby="more-h">
-          <h2 id="more-h" className="section-title mb-6 flex items-center gap-2.5"><Tag className="h-6 w-6 text-jade-600" /> More from {seller?.full_name?.split(' ')[0] ?? 'this seller'}</h2>
+          <h2 id="more-h" className="section-title mb-6 flex items-center gap-2.5"><Tag className="h-6 w-6 text-violet-600" /> More from {seller?.full_name?.split(' ')[0] ?? 'this seller'}</h2>
           <ProductGrid products={more} onView />
         </section>
       )}
@@ -313,7 +313,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
       <motion.div
         data-bottom-bar
         initial={reduced ? { opacity: 0 } : { y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: DURATION.slow, ease: EASE, delay: 0.2 }}
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200/70 bg-white/90 shadow-[0_-12px_30px_-18px_rgba(20,23,28,0.35)] backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200/70 bg-white/90 shadow-[0_-12px_30px_-18px_rgba(23,23,43,0.35)] backdrop-blur-xl lg:hidden"
       >
         <div className="flex items-center gap-3 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
           <div className={cn('min-w-0 shrink-0', inCart > 0 && 'hidden')}>
@@ -321,7 +321,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
             <p className="font-display text-xl font-extrabold leading-none text-ink">{formatPrice(Number(product.price))}</p>
           </div>
           {cartButton('min-w-0 flex-1')}
-          <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={onBuyNow} disabled={sold || isAdding} className="btn-primary h-12 min-w-0 flex-1 whitespace-nowrap rounded-full px-4 text-sm font-bold shadow-[0_12px_26px_-12px_rgba(11,43,31,0.85)]">Buy Now</motion.button>
+          <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={onBuyNow} disabled={sold || isAdding} className="btn-primary h-12 min-w-0 flex-1 whitespace-nowrap rounded-full px-4 text-sm font-bold shadow-[0_12px_26px_-12px_rgba(22,10,58,0.85)]">Buy Now</motion.button>
         </div>
       </motion.div>
     </div>

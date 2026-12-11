@@ -73,7 +73,7 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
 
   const clear = (k: keyof Filters) => update(k, (typeof EMPTY[k] === 'boolean' ? false : '') as never);
   const totalPages: number = data?.total_pages ?? data?.totalPages ?? 1;
-  const inputCls = 'h-10 w-full rounded-xl border border-gray-200 bg-paper px-3 text-sm outline-none transition-shadow focus:border-jade focus:ring-4 focus:ring-forest-600/10';
+  const inputCls = 'h-10 w-full rounded-xl border border-gray-200 bg-paper px-3 text-sm outline-none transition-shadow focus:border-violet focus:ring-4 focus:ring-violet-700/10';
 
   return (
     <div className="page-container py-6 sm:py-8">
@@ -96,14 +96,14 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
             placeholder="Search within results…"
             value={filters.search}
             onChange={(e) => update('search', e.target.value)}
-            className="h-11 w-full rounded-full border border-gray-200 bg-paper pl-10 pr-10 text-sm outline-none transition-shadow focus:border-jade focus:ring-4 focus:ring-forest-600/10"
+            className="h-11 w-full rounded-full border border-gray-200 bg-paper pl-10 pr-10 text-sm outline-none transition-shadow focus:border-violet focus:ring-4 focus:ring-violet-700/10"
           />
           {filters.search && (
             <button onClick={() => update('search', '')} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-gray-400 hover:bg-gray-100"><X className="h-4 w-4" /></button>
           )}
         </div>
 
-        <select aria-label="Sort by" value={filters.sort} onChange={(e) => update('sort', e.target.value)} className="h-11 rounded-full border border-gray-200 bg-paper px-4 text-sm font-medium text-ink-soft outline-none focus:border-jade focus:ring-4 focus:ring-forest-600/10">
+        <select aria-label="Sort by" value={filters.sort} onChange={(e) => update('sort', e.target.value)} className="h-11 rounded-full border border-gray-200 bg-paper px-4 text-sm font-medium text-ink-soft outline-none focus:border-violet focus:ring-4 focus:ring-violet-700/10">
           {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
 
@@ -111,10 +111,10 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
           whileTap={{ scale: 0.96 }}
           onClick={() => setShowFilters((v) => !v)}
           aria-expanded={showFilters}
-          className={cn('flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors', active.length ? 'border-forest bg-forest text-white' : 'border-gray-200 bg-paper text-ink-soft hover:border-gray-300')}
+          className={cn('flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors', active.length ? 'border-violet-900 bg-violet-900 text-white' : 'border-gray-200 bg-paper text-ink-soft hover:border-gray-300')}
         >
           <SlidersHorizontal className="h-4 w-4" /> Filters
-          {active.length > 0 && <span className="flex h-5 w-5 items-center justify-center rounded-full bg-paper text-xs font-bold text-jade-600">{active.length}</span>}
+          {active.length > 0 && <span className="flex h-5 w-5 items-center justify-center rounded-full bg-paper text-xs font-bold text-violet-600">{active.length}</span>}
         </motion.button>
       </div>
 
@@ -128,7 +128,7 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">Condition</p>
                   <div className="flex flex-wrap gap-2">
                     {[{ value: '', label: 'Any' }, ...PRODUCT_CONDITIONS].map((c) => (
-                      <button key={c.value} onClick={() => update('condition', c.value)} aria-pressed={filters.condition === c.value} className={cn('rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all', filters.condition === c.value ? 'border-forest bg-jade-50 text-forest' : 'border-gray-200 text-ink-soft hover:border-gray-300')}>
+                      <button key={c.value} onClick={() => update('condition', c.value)} aria-pressed={filters.condition === c.value} className={cn('rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all', filters.condition === c.value ? 'border-violet-900 bg-violet-50 text-violet-900' : 'border-gray-200 text-ink-soft hover:border-gray-300')}>
                         {c.label}
                       </button>
                     ))}
@@ -145,7 +145,7 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
                 <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink-soft">
-                  <input type="checkbox" checked={filters.negotiable} onChange={(e) => update('negotiable', e.target.checked)} className="h-4 w-4 rounded accent-forest" /> Negotiable only
+                  <input type="checkbox" checked={filters.negotiable} onChange={(e) => update('negotiable', e.target.checked)} className="h-4 w-4 rounded accent-violet-900" /> Negotiable only
                 </label>
                 {active.length > 0 && <button onClick={() => setFilters((p) => ({ ...EMPTY, search: p.search, sort: p.sort }))} className="text-sm font-semibold text-red-500 hover:text-red-600">Clear all</button>}
               </div>
@@ -160,7 +160,7 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mb-5 flex flex-wrap gap-2 overflow-hidden">
             <AnimatePresence initial={false}>
               {active.map((a) => (
-                <motion.button key={a.key} layout initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.85 }} transition={SPRING.snappy} onClick={() => clear(a.key)} aria-label={`Remove filter ${a.label}`} className="group flex items-center gap-1.5 rounded-full bg-jade-100 py-1.5 pl-3.5 pr-2.5 text-sm font-medium text-forest transition-colors hover:bg-lime/40">
+                <motion.button key={a.key} layout initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.85 }} transition={SPRING.snappy} onClick={() => clear(a.key)} aria-label={`Remove filter ${a.label}`} className="group flex items-center gap-1.5 rounded-full bg-violet-100 py-1.5 pl-3.5 pr-2.5 text-sm font-medium text-violet-900 transition-colors hover:bg-sun/40">
                   {a.label} <X className="h-3.5 w-3.5 opacity-60 transition-opacity group-hover:opacity-100" />
                 </motion.button>
               ))}

@@ -17,9 +17,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const variants = {
       // Lit rather than flat: a jade gradient for direction, a specular top edge, and a coloured
       // glow pooling under it. A grey drop shadow on a dark fill is what made this look inert.
-      primary: 'bg-gradient-to-br from-jade-600 via-jade-700 to-forest text-white font-bold focus:ring-jade-400 shadow-[0_10px_26px_-10px_rgba(14,159,99,0.55),inset_0_1px_0_0_rgba(255,255,255,0.22)] hover:shadow-[0_16px_38px_-10px_rgba(14,159,99,0.7),inset_0_1px_0_0_rgba(255,255,255,0.3)] hover:brightness-[1.06] active:brightness-95 disabled:shadow-none disabled:brightness-100',
-      secondary: 'bg-jade-50 hover:bg-jade-100 active:bg-jade-100 text-forest ring-1 ring-inset ring-jade-300 focus:ring-lime',
-      outline: 'border-2 border-jade text-jade-700 hover:bg-jade hover:text-white hover:shadow-glow active:brightness-95 focus:ring-jade-400',
+      primary: 'bg-gradient-to-br from-violet-600 via-violet-700 to-violet-900 text-white font-bold focus:ring-violet-400 shadow-[0_10px_26px_-10px_rgba(103,61,230,0.55),inset_0_1px_0_0_rgba(255,255,255,0.22)] hover:shadow-[0_16px_38px_-10px_rgba(103,61,230,0.7),inset_0_1px_0_0_rgba(255,255,255,0.3)] hover:brightness-[1.06] active:brightness-95 disabled:shadow-none disabled:brightness-100',
+      secondary: 'bg-violet-50 hover:bg-violet-100 active:bg-violet-100 text-violet-900 ring-1 ring-inset ring-violet-300 focus:ring-sun',
+      outline: 'border-2 border-violet text-violet-700 hover:bg-violet hover:text-white hover:shadow-glow active:brightness-95 focus:ring-violet-400',
       ghost: 'text-gray-600 hover:bg-gray-100 active:bg-gray-200 focus:ring-gray-400',
       danger: 'bg-red-600 hover:bg-red-700 active:bg-red-800 text-white focus:ring-red-500 shadow-sm',
       success: 'bg-emerald-600 hover:bg-emerald-700 text-white focus:ring-emerald-500 shadow-sm',

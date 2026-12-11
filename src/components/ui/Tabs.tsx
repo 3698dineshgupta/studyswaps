@@ -26,10 +26,10 @@ export default function Tabs<T extends string>({ tabs, value, onChange, classNam
               <span className="flex items-center gap-1.5">
                 {t.label}
                 {typeof t.count === 'number' && (
-                  <span className={cn('rounded-full px-1.5 py-0.5 text-[11px]', active ? 'bg-jade-100 text-jade-600' : 'bg-gray-100 text-ink-muted')}>{t.count}</span>
+                  <span className={cn('rounded-full px-1.5 py-0.5 text-[11px]', active ? 'bg-violet-100 text-violet-600' : 'bg-gray-100 text-ink-muted')}>{t.count}</span>
                 )}
               </span>
-              {active && <motion.span layoutId="tab-underline" transition={SPRING.snappy} className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-forest" />}
+              {active && <motion.span layoutId="tab-underline" transition={SPRING.snappy} className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-violet-900" />}
             </button>
           );
         })}

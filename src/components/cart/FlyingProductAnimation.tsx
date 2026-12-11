@@ -61,7 +61,7 @@ export function FlyingProductAnimation({ flight, onDone }: { flight: Flight; onD
     <motion.div
       aria-hidden
       data-fly
-      className="pointer-events-none fixed z-[120] overflow-hidden rounded-2xl bg-jade-50 shadow-[0_18px_40px_-10px_rgba(20,23,28,0.45)] ring-2 ring-white will-change-transform"
+      className="pointer-events-none fixed z-[120] overflow-hidden rounded-2xl bg-violet-50 shadow-[0_18px_40px_-10px_rgba(23,23,43,0.45)] ring-2 ring-white will-change-transform"
       style={{
         left: flight.from.x + flight.from.w / 2 - SIZE / 2,
         top: flight.from.y + flight.from.h / 2 - SIZE / 2,
@@ -74,7 +74,7 @@ export function FlyingProductAnimation({ flight, onDone }: { flight: Flight; onD
         // eslint-disable-next-line @next/next/no-img-element
         <img src={flight.src} alt="" className="h-full w-full object-cover" draggable={false} />
       ) : (
-        <span className="flex h-full w-full items-center justify-center bg-forest text-white"><ShoppingBag className="h-8 w-8" /></span>
+        <span className="flex h-full w-full items-center justify-center bg-violet-900 text-white"><ShoppingBag className="h-8 w-8" /></span>
       )}
     </motion.div>
   )

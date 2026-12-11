@@ -47,13 +47,13 @@ export default function ParcelJourney({ journey }: { journey: Journey }) {
                 transition={{ ...SPRING.bouncy, delay: i * 0.05 }}
                 className={cn(
                   'relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 transition-colors',
-                  done && 'border-forest bg-forest text-paper',
-                  current && 'border-lime bg-lime text-jade-800',
+                  done && 'border-violet-900 bg-violet-900 text-paper',
+                  current && 'border-sun bg-sun text-violet-800',
                   s.state === 'upcoming' && 'border-gray-200 bg-paper text-gray-300',
                 )}
               >
                 {current && (
-                  <span className="absolute inset-0 animate-pulse-ring rounded-full bg-lime/50" aria-hidden />
+                  <span className="absolute inset-0 animate-pulse-ring rounded-full bg-sun/50" aria-hidden />
                 )}
                 {done ? (
                   <Check className="h-[18px] w-[18px]" strokeWidth={3} />
@@ -70,7 +70,7 @@ export default function ParcelJourney({ journey }: { journey: Journey }) {
                     initial={{ height: 0 }}
                     animate={{ height: done ? '100%' : '0%' }}
                     transition={{ duration: DURATION.slow, ease: EASE, delay: i * 0.08 }}
-                    className="absolute inset-x-0 top-0 block bg-forest"
+                    className="absolute inset-x-0 top-0 block bg-violet-900"
                   />
                 </span>
               )}
@@ -79,11 +79,11 @@ export default function ParcelJourney({ journey }: { journey: Journey }) {
             {/* Copy */}
             <div className={cn('min-w-0 flex-1 pb-6', last && 'pb-1')}>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <p className={cn('font-display text-[15px] font-bold leading-tight', current ? 'text-forest' : done ? 'text-ink' : 'text-gray-400')}>
+                <p className={cn('font-display text-[15px] font-bold leading-tight', current ? 'text-violet-900' : done ? 'text-ink' : 'text-gray-400')}>
                   {s.label}
                 </p>
                 {current && (
-                  <span className="rounded-full bg-jade-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-jade-800">
+                  <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-violet-800">
                     Now
                   </span>
                 )}

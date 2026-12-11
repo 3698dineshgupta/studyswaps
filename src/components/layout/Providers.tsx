@@ -27,16 +27,16 @@ export function Providers({ children }: { children: React.ReactNode }) {
           duration: 4000,
           style: {
             background: '#fff',
-            color: '#14171c',
-            border: '1px solid rgba(20,23,28,0.08)',
+            color: '#17172B',
+            border: '1px solid rgba(23,23,43,0.08)',
             borderRadius: '16px',
             fontSize: '14px',
             fontWeight: '500',
             padding: '12px 16px',
-            boxShadow: '0 18px 40px -16px rgba(20,23,28,0.28)',
+            boxShadow: '0 18px 40px -16px rgba(23,23,43,0.28)',
           },
           success: {
-            iconTheme: { primary: '#0B2B1F', secondary: '#fff' },
+            iconTheme: { primary: '#160A3A', secondary: '#fff' },
           },
           error: {
             iconTheme: { primary: '#ef4444', secondary: '#fff' },

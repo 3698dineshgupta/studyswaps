@@ -32,20 +32,20 @@ export default function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative mt-16 overflow-hidden bg-forest text-paper">
+    <footer className="relative mt-16 overflow-hidden bg-violet-900 text-paper">
       {/* Light. Two drifting pools plus a static top-left wash, all behind the content. */}
       <div className="light-pool pointer-events-none absolute inset-0" aria-hidden />
       <div
-        className="pointer-events-none absolute -left-24 top-0 h-80 w-80 animate-drift rounded-full bg-jade/30 blur-[90px]"
+        className="pointer-events-none absolute -left-24 top-0 h-80 w-80 animate-drift rounded-full bg-violet/30 blur-[90px]"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 animate-glow-pulse rounded-full bg-lime/20 blur-[90px]"
+        className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 animate-glow-pulse rounded-full bg-sun/20 blur-[90px]"
         aria-hidden
       />
       {/* The hairline that reads as machined rather than drawn */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-lime/70 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sun/70 to-transparent"
         aria-hidden
       />
 
@@ -66,7 +66,7 @@ export default function SiteFooter() {
             <ul className="mt-5 space-y-2">
               {PROMISES.map(({ Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5 text-[13px] font-semibold text-paper/85">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-lime/15 text-lime ring-1 ring-inset ring-lime/25">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sun/15 text-sun ring-1 ring-inset ring-sun/25">
                     <Icon className="h-[15px] w-[15px]" />
                   </span>
                   {label}
@@ -78,7 +78,7 @@ export default function SiteFooter() {
           {/* Navigation */}
           {GROUPS.map((g) => (
             <nav key={g.title} aria-label={g.title}>
-              <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-lime">{g.title}</p>
+              <p className="mb-3.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-sun">{g.title}</p>
               <ul className="space-y-2.5">
                 {g.links.map(([label, href]) => (
                   <li key={label}>
@@ -86,7 +86,7 @@ export default function SiteFooter() {
                       href={href}
                       className="group inline-flex items-center gap-1.5 text-sm text-paper/70 transition-colors hover:text-paper"
                     >
-                      <span className="h-1 w-0 rounded-full bg-lime transition-all duration-300 group-hover:w-2.5" aria-hidden />
+                      <span className="h-1 w-0 rounded-full bg-sun transition-all duration-300 group-hover:w-2.5" aria-hidden />
                       {label}
                     </Link>
                   </li>
@@ -97,7 +97,7 @@ export default function SiteFooter() {
         </div>
 
         {/* Support — the footer is where someone goes when something has gone wrong */}
-        <div className="lux-border mt-11 flex flex-col gap-4 rounded-2xl bg-forest-700/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="lux-border mt-11 flex flex-col gap-4 rounded-2xl bg-violet-800/60 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-base font-bold text-paper">Need a hand with an order?</p>
             <p className="mt-0.5 text-sm text-paper/65">
@@ -109,7 +109,7 @@ export default function SiteFooter() {
               href={supportWhatsAppUrl(`Hi ${APP_NAME} support, I need help with an order.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-br from-jade-600 via-jade-700 to-forest px-5 text-sm font-bold text-white shadow-[0_10px_26px_-8px_rgba(14,159,99,0.7),inset_0_1px_0_0_rgba(255,255,255,0.28)] transition-all hover:brightness-110"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-br from-violet-600 via-violet-700 to-violet-900 px-5 text-sm font-bold text-white shadow-[0_10px_26px_-8px_rgba(103,61,230,0.7),inset_0_1px_0_0_rgba(255,255,255,0.28)] transition-all hover:brightness-110"
             >
               <MessageCircle className="h-4 w-4" /> WhatsApp support
             </a>

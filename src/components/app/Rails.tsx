@@ -34,7 +34,7 @@ export function RailHeading({
       {href && (
         <Link
           href={href}
-          className="flex shrink-0 items-center gap-0.5 rounded-lg px-1 py-0.5 text-xs font-semibold text-forest transition-colors hover:text-jade-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+          className="flex shrink-0 items-center gap-0.5 rounded-lg px-1 py-0.5 text-xs font-semibold text-violet-900 transition-colors hover:text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-900"
         >
           {typeof count === 'number' ? <span className="tnum">All {count}</span> : 'See all'}
           <ChevronRight className="h-3.5 w-3.5" />
@@ -102,14 +102,14 @@ export function CategoryRail({
             className={cn(
               'pressable flex w-[72px] flex-col items-center gap-1.5 rounded-2xl border px-1 py-2.5 text-center transition-colors',
               isActive
-                ? 'border-forest bg-forest text-paper'
-                : 'border-black/5 bg-paper text-ink-soft hover:border-forest/30',
+                ? 'border-violet-900 bg-violet-900 text-paper'
+                : 'border-black/5 bg-paper text-ink-soft hover:border-violet-900/30',
               n === 0 && !isActive && 'opacity-55',
             )}
           >
             <span aria-hidden className="text-xl leading-none">{c.icon}</span>
             <span className="text-[10px] font-semibold leading-tight">{c.name.split(' ')[0]}</span>
-            <span className={cn('tnum text-[9px]', isActive ? 'text-lime' : 'text-sage')}>{n}</span>
+            <span className={cn('tnum text-[9px]', isActive ? 'text-sun' : 'text-sage')}>{n}</span>
           </Link>
         )
       })}

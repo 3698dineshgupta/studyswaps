@@ -67,7 +67,7 @@ function LoginForm() {
       <div className="mb-8">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Welcome back</h1>
         <p className="mt-2 text-[15px] text-ink-muted">Sign in to buy, sell and track your orders.</p>
-        {redirectTo && <p className="mt-3 rounded-xl bg-jade-50 px-3.5 py-2.5 text-sm text-forest">Sign in to continue where you left off.</p>}
+        {redirectTo && <p className="mt-3 rounded-xl bg-violet-50 px-3.5 py-2.5 text-sm text-violet-900">Sign in to continue where you left off.</p>}
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -85,22 +85,22 @@ function LoginForm() {
           onChange={(e) => { setForm((p) => ({ ...p, password: e.target.value })); setErrors((p) => ({ ...p, password: '' })); }} />
 
         <div className="flex justify-end">
-          <Link href="/forgot-password" className="text-sm font-semibold text-jade-600 hover:text-forest">Forgot password?</Link>
+          <Link href="/forgot-password" className="text-sm font-semibold text-violet-600 hover:text-violet-900">Forgot password?</Link>
         </div>
 
-        <Button type="submit" loading={loading || done} fullWidth size="lg" className="h-12 rounded-xl text-[15px] shadow-[0_14px_30px_-14px_rgba(11,43,31,0.9)]">
+        <Button type="submit" loading={loading || done} fullWidth size="lg" className="h-12 rounded-xl text-[15px] shadow-[0_14px_30px_-14px_rgba(22,10,58,0.9)]">
           {done ? 'Signing you in…' : <>Sign in <ArrowRight className="h-4 w-4" /></>}
         </Button>
       </form>
 
       <div className="my-7 flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-gray-400"><span className="h-px flex-1 bg-gray-200" /> New here? <span className="h-px flex-1 bg-gray-200" /></div>
 
-      <Link href={redirectTo ? `/register?redirectTo=${encodeURIComponent(redirectTo)}` : '/register'} className="group flex items-center justify-between rounded-2xl border border-gray-200 bg-paper p-4 transition-all hover:border-jade-300 hover:shadow-soft">
+      <Link href={redirectTo ? `/register?redirectTo=${encodeURIComponent(redirectTo)}` : '/register'} className="group flex items-center justify-between rounded-2xl border border-gray-200 bg-paper p-4 transition-all hover:border-violet-300 hover:shadow-soft">
         <span>
           <span className="block font-display text-[15px] font-bold text-ink">Create a free account</span>
           <span className="text-xs text-ink-muted">Shop right away. Verify your ID only if you want to sell.</span>
         </span>
-        <ArrowRight className="h-5 w-5 text-gray-400 transition-transform group-hover:translate-x-1 group-hover:text-jade-700" />
+        <ArrowRight className="h-5 w-5 text-gray-400 transition-transform group-hover:translate-x-1 group-hover:text-violet-700" />
       </Link>
     </motion.div>
   );

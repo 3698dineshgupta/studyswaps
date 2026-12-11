@@ -24,7 +24,7 @@ export default function TrustSection() {
         {FEATURES.map(({ Icon, title, text }) => (
           <RevealItem key={title}>
             <motion.div whileHover={{ y: -4 }} transition={SPRING.soft} className="group h-full rounded-2xl border border-gray-200/70 bg-paper p-6 shadow-soft transition-shadow hover:shadow-lift">
-              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-jade-50 text-jade-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-forest group-hover:text-white">
+              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-violet-900 group-hover:text-white">
                 <Icon className="h-5 w-5" />
               </span>
               <h3 className="font-display text-base font-semibold text-ink">{title}</h3>
@@ -34,7 +34,7 @@ export default function TrustSection() {
         ))}
       </RevealGroup>
       <p className="mt-6 text-center text-sm">
-        <Link href="/how-it-works" className="font-semibold text-jade-600 underline-offset-2 hover:underline">How StudySwaps works</Link>
+        <Link href="/how-it-works" className="font-semibold text-violet-600 underline-offset-2 hover:underline">How StudySwaps works</Link>
       </p>
     </section>
   );

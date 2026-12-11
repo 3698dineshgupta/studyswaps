@@ -60,7 +60,7 @@ export default function DashboardListingsPage() {
         {(['ACTIVE', 'DRAFT', 'SOLD'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)}
             className={`px-5 py-2 rounded-xl text-sm font-medium transition-colors ${
-              tab === t ? 'bg-paper text-jade-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              tab === t ? 'bg-paper text-violet-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
             }`}>{t}</button>
         ))}
       </div>
@@ -81,7 +81,7 @@ export default function DashboardListingsPage() {
                 <p className="font-medium text-gray-900 truncate">{l.title}</p>
                 <p className="text-xs text-gray-500 mt-0.5">{formatRelativeTime(l.created_at)}</p>
                 <div className="flex items-center gap-2 mt-1.5">
-                  <span className="text-sm font-bold text-jade-600">{formatPrice(l.price)}</span>
+                  <span className="text-sm font-bold text-violet-600">{formatPrice(l.price)}</span>
                   <span className="text-xs text-gray-400 flex items-center gap-1"><Eye className="w-3 h-3" />{l.views_count || 0}</span>
                 </div>
               </div>

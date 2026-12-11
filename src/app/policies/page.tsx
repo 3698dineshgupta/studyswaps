@@ -35,7 +35,7 @@ const UL = ({ items }: { items: ReactNode[] }) => (
   <ul className="space-y-2">
     {items.map((t, i) => (
       <li key={i} className="flex gap-2.5 text-[15px] leading-relaxed text-ink-soft">
-        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-jade" aria-hidden />
+        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet" aria-hidden />
         <span>{t}</span>
       </li>
     ))}
@@ -317,7 +317,7 @@ export default function PoliciesPage() {
       <main className="pb-24 lg:pb-0">
         <section className="border-b border-gray-200/70 bg-white/60">
           <div className="page-container py-10 sm:py-14">
-            <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-jade-600"><ShieldCheck className="h-4 w-4" /> Trust & safety</p>
+            <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-violet-600"><ShieldCheck className="h-4 w-4" /> Trust & safety</p>
             <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">Policies &amp; terms</h1>
             <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted">Everything about how {APP_NAME} works, in plain language — fees, delivery, payments, when sellers get paid, refunds and your privacy. Effective {EFFECTIVE}.</p>
 
@@ -346,8 +346,8 @@ export default function PoliciesPage() {
             <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0">
               {SECTIONS.map(({ id, title, Icon }) => (
                 <li key={id} className="shrink-0">
-                  <a href={`#${id}`} className="flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-paper px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:border-jade-300 hover:text-forest lg:rounded-xl lg:border-transparent lg:bg-transparent lg:px-3 lg:py-2 lg:hover:bg-paper">
-                    <Icon className="h-4 w-4 shrink-0 text-jade-600" aria-hidden /> {title}
+                  <a href={`#${id}`} className="flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-paper px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:border-violet-300 hover:text-violet-900 lg:rounded-xl lg:border-transparent lg:bg-transparent lg:px-3 lg:py-2 lg:hover:bg-paper">
+                    <Icon className="h-4 w-4 shrink-0 text-violet-600" aria-hidden /> {title}
                   </a>
                 </li>
               ))}
@@ -358,7 +358,7 @@ export default function PoliciesPage() {
             {SECTIONS.map(({ id, title, Icon, body }) => (
               <section key={id} id={id} className="card scroll-mt-36 space-y-3 p-5 sm:p-7">
                 <h2 className="flex items-center gap-3 font-display text-xl font-extrabold text-ink sm:text-2xl">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-jade-50 text-jade-600"><Icon className="h-5 w-5" /></span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600"><Icon className="h-5 w-5" /></span>
                   {title}
                 </h2>
                 {body}
@@ -367,7 +367,7 @@ export default function PoliciesPage() {
 
             <div className="rounded-3xl bg-ink p-6 text-white sm:p-8">
               <h2 className="font-display text-xl font-extrabold">Questions or a problem with an order?</h2>
-              <p className="mt-1.5 text-sm text-gray-300">Open the order in <Link href="/orders" className="font-semibold text-lime underline-offset-2 hover:underline">your orders</Link> and report it there, or message our team from the app. Please include your order number.</p>
+              <p className="mt-1.5 text-sm text-gray-300">Open the order in <Link href="/orders" className="font-semibold text-sun underline-offset-2 hover:underline">your orders</Link> and report it there, or message our team from the app. Please include your order number.</p>
               <p className="mt-4 text-xs text-gray-400">Last updated {EFFECTIVE}.</p>
             </div>
           </div>

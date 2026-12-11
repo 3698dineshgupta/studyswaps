@@ -107,7 +107,7 @@ export default function TrackingPanel({ orderId }: { orderId: string }) {
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
               {delivered ? 'Arrived' : journey.halted ? 'Stopped' : 'Status'}
             </p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-tight text-forest sm:text-3xl">
+            <h2 className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-tight text-violet-900 sm:text-3xl">
               {journey.headline}
             </h2>
             {journey.lastUpdate && (
@@ -116,7 +116,7 @@ export default function TrackingPanel({ orderId }: { orderId: string }) {
               </p>
             )}
           </div>
-          <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl', delivered ? 'bg-forest text-lime' : 'bg-jade-100 text-forest')}>
+          <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl', delivered ? 'bg-violet-900 text-sun' : 'bg-violet-100 text-violet-900')}>
             {delivered ? <Package className="h-5 w-5" /> : <Truck className="h-5 w-5" />}
           </span>
         </div>
@@ -129,7 +129,7 @@ export default function TrackingPanel({ orderId }: { orderId: string }) {
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.max(4, journey.percent)}%` }}
                 transition={{ duration: DURATION.slow, ease: EASE }}
-                className="h-full rounded-full bg-gradient-to-r from-forest to-lime-600"
+                className="h-full rounded-full bg-gradient-to-r from-violet-900 to-sun-600"
               />
             </div>
             <p className="mt-1.5 text-right text-[11px] font-bold tabular-nums text-ink-muted">{journey.percent}%</p>
@@ -212,7 +212,7 @@ export default function TrackingPanel({ orderId }: { orderId: string }) {
         href={supportWhatsAppUrl(`Order ${data.orderNumber}`)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center gap-2 border-t border-gray-200/70 bg-canvas px-5 py-4 text-sm font-bold text-forest transition-colors hover:bg-jade-50"
+        className="flex items-center justify-center gap-2 border-t border-gray-200/70 bg-canvas px-5 py-4 text-sm font-bold text-violet-900 transition-colors hover:bg-violet-50"
       >
         <Headset className="h-4 w-4" /> Something wrong? Talk to us
       </a>

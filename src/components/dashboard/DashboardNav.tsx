@@ -23,8 +23,8 @@ export default function DashboardNav() {
         {NAV_ITEMS.map(({ href, label, Icon, exact }) => {
           const active = exact ? pathname === href : pathname.startsWith(href);
           return (
-            <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={cn('relative flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors', active ? 'text-forest' : 'text-ink-muted hover:text-ink')}>
-              {active && <motion.span layoutId="dash-pill" transition={SPRING.snappy} className="absolute inset-0 rounded-xl bg-jade-100" />}
+            <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={cn('relative flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors', active ? 'text-violet-900' : 'text-ink-muted hover:text-ink')}>
+              {active && <motion.span layoutId="dash-pill" transition={SPRING.snappy} className="absolute inset-0 rounded-xl bg-violet-100" />}
               <Icon className="relative h-4 w-4" />
               <span className="relative">{label}</span>
             </Link>

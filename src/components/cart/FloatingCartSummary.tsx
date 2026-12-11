@@ -73,14 +73,14 @@ export function FloatingCartSummary() {
                 )
               })}
               {extra > 0 && (
-                <span className="relative -ml-3 flex h-8 min-w-8 sm:h-10 sm:min-w-10 items-center justify-center rounded-xl bg-jade-50 px-1.5 text-xs font-bold text-jade-600 ring-2 ring-white">+{extra}</span>
+                <span className="relative -ml-3 flex h-8 min-w-8 sm:h-10 sm:min-w-10 items-center justify-center rounded-xl bg-violet-50 px-1.5 text-xs font-bold text-violet-600 ring-2 ring-white">+{extra}</span>
               )}
             </div>
 
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold text-ink">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.span key={fresh ? 'added' : 'count'} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }} className={fresh ? 'flex items-center gap-1 text-jade-600' : ''}>
+                  <motion.span key={fresh ? 'added' : 'count'} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }} className={fresh ? 'flex items-center gap-1 text-violet-600' : ''}>
                     {fresh ? <><Check className="h-3.5 w-3.5" strokeWidth={3} /> Added to cart</> : <>{units} {units === 1 ? 'item' : 'items'}<span className="hidden font-normal text-ink-muted sm:inline"> in cart</span></>}
                   </motion.span>
                 </AnimatePresence>
@@ -89,7 +89,7 @@ export function FloatingCartSummary() {
             </div>
 
             <motion.div whileTap={{ scale: 0.96 }} transition={SPRING.snappy}>
-              <Link href="/cart" onClick={closePopup} className="group flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-br from-jade-600 via-jade-700 to-forest px-3.5 text-sm sm:px-4 font-bold text-white shadow-[0_8px_22px_-8px_rgba(14,159,99,0.6),inset_0_1px_0_0_rgba(255,255,255,0.22)] transition-all hover:brightness-110 hover:shadow-glow">
+              <Link href="/cart" onClick={closePopup} className="group flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-br from-violet-600 via-violet-700 to-violet-900 px-3.5 text-sm sm:px-4 font-bold text-white shadow-[0_8px_22px_-8px_rgba(103,61,230,0.6),inset_0_1px_0_0_rgba(255,255,255,0.22)] transition-all hover:brightness-110 hover:shadow-glow">
                 View Cart <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </motion.div>

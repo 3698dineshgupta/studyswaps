@@ -85,7 +85,7 @@ export default function VerificationFlow({ defaults, onSubmitted }: Verification
                   { Icon: Timer, t: 'Reviewed within 24 hours', d: 'You get a notification the moment you are approved.' },
                 ].map(({ Icon, t, d }) => (
                   <li key={t} className="flex items-start gap-3 rounded-xl bg-gray-50 p-3.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-jade-100 text-jade-600"><Icon className="h-[18px] w-[18px]" /></span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600"><Icon className="h-[18px] w-[18px]" /></span>
                     <span><span className="block text-sm font-semibold text-ink">{t}</span><span className="text-xs text-ink-muted">{d}</span></span>
                   </li>
                 ))}
@@ -131,7 +131,7 @@ export default function VerificationFlow({ defaults, onSubmitted }: Verification
               <h2 className={h2}>Submit for review</h2>
               <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">By submitting, you confirm the details are accurate and belong to you. False information may lead to account suspension.</div>
               <ul className="space-y-2 text-sm text-ink-soft">
-                {['Your document is stored privately and reviewed only by our verification team.', 'Review typically takes up to 24 hours.', 'You will get a notification once you are verified.'].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-jade-600" strokeWidth={3} />{t}</li>)}
+                {['Your document is stored privately and reviewed only by our verification team.', 'Review typically takes up to 24 hours.', 'You will get a notification once you are verified.'].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" strokeWidth={3} />{t}</li>)}
               </ul>
               <div className="flex gap-3">{back(3)}<Button onClick={handleSubmit} loading={loading} className="flex-1" size="lg">Submit verification</Button></div>
             </div>
@@ -146,7 +146,7 @@ export default function VerificationFlow({ defaults, onSubmitted }: Verification
 export function VerificationPending({ children }: { children?: React.ReactNode }) {
   return (
     <div className="space-y-4 py-4 text-center">
-      <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING.bouncy} className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-jade-100"><Clock className="h-10 w-10 text-jade-600" /></motion.div>
+      <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING.bouncy} className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-violet-100"><Clock className="h-10 w-10 text-violet-600" /></motion.div>
       <h2 className="font-display text-2xl font-extrabold text-ink">Verification in review</h2>
       <p className="mx-auto max-w-sm text-sm text-ink-muted">Thanks! Our team is checking your document — usually within 24 hours. We&apos;ll notify you as soon as you can start selling.</p>
       {children}

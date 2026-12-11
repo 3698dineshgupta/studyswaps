@@ -56,12 +56,12 @@ export default function DeliveryChoice({
               className={cn(
                 'rounded-xl border px-3 py-2 text-left transition-colors',
                 Number(weightKg) === p.kg
-                  ? 'border-forest bg-forest text-paper'
-                  : 'border-gray-200 bg-paper hover:border-forest/40',
+                  ? 'border-violet-900 bg-violet-900 text-paper'
+                  : 'border-gray-200 bg-paper hover:border-violet-900/40',
               )}
             >
               <span className="block text-sm font-bold">{p.label}</span>
-              <span className={cn('block text-[11px]', Number(weightKg) === p.kg ? 'text-forest-300' : 'text-ink-muted')}>
+              <span className={cn('block text-[11px]', Number(weightKg) === p.kg ? 'text-violet-300' : 'text-ink-muted')}>
                 {p.hint}
               </span>
             </button>
@@ -93,13 +93,13 @@ export default function DeliveryChoice({
             onClick={() => onPaidBy('BUYER')}
             className={cn(
               'flex flex-col gap-1 rounded-2xl border-2 p-3.5 text-left transition-colors',
-              paidBy === 'BUYER' ? 'border-forest bg-forest/5' : 'border-gray-200 hover:border-forest/40',
+              paidBy === 'BUYER' ? 'border-violet-900 bg-violet-900/5' : 'border-gray-200 hover:border-violet-900/40',
             )}
           >
             <span className="flex items-center gap-2 text-sm font-bold text-ink">
-              <Truck className="h-4 w-4 text-forest" />
+              <Truck className="h-4 w-4 text-violet-900" />
               The buyer pays
-              {paidBy === 'BUYER' && <Check className="ml-auto h-4 w-4 text-forest" />}
+              {paidBy === 'BUYER' && <Check className="ml-auto h-4 w-4 text-violet-900" />}
             </span>
             <span className="text-xs text-ink-muted">
               Delivery is added at checkout. You keep the full {formatPrice(net)}.
@@ -112,19 +112,19 @@ export default function DeliveryChoice({
             onClick={() => affordable && onPaidBy('SELLER')}
             className={cn(
               'flex flex-col gap-1 rounded-2xl border-2 p-3.5 text-left transition-colors',
-              paidBy === 'SELLER' ? 'border-lime-600 bg-jade-50' : 'border-gray-200 hover:border-lime-600/50',
+              paidBy === 'SELLER' ? 'border-sun-600 bg-violet-50' : 'border-gray-200 hover:border-sun-600/50',
               !affordable && 'cursor-not-allowed opacity-55 hover:border-gray-200',
             )}
           >
             <span className="flex items-center gap-2 text-sm font-bold text-ink">
-              <Wallet className="h-4 w-4 text-jade-600" />
+              <Wallet className="h-4 w-4 text-violet-600" />
               I&apos;ll pay it
-              {paidBy === 'SELLER' && <Check className="ml-auto h-4 w-4 text-jade-600" />}
+              {paidBy === 'SELLER' && <Check className="ml-auto h-4 w-4 text-violet-600" />}
             </span>
             <span className="text-xs text-ink-muted">
               {affordable ? (
                 <>
-                  Your listing shows <b className="text-jade-800">Free delivery</b>, which sells faster. Around{' '}
+                  Your listing shows <b className="text-violet-800">Free delivery</b>, which sells faster. Around{' '}
                   {formatPrice(typical)} comes out of your earnings.
                 </>
               ) : (
@@ -138,7 +138,7 @@ export default function DeliveryChoice({
         </div>
 
         {paidBy === 'SELLER' && (
-          <p className="mt-2 rounded-xl bg-jade-50 px-3 py-2 text-xs text-jade-800">
+          <p className="mt-2 rounded-xl bg-violet-50 px-3 py-2 text-xs text-violet-800">
             The exact charge depends on where the buyer is and what the parcel weighs, so it will not be exactly{' '}
             {formatPrice(typical)}. It is taken from your earnings for this sale and never leaves you owing
             anything.

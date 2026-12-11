@@ -117,10 +117,10 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-1.5" aria-hidden>
           {Array.from({ length: PHOTO_MAX }).map((_, i) => (
-            <motion.span key={i} animate={{ scale: i < count ? 1 : 0.85, backgroundColor: i < count ? '#0B2B1F' : i < PHOTO_MIN ? '#fcd34d' : '#e5e7eb' }} transition={SPRING.snappy} className="h-2 w-6 rounded-full sm:w-8" />
+            <motion.span key={i} animate={{ scale: i < count ? 1 : 0.85, backgroundColor: i < count ? '#160A3A' : i < PHOTO_MIN ? '#fcd34d' : '#e5e7eb' }} transition={SPRING.snappy} className="h-2 w-6 rounded-full sm:w-8" />
           ))}
         </div>
-        <p className={cn('rounded-full px-3 py-1 text-sm font-bold tabular-nums', short ? 'bg-amber-100 text-amber-800' : 'bg-jade-100 text-forest')} aria-live="polite">{count} / {PHOTO_MAX} photos</p>
+        <p className={cn('rounded-full px-3 py-1 text-sm font-bold tabular-nums', short ? 'bg-amber-100 text-amber-800' : 'bg-violet-100 text-violet-900')} aria-live="polite">{count} / {PHOTO_MAX} photos</p>
       </div>
 
       {count === 0 ? (
@@ -133,13 +133,13 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
           tabIndex={0}
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick())}
           aria-label="Add product photos"
-          className={cn('flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed px-6 py-14 text-center transition-all', dragOver ? 'scale-[1.01] border-forest-600 bg-jade-50' : 'border-gray-300 bg-gray-50/60 hover:border-jade-300 hover:bg-jade-50')}
+          className={cn('flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed px-6 py-14 text-center transition-all', dragOver ? 'scale-[1.01] border-violet-700 bg-violet-50' : 'border-gray-300 bg-gray-50/60 hover:border-violet-300 hover:bg-violet-50')}
         >
-          <motion.span animate={dragOver ? { y: -6, scale: 1.1 } : { y: 0, scale: 1 }} transition={SPRING.bouncy} className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-paper text-jade-600 shadow-soft"><Camera className="h-8 w-8" /></motion.span>
+          <motion.span animate={dragOver ? { y: -6, scale: 1.1 } : { y: 0, scale: 1 }} transition={SPRING.bouncy} className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-paper text-violet-600 shadow-soft"><Camera className="h-8 w-8" /></motion.span>
           <p className="font-display text-lg font-bold text-ink">{dragOver ? 'Drop to upload' : 'Add product photos'}</p>
           <p className="mt-1 text-sm font-medium text-ink-soft">Add 1 photo (up to {PHOTO_MAX}) — more photos help it sell</p>
           <p className="mt-1 max-w-xs text-sm text-ink-muted">Show the product from different angles. JPG, PNG or WebP, up to {MAX_MB} MB each.</p>
-          <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_22px_-10px_rgba(11,43,31,0.9)]"><ImagePlus className="h-4 w-4" /> Choose photos</span>
+          <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-violet-900 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_22px_-10px_rgba(22,10,58,0.9)]"><ImagePlus className="h-4 w-4" /> Choose photos</span>
           {input}
         </div>
       ) : (
@@ -157,11 +157,11 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
               onDragEnd={() => setDragId(null)}
               className={cn('relative', dragId === it.id && 'opacity-60')}
             >
-              <motion.div layout transition={SPRING.soft} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className={cn('group relative aspect-[4/3] overflow-hidden rounded-2xl border bg-gray-100 shadow-soft', i === 0 ? 'border-forest-600 ring-2 ring-forest-600/30' : 'border-gray-200', dragId === it.id && 'scale-[0.97]')}>
+              <motion.div layout transition={SPRING.soft} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className={cn('group relative aspect-[4/3] overflow-hidden rounded-2xl border bg-gray-100 shadow-soft', i === 0 ? 'border-violet-700 ring-2 ring-violet-700/30' : 'border-gray-200', dragId === it.id && 'scale-[0.97]')}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={it.preview} alt={`Photo ${i + 1}`} draggable={false} className={cn('h-full w-full object-cover transition-opacity', it.status !== 'done' && 'opacity-60')} />
 
-                {i === 0 && <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-forest px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-soft"><Star className="h-3 w-3 fill-current" /> Cover</span>}
+                {i === 0 && <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-violet-900 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-soft"><Star className="h-3 w-3 fill-current" /> Cover</span>}
                 <span className="absolute right-2 top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-black/55 px-1.5 text-[11px] font-bold text-white backdrop-blur">{i + 1}</span>
 
                 {/* upload state */}
@@ -180,7 +180,7 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
                   </div>
                 )}
                 {it.status === 'done' && (
-                  <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING.bouncy} className="absolute bottom-2 left-2 flex h-5 w-5 items-center justify-center rounded-full bg-forest text-white shadow-soft" aria-label="Uploaded"><Check className="h-3 w-3" strokeWidth={3.5} /></motion.span>
+                  <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING.bouncy} className="absolute bottom-2 left-2 flex h-5 w-5 items-center justify-center rounded-full bg-violet-900 text-white shadow-soft" aria-label="Uploaded"><Check className="h-3 w-3" strokeWidth={3.5} /></motion.span>
                 )}
 
                 {/* actions */}
@@ -199,7 +199,7 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
           <AnimatePresence initial={false}>
             {!full && (
               <motion.li key="add" layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <button type="button" onClick={pick} aria-label="Add photo" className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50/60 text-gray-400 transition-colors hover:border-jade-300 hover:bg-jade-50 hover:text-jade-700">
+                <button type="button" onClick={pick} aria-label="Add photo" className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50/60 text-gray-400 transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700">
                   <ImagePlus className="h-7 w-7" /><span className="text-sm font-semibold">Add photo</span>
                 </button>
               </motion.li>
@@ -218,9 +218,9 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
         ) : uploading ? (
           <p className="text-sm font-medium text-ink-muted">Uploading your photos… {done} of {count} done</p>
         ) : full ? (
-          <p className="flex items-center gap-2 text-sm font-semibold text-jade-600"><Check className="h-4 w-4" /> Maximum {PHOTO_MAX} photos — you can upload up to {PHOTO_MAX} photos</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-violet-600"><Check className="h-4 w-4" /> Maximum {PHOTO_MAX} photos — you can upload up to {PHOTO_MAX} photos</p>
         ) : (
-          <p className="flex items-center gap-2 text-sm font-semibold text-jade-600"><Check className="h-4 w-4" /> Looks good — you can add up to {PHOTO_MAX - count} more</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-violet-600"><Check className="h-4 w-4" /> Looks good — you can add up to {PHOTO_MAX - count} more</p>
         )}
       </div>
 
@@ -229,7 +229,7 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
         <p className="text-sm font-semibold text-ink">Upload clear photos of the actual product.</p>
         <p className="mt-0.5 text-xs text-ink-muted">Use real photos of the item you&apos;re selling — not stock images. Buyers trust what they can see.</p>
         <ul className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-ink-soft">
-          {['Front view', 'Back or side view', 'Close-up of details or wear'].map((t) => <li key={t} className="flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 ring-1 ring-gray-200"><Check className="h-3 w-3 text-jade-600" strokeWidth={3} /> {t}</li>)}
+          {['Front view', 'Back or side view', 'Close-up of details or wear'].map((t) => <li key={t} className="flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 ring-1 ring-gray-200"><Check className="h-3 w-3 text-violet-600" strokeWidth={3} /> {t}</li>)}
         </ul>
         <p className="mt-3 text-xs text-ink-muted">The first photo is your <b className="text-ink-soft">cover</b>. Drag photos to reorder them, or use the arrows.</p>
       </div>

@@ -110,8 +110,8 @@ export default function ChatPage() {
                   product: { title: string; price: number };
                 }) => (
                   <button key={conv.id} onClick={() => setActiveConversation(conv.id)}
-                    className={`w-full flex items-start gap-3 p-4 hover:bg-gray-50 transition-colors text-left border-b border-gray-50 ${activeConversation === conv.id ? 'bg-jade-50' : ''}`}>
-                    <div className="w-10 h-10 bg-jade-100 rounded-full flex items-center justify-center text-jade-600 font-bold flex-shrink-0">
+                    className={`w-full flex items-start gap-3 p-4 hover:bg-gray-50 transition-colors text-left border-b border-gray-50 ${activeConversation === conv.id ? 'bg-violet-50' : ''}`}>
+                    <div className="w-10 h-10 bg-violet-100 rounded-full flex items-center justify-center text-violet-600 font-bold flex-shrink-0">
                       {conv.buyer?.full_name?.[0] || 'U'}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -132,7 +132,7 @@ export default function ChatPage() {
                     <button onClick={() => setActiveConversation(null)} className="md:hidden p-1 rounded-lg hover:bg-gray-100">
                       <ArrowLeft className="w-5 h-5" />
                     </button>
-                    <div className="w-9 h-9 bg-jade-100 rounded-full flex items-center justify-center text-jade-600 font-bold">U</div>
+                    <div className="w-9 h-9 bg-violet-100 rounded-full flex items-center justify-center text-violet-600 font-bold">U</div>
                     <div>
                       <p className="font-semibold text-gray-900 text-sm">Conversation</p>
                     </div>
@@ -165,9 +165,9 @@ export default function ChatPage() {
                     <input type="text" value={message} onChange={e => setMessage(e.target.value)}
                       onKeyDown={e => e.key === 'Enter' && handleSend()}
                       placeholder="Type a message..."
-                      className="flex-1 h-11 px-4 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600" />
+                      className="flex-1 h-11 px-4 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-700" />
                     <button onClick={handleSend}
-                      className="w-11 h-11 bg-forest hover:bg-forest-700 text-white rounded-xl flex items-center justify-center transition-colors">
+                      className="w-11 h-11 bg-violet-900 hover:bg-violet-800 text-white rounded-xl flex items-center justify-center transition-colors">
                       <Send className="w-4 h-4" />
                     </button>
                   </div>

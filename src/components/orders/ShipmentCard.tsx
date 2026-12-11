@@ -20,9 +20,9 @@ import { cn, formatPrice, formatRelativeTime, getSupabaseImageUrl, isCloudinaryU
  */
 function statusChip(status: string, delivered: boolean, halted: boolean) {
   if (halted) return { className: 'bg-red-50 text-red-700 ring-red-200', dot: 'bg-red-500' };
-  if (delivered) return { className: 'bg-forest text-lime ring-forest', dot: 'bg-lime' };
+  if (delivered) return { className: 'bg-violet-900 text-sun ring-violet-900', dot: 'bg-sun' };
   if (status === 'PAYMENT_PENDING' || status === 'CREATED') return { className: 'bg-amber-50 text-amber-800 ring-amber-200', dot: 'bg-amber-500' };
-  return { className: 'bg-jade-100 text-jade-800 ring-jade-300', dot: 'bg-lime-600' };
+  return { className: 'bg-violet-100 text-violet-800 ring-violet-300', dot: 'bg-sun-600' };
 }
 
 /**
@@ -101,7 +101,7 @@ export default function ShipmentCard({ order }: { order: any }) {
                 initial={{ width: 0 }}
                 animate={{ width: `${Math.max(5, journey.percent)}%` }}
                 transition={{ duration: DURATION.slow, ease: EASE, delay: 0.15 }}
-                className="h-full rounded-full bg-gradient-to-r from-forest to-lime-600"
+                className="h-full rounded-full bg-gradient-to-r from-violet-900 to-sun-600"
               />
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function ShipmentCard({ order }: { order: any }) {
           <span className="text-[11px] font-medium text-ink-muted">{formatRelativeTime(order.created_at)}</span>
           <span className="flex items-center gap-1 font-display text-[15px] font-extrabold text-ink">
             {formatPrice(order.total_amount)}
-            <ChevronRight className="h-4 w-4 text-gray-300 transition-transform group-hover:translate-x-0.5 group-hover:text-forest" />
+            <ChevronRight className="h-4 w-4 text-gray-300 transition-transform group-hover:translate-x-0.5 group-hover:text-violet-900" />
           </span>
         </div>
       </Link>

@@ -54,11 +54,11 @@ export default async function DashboardPage() {
 
       {/* Earnings */}
       <section className="light-pool relative overflow-hidden rounded-3xl bg-ink p-6 text-white shadow-lift sm:p-8">
-        <span className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 animate-glow-pulse rounded-full bg-jade/25 blur-[70px]" aria-hidden />
+        <span className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 animate-glow-pulse rounded-full bg-violet/25 blur-[70px]" aria-hidden />
         <div className="grid gap-6 sm:grid-cols-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Available to withdraw</p>
-            <p className="text-lit mt-1 font-display text-4xl font-extrabold text-lime">{formatPrice(Number(w?.available_balance ?? 0))}</p>
+            <p className="text-lit mt-1 font-display text-4xl font-extrabold text-sun">{formatPrice(Number(w?.available_balance ?? 0))}</p>
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Held (pending)</p>
@@ -71,8 +71,8 @@ export default async function DashboardPage() {
           </div>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-          <p className="flex items-center gap-2 text-xs text-gray-300"><Info className="h-4 w-4 shrink-0 text-lime" /> {SELLER_COMMISSION_RATE * 100}% fee on each sale · withdraw to eSewa from {formatPrice(WITHDRAWAL.minAmount)}</p>
-          <Link href="/dashboard/wallet" className="group inline-flex items-center gap-2 rounded-full bg-jade px-5 py-2 text-sm font-bold text-ink transition-colors hover:bg-lime-600">
+          <p className="flex items-center gap-2 text-xs text-gray-300"><Info className="h-4 w-4 shrink-0 text-sun" /> {SELLER_COMMISSION_RATE * 100}% fee on each sale · withdraw to eSewa from {formatPrice(WITHDRAWAL.minAmount)}</p>
+          <Link href="/dashboard/wallet" className="group inline-flex items-center gap-2 rounded-full bg-violet px-5 py-2 text-sm font-bold text-ink transition-colors hover:bg-sun-600">
             <Wallet className="h-4 w-4" /> Wallet & payout rules <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -94,7 +94,7 @@ export default async function DashboardPage() {
         <section className="card">
           <div className="flex items-center justify-between border-b border-gray-100 p-4">
             <h2 className="font-display font-bold text-ink">Recent listings</h2>
-            <Link href="/dashboard/listings" className="text-sm font-semibold text-jade-600 hover:text-forest">View all</Link>
+            <Link href="/dashboard/listings" className="text-sm font-semibold text-violet-600 hover:text-violet-900">View all</Link>
           </div>
           {listings.data?.length ? (
             <ul className="divide-y divide-gray-100">
@@ -103,20 +103,20 @@ export default async function DashboardPage() {
                   <Link href={`/product/${l.id}`} className="flex items-center gap-3 p-4 transition-colors hover:bg-gray-50">
                     <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-ink">{l.title}</p><p className="text-xs text-ink-muted">{formatRelativeTime(l.created_at)}</p></div>
                     <div className="text-right"><p className="text-sm font-bold text-ink">{formatPrice(l.price)}</p>
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${l.status === 'ACTIVE' ? 'bg-jade-100 text-jade-600' : l.status === 'SOLD' ? 'bg-gray-100 text-gray-600' : 'bg-amber-100 text-amber-700'}`}>{l.status.replace('_', ' ')}</span></div>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${l.status === 'ACTIVE' ? 'bg-violet-100 text-violet-600' : l.status === 'SOLD' ? 'bg-gray-100 text-gray-600' : 'bg-amber-100 text-amber-700'}`}>{l.status.replace('_', ' ')}</span></div>
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="p-8 text-center"><p className="text-sm text-ink-muted">No listings yet</p><Link href="/sell" className="mt-1 inline-block text-sm font-semibold text-jade-600">Create your first listing →</Link></div>
+            <div className="p-8 text-center"><p className="text-sm text-ink-muted">No listings yet</p><Link href="/sell" className="mt-1 inline-block text-sm font-semibold text-violet-600">Create your first listing →</Link></div>
           )}
         </section>
 
         <section className="card">
           <div className="flex items-center justify-between border-b border-gray-100 p-4">
             <h2 className="font-display font-bold text-ink">Recent orders</h2>
-            <Link href="/dashboard/orders" className="text-sm font-semibold text-jade-600 hover:text-forest">View all</Link>
+            <Link href="/dashboard/orders" className="text-sm font-semibold text-violet-600 hover:text-violet-900">View all</Link>
           </div>
           {orders.data?.length ? (
             <ul className="divide-y divide-gray-100">

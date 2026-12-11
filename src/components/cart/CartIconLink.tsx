@@ -43,7 +43,7 @@ export function CartIconLink({ className }: { className?: string }) {
               <motion.span
                 key={pulseKey}
                 aria-hidden
-                className="pointer-events-none absolute inset-0 rounded-full border-2 border-forest-600"
+                className="pointer-events-none absolute inset-0 rounded-full border-2 border-violet-700"
                 initial={{ scale: 0.8, opacity: 0.55 }}
                 animate={{ scale: reduced ? 1 : 1.7, opacity: 0 }}
                 transition={{ duration: 0.6, ease: 'easeOut' }}

@@ -19,7 +19,7 @@ interface Props {
   counts: Record<string, number> | null
 }
 
-const chip = 'inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-paper px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:border-forest hover:text-forest'
+const chip = 'inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-paper px-3.5 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:border-violet-900 hover:text-violet-900'
 
 /** Server-rendered body of /second-hand/<city> and /second-hand/<city>/<category>. Only the product cards are client components. */
 export default function LandingPage({ city, categorySlug, seo, listings, counts }: Props) {
@@ -42,7 +42,7 @@ export default function LandingPage({ city, categorySlug, seo, listings, counts 
           {crumbs.map((c, i) => (
             <li key={c.path} className="flex items-center gap-1">
               {i > 0 && <ChevronRight className="h-3.5 w-3.5 text-gray-300" aria-hidden />}
-              {i === crumbs.length - 1 ? <span aria-current="page" className="font-medium text-ink-soft">{c.name}</span> : <Link href={c.path} className="hover:text-forest hover:underline">{c.name}</Link>}
+              {i === crumbs.length - 1 ? <span aria-current="page" className="font-medium text-ink-soft">{c.name}</span> : <Link href={c.path} className="hover:text-violet-900 hover:underline">{c.name}</Link>}
             </li>
           ))}
         </ol>
@@ -54,7 +54,7 @@ export default function LandingPage({ city, categorySlug, seo, listings, counts 
           {seo.intro.map((p) => <p key={p}>{p}</p>)}
         </div>
         {listings && total > 0 && (
-          <p className="mt-3 text-sm font-semibold text-jade-600">
+          <p className="mt-3 text-sm font-semibold text-violet-600">
             {total} {total === 1 ? 'item' : 'items'} currently listed{category ? ` under ${category.name}` : ''} in {cityName}
           </p>
         )}
@@ -108,7 +108,7 @@ export default function LandingPage({ city, categorySlug, seo, listings, counts 
       {seo.tips.length > 0 && (
         <section aria-labelledby="tips-heading" className="mt-10 max-w-3xl">
           <h2 id="tips-heading" className="mb-3 font-display text-lg font-bold text-ink">Before you buy</h2>
-          <ul className="list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-soft marker:text-jade-600">
+          <ul className="list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-soft marker:text-violet-600">
             {seo.tips.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </section>

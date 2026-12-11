@@ -15,8 +15,8 @@ interface RouteMapProps {
   statusLabel: string;
 }
 
-const FOREST = '#0B2B1F';
-const LIME = '#B6F24A';
+const FOREST = '#160A3A';
+const LIME = '#FFC857';
 
 const dot = (fill: string, ring: string, size: number) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="${fill}" stroke="${ring}" stroke-width="3"/></svg>`;

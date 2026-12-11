@@ -33,7 +33,7 @@ export default function CategoryCard({ slug, name, count, className }: CategoryC
             {typeof count === 'number' ? `${count.toLocaleString()} ${count === 1 ? 'listing' : 'listings'}` : 'Browse'}
           </span>
         </span>
-        <ArrowUpRight className="absolute right-3.5 top-3.5 h-4 w-4 text-gray-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-jade-700" aria-hidden />
+        <ArrowUpRight className="absolute right-3.5 top-3.5 h-4 w-4 text-gray-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet-700" aria-hidden />
       </Link>
     </motion.div>
   )

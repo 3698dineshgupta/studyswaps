@@ -7,14 +7,14 @@ import config from '../../tailwind.config'
  *
  * A Tailwind class naming a step the config does not define is not an error anywhere — it compiles,
  * it ships, and the element simply renders with no colour. This repo collected three of them: two
- * from the config replacing Tailwind's own `lime` scale, and one I created by sweeping the palette
- * with substring rules, where `bg-green-500` matched the prefix of a `bg-green-50` rule and then the
- * result matched the prefix of a `bg-lime/10` rule, landing on a plausible-looking `bg-jade-500`.
+ * from a config that replaced Tailwind's own `lime` scale, and one from sweeping the palette with
+ * substring rules, where `bg-green-500` matched the PREFIX of a `bg-green-50` rule and the result
+ * then matched the prefix of another, landing on a plausible-looking class that painted nothing.
  *
  * This test reads the real config, so adding a step makes it pass without touching the test.
  */
 
-const BRAND = ['jade', 'forest', 'lime', 'ink', 'paper', 'canvas', 'sage', 'ember'] as const
+const BRAND = ['violet', 'azure', 'sun', 'grass', 'ink', 'paper', 'canvas', 'sage', 'ember'] as const
 
 const UTILITIES = [
   'bg', 'text', 'border', 'ring', 'from', 'to', 'via', 'fill', 'stroke',
@@ -74,11 +74,19 @@ describe('brand palette classes', () => {
     expect(dead).toEqual([])
   })
 
-  it('keeps a vivid interactive step as well as the deep ones', () => {
-    // The palette looked dim precisely because it was all depth and no vividness.
-    expect(steps.jade.has('')).toBe(true)
-    expect(steps.jade.has('600')).toBe(true)
-    expect(steps.forest.has('')).toBe(true)
-    expect(steps.lime.has('')).toBe(true)
+  it('keeps the roles the design system depends on', () => {
+    // Violet carries the brand and every interactive state, so it needs a light tint, a mid fill
+    // and a deep surface — otherwise components start inventing their own.
+    for (const step of ['', '50', '100', '600', '900']) expect(steps.violet.has(step)).toBe(true)
+    // Sun needs a dark label colour: yellow cannot reach AA with white or grey text on it.
+    expect(steps.sun.has('ink')).toBe(true)
+    // Money has its own colour so a price never has to compete with a promotion.
+    expect(steps.grass.has('')).toBe(true)
+  })
+
+  it('leaves no trace of the previous green palette', () => {
+    const stale = /\b(?:bg|text|border|ring|from|to|via|fill|stroke|shadow)-(?:jade|forest|lime)\b/
+    const offenders = files.filter((f) => stale.test(readFileSync(f, 'utf8')))
+    expect(offenders.map((f) => f.replace(/.*[\\/]src[\\/]/, 'src/'))).toEqual([])
   })
 })

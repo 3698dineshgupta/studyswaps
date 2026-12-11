@@ -9,7 +9,7 @@ interface BadgeProps {
 
 function Badge({ children, variant = 'green', size = 'md', className }: BadgeProps) {
   const variants = {
-    green: 'bg-jade-100 text-jade-600 border-jade-100',
+    green: 'bg-violet-100 text-violet-600 border-violet-100',
     blue: 'bg-blue-100 text-blue-700 border-blue-200',
     yellow: 'bg-yellow-100 text-yellow-700 border-yellow-200',
     red: 'bg-red-100 text-red-700 border-red-200',

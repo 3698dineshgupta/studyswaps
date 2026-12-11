@@ -103,9 +103,9 @@ export default function TelegramConnect() {
       {!status?.configured ? (
         <p className="rounded-xl bg-gray-50 p-3.5 text-sm text-ink-muted">Telegram notifications aren&apos;t set up on this site yet.</p>
       ) : status.connected ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-jade-100 bg-jade-50 p-4">
-          <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-forest">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-jade-600" />
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-100 bg-violet-50 p-4">
+          <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-violet-900">
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-violet-600" />
             <span className="truncate">Connected{status.username ? ` as @${status.username}` : ''}</span>
           </p>
           <Button variant="outline" size="sm" onClick={disconnect} loading={disconnecting}>Disconnect</Button>
@@ -116,7 +116,7 @@ export default function TelegramConnect() {
           {linkInfo && (
             <div className="space-y-2 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm">
               <p className="text-ink-soft">Opened Telegram for you. If it didn&apos;t open, tap below and send <span className="font-mono font-semibold text-ink">/start</span>:</p>
-              <a href={linkInfo.deepLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 break-all font-semibold text-jade-600 hover:underline">
+              <a href={linkInfo.deepLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 break-all font-semibold text-violet-600 hover:underline">
                 Open Telegram <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               </a>
               <p className="text-xs text-ink-muted">Code expires in {linkInfo.expiresInMinutes} minutes. This page will update automatically once you&apos;ve connected.</p>

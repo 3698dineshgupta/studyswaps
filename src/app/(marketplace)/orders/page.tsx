@@ -104,7 +104,7 @@ export default function OrdersPage() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search order number or item"
           aria-label="Search your orders"
-          className="h-12 w-full rounded-2xl border border-gray-200 bg-paper pl-11 pr-11 text-[15px] font-medium text-ink shadow-soft outline-none transition-colors placeholder:font-normal placeholder:text-ink-muted focus:border-jade focus:ring-2 focus:ring-jade-300"
+          className="h-12 w-full rounded-2xl border border-gray-200 bg-paper pl-11 pr-11 text-[15px] font-medium text-ink shadow-soft outline-none transition-colors placeholder:font-normal placeholder:text-ink-muted focus:border-violet focus:ring-2 focus:ring-violet-300"
         />
         {q && (
           <button
@@ -137,13 +137,13 @@ export default function OrdersPage() {
                 <motion.span
                   layoutId="orders-filter-pill"
                   transition={SPRING.snappy}
-                  className="absolute inset-0 rounded-full bg-forest shadow-soft"
+                  className="absolute inset-0 rounded-full bg-violet-900 shadow-soft"
                   aria-hidden
                 />
               )}
               <span className="relative flex items-center gap-1.5">
                 {f.label}
-                <span className={cn('text-[11px] font-extrabold tabular-nums', active ? 'text-lime' : 'text-ink-muted')}>
+                <span className={cn('text-[11px] font-extrabold tabular-nums', active ? 'text-sun' : 'text-ink-muted')}>
                   {counts[f.id]}
                 </span>
               </span>
@@ -181,7 +181,7 @@ export default function OrdersPage() {
                 setQ('');
                 setFilter('all');
               }}
-              className="mt-5 rounded-full bg-forest px-5 py-2.5 text-sm font-bold text-paper shadow-soft transition-colors hover:bg-forest-700"
+              className="mt-5 rounded-full bg-violet-900 px-5 py-2.5 text-sm font-bold text-paper shadow-soft transition-colors hover:bg-violet-800"
             >
               Show all orders
             </button>

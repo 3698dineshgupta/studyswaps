@@ -11,7 +11,7 @@ import { EASE } from '@/lib/motion'
 const FLOATERS = [
   { Icon: BookOpen, x: '54%', y: '5%', size: 56, delay: 0, tint: 'from-sky-400/30 to-sky-500/10 text-sky-200' },
   { Icon: Laptop, x: '74%', y: '10%', size: 64, delay: 0.6, tint: 'from-violet-400/30 to-violet-500/10 text-violet-200' },
-  { Icon: Bike, x: '84%', y: '46%', size: 52, delay: 1.2, tint: 'from-jade-400/30 to-jade/10 text-jade-300' },
+  { Icon: Bike, x: '84%', y: '46%', size: 52, delay: 1.2, tint: 'from-violet-400/30 to-violet/10 text-violet-300' },
   { Icon: Lightbulb, x: '76%', y: '27%', size: 48, delay: 0.3, tint: 'from-amber-400/30 to-amber-500/10 text-amber-200' },
   { Icon: Armchair, x: '62%', y: '78%', size: 56, delay: 0.9, tint: 'from-orange-400/30 to-orange-500/10 text-orange-200' },
   { Icon: Shirt, x: '20%', y: '82%', size: 46, delay: 1.5, tint: 'from-rose-400/30 to-rose-500/10 text-rose-200' },
@@ -29,8 +29,8 @@ export default function AuthShowcase() {
   return (
     <aside className="relative hidden overflow-hidden bg-ink text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
       {/* soft green glows */}
-      <div className="pointer-events-none absolute -left-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-jade blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -right-24 h-[30rem] w-[30rem] rounded-full bg-jade-400/20 blur-3xl" />
+      <div className="pointer-events-none absolute -left-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-violet blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-24 h-[30rem] w-[30rem] rounded-full bg-violet-400/20 blur-3xl" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
       {FLOATERS.map(({ Icon, x, y, size, delay, tint }, i) => (
@@ -60,14 +60,14 @@ export default function AuthShowcase() {
         <ul className="mt-8 space-y-4">
           {POINTS.map(({ Icon, t, d }, i) => (
             <motion.li key={t} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: EASE, delay: 0.25 + i * 0.1 }} className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-forest-300 ring-1 ring-white/10"><Icon className="h-5 w-5" /></span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-violet-300 ring-1 ring-white/10"><Icon className="h-5 w-5" /></span>
               <span><span className="block text-[15px] font-semibold">{t}</span><span className="text-sm text-gray-400">{d}</span></span>
             </motion.li>
           ))}
         </ul>
       </div>
 
-      <p className="relative z-10 flex items-center gap-2 text-sm text-gray-400"><ShieldCheck className="h-4 w-4 text-lime" /> Trusted, moderated, and open to anyone in Nepal.</p>
+      <p className="relative z-10 flex items-center gap-2 text-sm text-gray-400"><ShieldCheck className="h-4 w-4 text-sun" /> Trusted, moderated, and open to anyone in Nepal.</p>
     </aside>
   )
 }

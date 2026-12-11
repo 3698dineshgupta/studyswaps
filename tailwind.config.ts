@@ -9,69 +9,68 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
+        /**
+         * StudySwaps palette.
+         *
+         * Violet is the brand and everything interactive; azure supports it; sun is the single
+         * attention colour (discounts, badges, the "last one" sticker) and never decorates; grass is
+         * reserved for money and delivery success, so a price never has to compete with a promotion.
+         *
+         * Named by what they are rather than by where they are used, so a component can be read
+         * without opening this file.
+         */
+        violet: {
+          DEFAULT: '#673DE6',
+          50: '#F3EFFE',
+          100: '#E5DCFD',
+          200: '#CDBCFA',
+          300: '#B098F5',
+          400: '#8E6BEE',
+          500: '#673DE6',
+          600: '#5A2FD8',
+          700: '#4A24B8',
+          800: '#361B8B',
+          900: '#231159',
+          950: '#160A3A',
+        },
+        azure: {
+          DEFAULT: '#3B82F6',
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          300: '#93C5FD',
+          500: '#3B82F6',
+          600: '#2563EB',
+          700: '#1D4ED8',
+        },
+        /**
+         * Sun. The only colour allowed to shout, so it is spent on one thing per card: the discount.
+         * `ink` is the text that sits on it — yellow needs a near-black label to reach AA.
+         */
+        sun: {
+          DEFAULT: '#FFC857',
+          50: '#FFF9EC',
+          100: '#FFEFCB',
+          300: '#FFDC94',
+          600: '#E9A319',
+          700: '#A96F06',
+          ink: '#4A3105',
+        },
+        /** Money, and only money: prices, earnings, "delivered". */
+        grass: {
+          DEFAULT: '#16A34A',
+          50: '#F0FDF4',
+          100: '#DCFCE7',
+          600: '#16A34A',
+          700: '#15803D',
           800: '#166534',
-          900: '#14532d',
-          950: '#052e16',
         },
-        // Neutral foundation: warm off-white canvas + charcoal ink. Green stays the accent.
-        canvas: '#f7f7f4',
-        ink: { DEFAULT: '#14171c', soft: '#3b4048', muted: '#6b7280' },
-        brand: {
-          green: '#16a34a',
-          'green-dark': '#166534',
-          'green-light': '#dcfce7',
-        },
-
-        /**
-         * App shell palette — the quick-commerce surfaces (delivery bar, rails, item cards).
-         *
-         * Deep forest rather than the near-black every premium app reaches for, because the green is
-         * StudySwaps' own and every competitor in this market is purple or yellow. Lime is reserved:
-         * prices, the add control, and the live ETA pulse. Nothing else may use it, which is what
-         * makes a price readable at a glance down a scrolling rail.
-         */
-        forest: {
-          DEFAULT: '#0B2B1F',
-          700: '#123E2D',
-          600: '#1A5440',
-          300: '#7FA893',
-        },
-        /**
-         * Jade — the vivid one, and the colour anything interactive is painted in.
-         *
-         * Forest gives the palette depth but nothing to look AT: a page of deep green on warm white
-         * reads expensive and inert at the same time. Jade is the jewel-toned version of the bright
-         * green this app started with — same energy, less grass, and it holds its saturation next to
-         * forest instead of fighting it. 600 is the text-safe step (AA on paper); DEFAULT and 400 are
-         * for fills and light.
-         */
-        jade: {
-          DEFAULT: '#0E9F63',
-          800: '#075C39',
-          700: '#0A7A4C',
-          600: '#0B8A55',
-          400: '#2BC98A',
-          300: '#6FE0B0',
-          100: '#C6F5DF',
-          50: '#E9FBF2',
-        },
-        /** Warm card surface. Slightly off-white so photographed goods do not glare against it. */
-        paper: '#FFFDF7',
-        lime: {
-          DEFAULT: '#B6F24A',
-          600: '#8FD421',
-          dark: '#2F4A09',
-        },
-        sage: '#5E7A6B',
+        /** Page background: a faintly violet off-white, so white cards read as lifted off it. */
+        canvas: '#F8F8FC',
+        /** Card surface. Plain white — product photography sits on it without a cast. */
+        paper: '#FFFFFF',
+        /** Deep navy with a violet bias, so text belongs to the same family as the brand. */
+        ink: { DEFAULT: '#17172B', soft: '#3C3C55', muted: '#6E6E8A' },
+        sage: '#7E7E99',
         /** Scarcity only: last one, reserved, just sold. Never decoration. */
         ember: '#FF6B35',
       },
@@ -89,13 +88,13 @@ const config: Config = {
         card: '0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1)',
         'card-hover': '0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)',
         modal: '0 20px 60px -10px rgba(0,0,0,0.3)',
-        /** Jade light pooling under an interactive surface. */
-        glow: '0 10px 30px -10px rgba(14,159,99,0.55)',
-        'glow-lg': '0 18px 48px -12px rgba(14,159,99,0.65)',
-        /** Lime, for the accent controls only (prices, add, live state). */
-        'glow-lime': '0 12px 34px -10px rgba(182,242,74,0.6)',
-        /** Deep forest light, for dark-on-light chrome. */
-        'glow-forest': '0 14px 36px -12px rgba(11,43,31,0.85)',
+        /** Violet light pooling under an interactive surface. */
+        glow: '0 10px 30px -10px rgba(103,61,230,0.55)',
+        'glow-lg': '0 18px 48px -12px rgba(103,61,230,0.65)',
+        /** Sun, for the accent controls only (prices, add, live state). */
+        'glow-sun': '0 12px 34px -10px rgba(255,200,87,0.6)',
+        /** Deep violet light, for dark-on-light chrome. */
+        'glow-deep': '0 14px 36px -12px rgba(22,10,58,0.85)',
         /** The specular top edge that makes a filled button look lit from above. */
         sheen: 'inset 0 1px 0 0 rgba(255,255,255,0.22), inset 0 -1px 0 0 rgba(0,0,0,0.12)',
       },

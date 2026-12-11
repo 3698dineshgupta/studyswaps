@@ -20,7 +20,7 @@ export function QuantityControl({ quantity, max, title, onIncrement, onDecrement
   const btn = 'flex h-8 w-8 items-center justify-center rounded-full text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'
 
   return (
-    <div role="group" aria-label={`Quantity of ${title}`} className={cn('flex h-9 items-center rounded-full bg-gradient-to-br from-jade-600 via-jade-700 to-forest px-0.5 shadow-[0_8px_20px_-8px_rgba(14,159,99,0.65),inset_0_1px_0_0_rgba(255,255,255,0.22)]', className)}>
+    <div role="group" aria-label={`Quantity of ${title}`} className={cn('flex h-9 items-center rounded-full bg-gradient-to-br from-violet-600 via-violet-700 to-violet-900 px-0.5 shadow-[0_8px_20px_-8px_rgba(103,61,230,0.65),inset_0_1px_0_0_rgba(255,255,255,0.22)]', className)}>
       <motion.button type="button" whileTap={{ scale: 0.82 }} transition={SPRING.snappy} onClick={onDecrement} aria-label={quantity <= 1 ? `Remove ${title} from cart` : `Decrease quantity of ${title}`} className={btn}>
         <Minus className="h-4 w-4" strokeWidth={2.75} />
       </motion.button>

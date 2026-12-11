@@ -46,7 +46,7 @@ export function AddToCartButton({ product }: { product: CardProduct }) {
             whileTap={{ scale: 0.93 }}
             transition={SPRING.bouncy}
             style={{ originX: 1 }}
-            className="flex h-9 items-center gap-1 rounded-full border border-forest bg-paper px-3.5 text-[13px] font-extrabold uppercase tracking-wide text-jade-600 shadow-soft transition-colors hover:bg-jade-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 focus-visible:ring-offset-2"
+            className="flex h-9 items-center gap-1 rounded-full border border-violet-900 bg-paper px-3.5 text-[13px] font-extrabold uppercase tracking-wide text-violet-600 shadow-soft transition-colors hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-700 focus-visible:ring-offset-2"
           >
             <Plus className="h-3.5 w-3.5" strokeWidth={3} /> Add
           </motion.button>
