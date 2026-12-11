@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { BadgeCheck, MessageCircle, Phone, ShieldCheck, Truck } from 'lucide-react'
 import { APP_NAME, SUPPORT_PHONE_DISPLAY, supportWhatsAppUrl } from '@/lib/constants'
 import { footerLandingLinks } from '@/lib/landing'
+import { BrandMark, Wordmark } from '@/components/brand/Logo'
 
 const GROUPS: { title: string; links: [string, string][] }[] = [
   { title: 'Marketplace', links: [['Browse', '/browse'], ['Sell an item', '/sell'], ['Get verified', '/verify']] },
@@ -55,8 +55,10 @@ export default function SiteFooter() {
         <div className="grid gap-10 lg:grid-cols-[1.3fr_repeat(4,1fr)] lg:gap-8">
           {/* Brand */}
           <div>
-            <span className="inline-flex items-center rounded-2xl bg-paper px-3 py-2 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]">
-              <Image src="/brand/logo-full.png" alt={APP_NAME} width={1045} height={683} className="h-14 w-auto" />
+            {/* The mark is drawn, so on this dark panel it needs no white tile to survive. */}
+            <span className="flex items-center gap-3">
+              <BrandMark className="h-11" />
+              <Wordmark tone="dark" className="text-2xl" />
             </span>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/70">
               Buy and sell second-hand with ID-verified sellers. We collect and deliver — buyer and

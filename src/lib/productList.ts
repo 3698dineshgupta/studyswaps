@@ -44,7 +44,7 @@ export async function listProducts(supabase: SupabaseClient, p: ListParams): Pro
     .from('products')
     .select(`
       id, title, price, original_price, condition, location, is_negotiable, quantity, delivery_paid_by, weight_kg, created_at,
-      profiles!products_seller_id_fkey(full_name, verification_status, profile_photo),
+      profiles!products_seller_id_fkey(full_name, verification_status, profile_photo, seller_rating, seller_review_count),
       product_images!inner(storage_path, is_primary),
       categories${category ? '!inner' : ''}(name, slug)
     `, { count: 'exact' })

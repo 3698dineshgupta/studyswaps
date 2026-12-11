@@ -5,18 +5,17 @@ export function Skeleton({ className }: { className?: string }) {
   return <div aria-hidden className={cn('skeleton rounded-lg', className)} />;
 }
 
+/** Shaped to the grid product card, so nothing jumps when the real cards arrive. */
 export function ProductCardSkeleton() {
   return (
-    <div className="card" aria-hidden>
-      <Skeleton className="aspect-[4/3] w-full rounded-none" />
-      <div className="space-y-2.5 p-3.5">
-        <Skeleton className="h-3 w-1/3" />
-        <Skeleton className="h-4 w-11/12" />
-        <Skeleton className="h-5 w-1/3" />
-        <div className="flex items-center gap-2 pt-1">
-          <Skeleton className="h-6 w-6 rounded-full" />
-          <Skeleton className="h-3 w-1/2" />
-        </div>
+    <div className="overflow-hidden rounded-2xl border border-black/5 bg-paper" aria-hidden>
+      <Skeleton className="aspect-[4/5] w-full rounded-none" />
+      <div className="space-y-2 p-3">
+        <Skeleton className="h-3 w-2/5" />
+        <Skeleton className="h-3.5 w-11/12" />
+        <Skeleton className="h-4 w-1/2" />
+        <Skeleton className="h-3 w-3/5" />
+        <Skeleton className="mt-1 h-9 w-full rounded-xl" />
       </div>
     </div>
   );

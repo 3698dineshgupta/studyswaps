@@ -31,8 +31,8 @@ export interface CardProduct {
   weight_kg?: number | null
   images?: { storage_path: string; is_primary?: boolean }[]
   product_images?: { storage_path: string; is_primary?: boolean }[]
-  seller?: { full_name?: string; verification_status?: string; profile_photo?: string | null } | null
-  profiles?: { full_name?: string; verification_status?: string; profile_photo?: string | null } | null
+  seller?: { full_name?: string; verification_status?: string; profile_photo?: string | null; seller_rating?: number | null; seller_review_count?: number | null } | null
+  profiles?: { full_name?: string; verification_status?: string; profile_photo?: string | null; seller_rating?: number | null; seller_review_count?: number | null } | null
   category?: { name: string; slug: string } | null
   categories?: { name: string; slug: string } | null
 }

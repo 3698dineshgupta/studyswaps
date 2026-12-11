@@ -38,7 +38,7 @@ export function ProductGrid({ products, loading, emptyMessage, priorityCount = 4
     <motion.div className={className ?? GRID} variants={stagger(0.045)} {...(onView ? { initial: "hidden", whileInView: "show", viewport: VIEWPORT } : { initial: false, animate: "show" })}>
       {products.map((product, i) => (
         <motion.div key={product.id} variants={fadeUp} className="h-full">
-          <ItemCard product={product} priority={i < priorityCount} className="w-full" />
+          <ItemCard product={product} variant="grid" priority={i < priorityCount} />
         </motion.div>
       ))}
     </motion.div>

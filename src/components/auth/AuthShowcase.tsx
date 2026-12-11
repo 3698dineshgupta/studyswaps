@@ -48,7 +48,7 @@ export default function AuthShowcase() {
       ))}
 
       <Link href="/" className="relative z-10 flex w-fit items-center gap-2.5" aria-label={`${APP_NAME} home`}>
-        <span className="flex h-11 items-center rounded-2xl bg-paper px-3 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.6)]"><BrandMark className="h-8" /></span>
+        <BrandMark className="h-11" />
         <Wordmark tone="dark" className="text-2xl" />
       </Link>
 

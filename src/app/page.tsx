@@ -7,8 +7,10 @@ import MobileNav from '@/components/layout/MobileNav';
 import SiteFooter from '@/components/layout/SiteFooter';
 import type { CardProduct } from '@/components/marketplace/ProductCard';
 import DeliveryBar from '@/components/app/DeliveryBar';
-import { CategoryRail, ItemRail, RailHeading } from '@/components/app/Rails';
+import { ItemRail, RailHeading } from '@/components/app/Rails';
 import ItemCard from '@/components/app/ItemCard';
+import PromoBanners from '@/components/home/PromoBanners';
+import CategoryStrip from '@/components/home/CategoryStrip';
 import SellCta from '@/components/home/SellCta';
 import TrustSection from '@/components/home/TrustSection';
 import { APP_NAME, CATEGORIES } from '@/lib/constants';
@@ -46,7 +48,7 @@ export default async function HomePage() {
     .from('products')
     .select(`
         id, title, price, original_price, condition, location, is_negotiable, quantity, delivery_paid_by, weight_kg, created_at,
-        profiles!products_seller_id_fkey(full_name, verification_status, profile_photo),
+        profiles!products_seller_id_fkey(full_name, verification_status, profile_photo, seller_rating, seller_review_count),
         product_images(storage_path, is_primary),
         categories(name, slug)
       `)
@@ -92,13 +94,19 @@ export default async function HomePage() {
 
       <main className="min-h-[60vh] bg-canvas">
         <div className="page-container">
-          <section className="py-4" aria-label="Browse by category">
-            <CategoryRail counts={counts} />
+          {/* The order of the shop front, top to bottom: what this place is, where to go, then
+              what is in it. The banners come first because a second-hand marketplace has to
+              explain its mechanics before a stranger will trust it with money. */}
+          <PromoBanners />
+
+          <section className="pt-5" aria-label="Browse by category">
+            <h2 className="app-title mb-3 text-[15px] text-ink">Shop by category</h2>
+            <CategoryStrip counts={counts} />
           </section>
 
           {empty ? (
             // An empty shop is an invitation, not an apology.
-            <section className="rounded-2xl border border-black/5 bg-paper px-5 py-12 text-center">
+            <section className="mt-5 rounded-3xl border border-black/5 bg-paper px-5 py-12 text-center shadow-[0_1px_2px_rgba(22,10,58,0.05)]">
               <h2 className="app-title text-xl text-ink">
                 Nothing listed in {place?.name ?? 'your city'} yet
               </h2>
@@ -146,14 +154,20 @@ export default async function HomePage() {
                 />
               ))}
 
-              {/* The grid at the bottom is the "and everything else" drawer, after the curated rails. */}
+              {/* The grid at the bottom is the "and everything else" drawer, after the curated
+                  rails. Two columns on a phone, and the cards switch to their tall shape: a grid
+                  shopper is comparing, so each card earns the extra height by naming the seller,
+                  their rating and a real Add button. */}
               {all.length > 14 && (
                 <section className="py-4">
                   <RailHeading eyebrow="Everything available" title={`All in ${place?.name ?? 'your area'}`} href="/browse" count={all.length} />
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
                     {all.slice(0, 20).map((p) => (
-                      <ItemCard key={`grid-${p.id}`} product={p} className="w-full" />
+                      <ItemCard key={`grid-${p.id}`} product={p} variant="grid" />
                     ))}
+                  </div>
+                  <div className="mt-5 flex justify-center">
+                    <a href="/browse" className="btn-secondary px-6 py-3">See all {all.length} listings</a>
                   </div>
                 </section>
               )}

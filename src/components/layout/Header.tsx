@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   Bell, Search, ChevronDown, LogOut, Heart, Handshake,
-  Package, LayoutDashboard, Shield, ShieldCheck, User, Plus, X,
+  Package, LayoutDashboard, Shield, ShieldCheck, User, Plus,
 } from 'lucide-react'
 import { getSupabase } from '@/lib/supabase/lazy'
 import Avatar from '@/components/ui/Avatar'
@@ -51,7 +51,6 @@ export function Header() {
   const [notifCount, setNotifCount] = useState(0)
   const [query, setQuery] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
-  const [mobileSearch, setMobileSearch] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const router = useRouter()
   const searchRef = useRef<HTMLInputElement>(null)
@@ -80,7 +79,7 @@ export function Header() {
     const onKey = (e: KeyboardEvent) => {
       const typing = /input|textarea|select/i.test((e.target as HTMLElement)?.tagName ?? '')
       if (e.key === '/' && !typing) { e.preventDefault(); searchRef.current?.focus() }
-      if (e.key === 'Escape') { setMenuOpen(false); setMobileSearch(false) }
+      if (e.key === 'Escape') setMenuOpen(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -89,7 +88,6 @@ export function Header() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (!query.trim()) return
-    setMobileSearch(false)
     router.push(`/browse?q=${encodeURIComponent(query.trim())}`)
   }
 
@@ -116,15 +114,16 @@ export function Header() {
     <header
       className={cn(
         'sticky top-0 z-50 border-b transition-all duration-300',
-        scrolled ? 'border-gray-200/70 bg-white/85 shadow-soft backdrop-blur-xl' : 'border-transparent bg-white/60 backdrop-blur-md'
+        scrolled ? 'border-violet-100 bg-white/90 shadow-soft backdrop-blur-xl' : 'border-transparent bg-white/70 backdrop-blur-md'
       )}
     >
       <div className="page-container">
-        <div className="flex h-16 items-center gap-2 min-[380px]:gap-3 lg:h-[68px]">
-          {/* Logo */}
+        {/* Row one. On a phone this is deliberately short — a mark, where you are, and the three
+            controls a shopper reaches for — so the search field below it can be full width. */}
+        <div className="flex h-14 items-center gap-2 min-[380px]:gap-3 lg:h-[68px]">
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="StudySwaps home">
             <motion.span whileHover={{ rotate: -6, scale: 1.06 }} transition={SPRING.bouncy} className="flex">
-              <BrandMark priority className="h-9 lg:h-10" />
+              <BrandMark priority className="h-8 lg:h-10" />
             </motion.span>
             <Wordmark className="hidden text-xl sm:block" />
           </Link>
@@ -151,11 +150,7 @@ export function Header() {
 
           {/* Actions */}
           <div className="ml-auto flex shrink-0 items-center gap-0.5 md:ml-0">
-            <button onClick={() => setMobileSearch((v) => !v)} className="flex h-10 w-10 items-center justify-center rounded-full text-ink-soft hover:bg-gray-100 md:hidden" aria-label={mobileSearch ? 'Close search' : 'Search'} aria-expanded={mobileSearch}>
-              {mobileSearch ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
-            </button>
-
-            <IconLink href="/wishlist" label="Wishlist" count={wishCount} className="hidden sm:block"><Heart className="h-[20px] w-[20px]" /></IconLink>
+            <IconLink href="/wishlist" label="Saved items" count={wishCount}><Heart className="h-[20px] w-[20px]" /></IconLink>
             <CartIconLink />
             {profile && <IconLink href="/notifications" label="Notifications" count={notifCount} className="hidden sm:block"><Bell className="h-[20px] w-[20px]" /></IconLink>}
 
@@ -215,24 +210,29 @@ export function Header() {
             )}
           </div>
         </div>
+
+        {/* Row two, phones only: search is a destination, not a toggle.
+            A hidden search behind an icon costs a tap and tells a first-time visitor nothing about
+            what is in here. This is a real target that opens the search screen with the keyboard up,
+            and it is the one piece of chrome that never collapses. */}
+        <Link
+          href="/search"
+          aria-label="Search the marketplace"
+          className="pressable mb-2.5 flex h-11 items-center gap-2.5 rounded-2xl border border-violet-100 bg-gradient-to-r from-violet-50 to-azure-50 px-3.5 text-[13.5px] font-medium text-ink-muted shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6)] md:hidden"
+        >
+          <Search className="h-[17px] w-[17px] shrink-0 text-violet-600" aria-hidden />
+          <span className="truncate">Search books, laptops, hostel items…</span>
+        </Link>
       </div>
 
-      {/* Mobile search (slides open) */}
-      <AnimatePresence initial={false}>
-        {mobileSearch && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden md:hidden">
-            <form onSubmit={handleSearch} role="search" className="px-4 pb-3">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-                <input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search" placeholder="Search books, electronics, furniture..." className="h-11 w-full rounded-full border border-gray-200 bg-paper pl-11 pr-4 text-sm outline-none focus:border-violet focus:ring-4 focus:ring-violet-700/10" />
-              </div>
-            </form>
-          </motion.div>
+      {/* Category pills. Full row on desktop; on a phone they fold away as you scroll, so the
+          chrome shrinks to the mark, the city and the search field once you are shopping. */}
+      <div
+        className={cn(
+          'overflow-hidden border-t border-gray-100/80 transition-[max-height,opacity] duration-300 lg:max-h-none lg:opacity-100',
+          scrolled ? 'max-h-0 opacity-0 lg:max-h-none lg:opacity-100' : 'max-h-[60px] opacity-100'
         )}
-      </AnimatePresence>
-
-      {/* Category pills — full row on desktop, horizontal scroll on mobile */}
-      <div className="border-t border-gray-100/80">
+      >
         <div className="page-container">
           <Suspense fallback={<div className="h-[52px]" />}>
             <CategoryPills />

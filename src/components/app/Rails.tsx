@@ -2,8 +2,6 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import ItemCard from './ItemCard'
 import type { CardProduct } from '@/components/marketplace/ProductCard'
-import { CATEGORIES } from '@/lib/constants'
-import { cn } from '@/lib/utils'
 
 /**
  * The horizontal rails the whole shop is built from.
@@ -71,48 +69,5 @@ export function ItemRail({
         ))}
       </div>
     </section>
-  )
-}
-
-/**
- * The category rail.
- *
- * Counts are shown because on a second-hand marketplace an empty category is a real possibility, and
- * finding that out after a tap is worse than seeing it before one.
- */
-export function CategoryRail({
-  counts,
-  cityPath,
-  active,
-}: {
-  counts: Record<string, number>
-  /** Base path for a category link, e.g. "/second-hand/butwal". Falls back to /browse. */
-  cityPath?: string
-  active?: string
-}) {
-  return (
-    <nav aria-label="Categories" className="rail">
-      {CATEGORIES.map((c) => {
-        const n = counts[c.slug] ?? 0
-        const isActive = active === c.slug
-        return (
-          <Link
-            key={c.slug}
-            href={cityPath ? `${cityPath}/${c.slug}` : `/browse?category=${c.slug}`}
-            className={cn(
-              'pressable flex w-[72px] flex-col items-center gap-1.5 rounded-2xl border px-1 py-2.5 text-center transition-colors',
-              isActive
-                ? 'border-violet-900 bg-violet-900 text-paper'
-                : 'border-black/5 bg-paper text-ink-soft hover:border-violet-900/30',
-              n === 0 && !isActive && 'opacity-55',
-            )}
-          >
-            <span aria-hidden className="text-xl leading-none">{c.icon}</span>
-            <span className="text-[10px] font-semibold leading-tight">{c.name.split(' ')[0]}</span>
-            <span className={cn('tnum text-[9px]', isActive ? 'text-sun' : 'text-sage')}>{n}</span>
-          </Link>
-        )
-      })}
-    </nav>
   )
 }
