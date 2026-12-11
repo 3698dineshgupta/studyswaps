@@ -35,7 +35,9 @@ function statusChip(status: string, delivered: boolean, halted: boolean) {
 export default function ShipmentCard({ order }: { order: any }) {
   const first = order.order_items?.[0];
   const more = (order.order_items?.length ?? 0) - 1;
-  const img = first?.product?.product_images?.[0];
+  // The seller's chosen cover, not whichever row came back first.
+  const photos: any[] = first?.product?.product_images ?? [];
+  const img = photos.find((p) => p?.is_primary) ?? photos[0];
   const src = img ? getSupabaseImageUrl(img.storage_path, 240) : null;
 
   const journey = buildJourney({
