@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Heart, ImageOff, Plus, ShoppingBag, Star, Truck } from 'lucide-react'
 import { useCartControls } from '@/hooks/useCartItem'
+import { useCartUI } from '@/components/cart/CartUIProvider'
 import { useWishlist } from '@/hooks/useWishlist'
 import type { CardProduct } from '@/components/marketplace/ProductCard'
 import { SPRING } from '@/lib/motion'
@@ -51,18 +52,29 @@ function imageFor(product: CardProduct): string | null {
  * Uses the shared cart controls, so it is optimistic, queues against the same product, and sends a
  * signed-out visitor to log in — the same behaviour as every other add control on the site.
  *
+ * It also launches the photo at the cart icon, which this card never did: the flight only ever ran
+ * from the product page and from AddToCartButton, so adding from a grid or a rail happened in
+ * silence and there was nothing to tell you the tap had registered. If the server refuses the add —
+ * your own listing, already sold — the flight is called back and the cache rolls back with it.
+ *
  * It deliberately does NOT turn into a quantity stepper. There is one of these in the world; once it
  * is in the cart the only honest next state is a tick.
  */
 function AddOne({ product, wide }: { product: CardProduct; wide?: boolean }) {
   const { quantity, add } = useCartControls(product)
+  const { fly, cancelFly } = useCartUI()
   const inCart = quantity > 0
 
-  const press = (e: React.MouseEvent) => {
+  const press = (e: React.MouseEvent<HTMLElement>) => {
     // The whole card is a link; this button sits inside it.
     e.preventDefault()
     e.stopPropagation()
-    if (!inCart) add()
+    if (inCart) return
+    // The photo the buyer is looking at: this card's own image.
+    const photo = e.currentTarget.closest('a')?.querySelector('img') ?? null
+    let flight: string | null = null
+    if (!add(() => cancelFly(flight))) return
+    flight = fly(photo ?? e.currentTarget, photo)
   }
 
   if (wide) {
