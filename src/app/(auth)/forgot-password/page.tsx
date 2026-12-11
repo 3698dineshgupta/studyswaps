@@ -64,7 +64,7 @@ export default function ForgotPasswordPage() {
         <p className="text-gray-500 mb-6">Enter your email to receive a reset link</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input
-            label="Email" type="email" placeholder="your@college.edu"
+            label="Email" type="email" placeholder="your@example.com"
             value={email} onChange={e => setEmail(e.target.value)}
             leftIcon={<Mail className="w-4 h-4" />} required
           />

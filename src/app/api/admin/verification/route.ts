@@ -208,7 +208,7 @@ export async function POST(request: NextRequest) {
     });
 
     await notify(vr.profile_id, approved
-      ? { type: 'VERIFICATION_STATUS', title: "You're verified!", body: 'Your student identity was approved. You can now list items for sale and get paid on StudySwaps.', actionUrl: '/sell', email: { subject: 'You are verified on StudySwaps ✅', cta: 'Start selling' } }
+      ? { type: 'VERIFICATION_STATUS', title: "You're verified!", body: 'Your identity was approved. You can now list items for sale and get paid on StudySwaps.', actionUrl: '/sell', email: { subject: 'You are verified on StudySwaps ✅', cta: 'Start selling' } }
       : { type: 'VERIFICATION_STATUS', title: 'Verification needs attention', body: `Your verification was not approved${rejectionReason ? `: ${rejectionReason}` : ''}. You can upload a new document.`, actionUrl: '/verify', email: { subject: 'Your StudySwaps verification needs attention', cta: 'Try again' } });
 
     TelegramService.sendAdminNotification(

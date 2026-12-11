@@ -12,7 +12,7 @@ export function VerifiedBadge({ status, size = 'md', showLabel = true }: Verifie
   const config = {
     VERIFIED: {
       icon: ShieldCheck,
-      label: 'Verified Student',
+      label: 'Verified Seller',
       class: 'text-primary-700 bg-primary-50',
     },
     PENDING: {

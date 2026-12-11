@@ -63,7 +63,7 @@ function RegisterForm() {
     }
     if (s === 2) {
       if (!/^(\+977-?)?9[78]\d{8}$/.test(form.phone.replace(/[\s-]/g, ''))) e.phone = 'Enter a valid Nepali mobile number, e.g. 98XXXXXXXX';
-      if (form.college.trim().length < 2) e.college = 'Enter your college or school';
+      // College is optional — not everyone selling here studies anywhere.
       if (!form.location) e.location = 'Choose your city';
       if (!agree) e.agree = 'Please accept the terms to continue';
     }
@@ -119,7 +119,7 @@ function RegisterForm() {
         <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING.bouncy} className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-lime/25"><MailCheck className="h-10 w-10 text-forest-600" /></motion.div>
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">Check your email</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">We sent a confirmation link to <b className="text-ink">{form.email}</b>. Open it to activate your account, then sign in.</p>
-        {role === 'seller' && <p className="mt-3 rounded-xl bg-lime/10 p-3 text-sm text-forest">When you list your first item, we&apos;ll ask you to verify your student ID — just once.</p>}
+        {role === 'seller' && <p className="mt-3 rounded-xl bg-lime/10 p-3 text-sm text-forest">When you list your first item, we&apos;ll ask you to verify your ID — just once.</p>}
         <Link href="/login" className="btn-primary mt-7 inline-flex h-12 w-full items-center justify-center rounded-xl text-[15px]">Go to sign in</Link>
       </motion.div>
     );
@@ -172,7 +172,7 @@ function RegisterForm() {
             {step === 1 && (
               <>
                 <AuthField label="Full name" autoComplete="name" placeholder="Your full name" icon={<User />} value={form.full_name} error={errors.full_name} onChange={(e) => set('full_name', e.target.value)} autoFocus />
-                <AuthField label="Email" type="email" autoComplete="email" inputMode="email" placeholder="you@college.edu" icon={<Mail />} value={form.email} error={errors.email} onChange={(e) => set('email', e.target.value)} />
+                <AuthField label="Email" type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" icon={<Mail />} value={form.email} error={errors.email} onChange={(e) => set('email', e.target.value)} />
                 <div>
                   <AuthField label="Password" type={showPass ? 'text' : 'password'} autoComplete="new-password" placeholder="At least 8 characters" icon={<Lock />} right={toggle} value={form.password} error={errors.password} onChange={(e) => set('password', e.target.value)} />
                   {form.password && (
@@ -189,7 +189,7 @@ function RegisterForm() {
             {step === 2 && (
               <>
                 <AuthField label="Mobile number" type="tel" inputMode="tel" autoComplete="tel" placeholder="98XXXXXXXX" icon={<Phone />} value={form.phone} error={errors.phone} hint="Used only for delivery updates." onChange={(e) => set('phone', e.target.value)} autoFocus />
-                <AuthField label="College or school" autoComplete="organization" placeholder="e.g. Kalika Manavgyan" icon={<GraduationCap />} value={form.college} error={errors.college} onChange={(e) => set('college', e.target.value)} />
+                <AuthField label="College or school (optional)" autoComplete="organization" placeholder="Only if you have one" icon={<GraduationCap />} value={form.college} error={errors.college} onChange={(e) => set('college', e.target.value)} />
                 <div>
                   <span className="mb-1.5 block text-sm font-semibold text-ink-soft">Your city</span>
                   <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Your city">
@@ -209,7 +209,7 @@ function RegisterForm() {
 
                 {role === 'seller' && (
                   <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
-                    <Store className="mt-0.5 h-4 w-4 shrink-0" /> <span>Before your first listing goes live, we&apos;ll ask you to verify your student ID — a quick one-time step.</span>
+                    <Store className="mt-0.5 h-4 w-4 shrink-0" /> <span>Before your first listing goes live, we&apos;ll ask you to verify your ID — a quick one-time step.</span>
                   </div>
                 )}
 

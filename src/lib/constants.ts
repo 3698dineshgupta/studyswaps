@@ -13,7 +13,7 @@ export const SITE_URL =
     : process.env.NODE_ENV === 'production' ? 'https://studyswaps.com' : ENV_URL || 'http://localhost:3000'
 export const APP_TAGLINE = 'Buy • Sell • Reuse • Study'
 
-export const PLATFORM_FEE_PERCENT = 0 // 0% for now (student friendly)
+export const PLATFORM_FEE_PERCENT = 0 // 0% for now — a flat fee is the only charge
 export const ESEWA_ENVIRONMENT = process.env.ESEWA_ENVIRONMENT || 'sandbox'
 
 export const ESEWA_URLS = {
@@ -60,7 +60,7 @@ export const VERIFICATION_STATUS_LABELS: Record<string, string> = {
   UNVERIFIED: 'Not Verified',
   PENDING: 'Verification Pending',
   UNDER_REVIEW: 'Under Review',
-  VERIFIED: 'Verified Student',
+  VERIFIED: 'Verified Seller',
   REJECTED: 'Rejected',
   EXPIRED: 'Expired',
   SUSPENDED: 'Suspended',

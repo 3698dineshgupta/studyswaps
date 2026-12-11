@@ -70,7 +70,7 @@ export default async function HomePage() {
 
   const inCategory = (slug: string) => all.filter((p) => (p.category ?? (p as any).categories)?.slug === slug);
 
-  // Rails, in the order a student actually shops: what is new, what is cheap, then by subject.
+  // Rails, in the order people actually shop: what is new, what is cheap, then by subject.
   const budget = all.filter((p) => Number(p.price) <= 500);
   const deals = all.filter((p) => Number(p.original_price ?? 0) > Number(p.price));
   // The two biggest categories get their own rail; the rest stay in the category strip.
@@ -103,7 +103,7 @@ export default async function HomePage() {
                 Nothing listed in {place?.name ?? 'your city'} yet
               </h2>
               <p className="mx-auto mt-2 max-w-sm text-sm text-ink-soft">
-                Be the first. List a textbook you have finished with and a student nearby gets it tomorrow.
+                Be the first. List a textbook you have finished with and someone nearby gets it tomorrow.
               </p>
               <a href="/sell" className="btn-primary mt-5 inline-flex px-5 py-2.5">List an item</a>
             </section>
@@ -130,7 +130,7 @@ export default async function HomePage() {
               {budget.length >= MIN_RAIL && (
                 <ItemRail
                   eyebrow="Rs 500 and under"
-                  title="Student budget"
+                  title="Everyday budgets"
                   href="/browse"
                   products={budget.slice(0, 14)}
                 />

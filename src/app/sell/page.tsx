@@ -34,7 +34,7 @@ export default async function SellPage() {
           <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-lime/40 blur-3xl" />
           <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-emerald-200/30 blur-3xl" />
           <div className="page-container relative max-w-3xl pb-6 pt-12 text-center sm:pt-16">
-            <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">Sell to students who need it.</h1>
+            <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl">Sell it to someone who needs it.</h1>
             <p className="mx-auto mt-3 max-w-xl text-base text-ink-muted sm:text-lg">List your unused books, gadgets and hostel items in a few minutes.</p>
             <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-ink-soft">
               <li className="flex items-center gap-2"><Camera className="h-4 w-4 text-forest-600" /> Snap photos</li>

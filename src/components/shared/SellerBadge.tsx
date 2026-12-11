@@ -20,8 +20,8 @@ export default function SellerBadge({ name, photo, verified, rating, reviews, si
       <Avatar name={name} src={photo} size={size === 'md' ? 'md' : 'xs'} />
       <span className="min-w-0">
         <span className={cn('flex items-center gap-1 font-medium text-ink-soft', size === 'md' ? 'text-sm' : 'text-xs')}>
-          <span className="truncate">{name || 'Student'}</span>
-          {verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 fill-forest text-white" aria-label="Verified student" />}
+          <span className="truncate">{name || 'Seller'}</span>
+          {verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 fill-forest text-white" aria-label="Verified seller" />}
         </span>
         {size === 'md' && (rating || rating === 0) ? <Rating value={rating} count={reviews} /> : null}
       </span>

@@ -1,12 +1,13 @@
 /**
  * Identity-document verification helpers — server-side ONLY.
  *
- * A seller uploads ONE photo of a real document (school ID, college/university ID, citizenship certificate or
- * national ID card) — no live camera, no selfie. Everything security-relevant (the verification id, the
- * timestamp, the storage path and the status) is decided here on the server; the browser only supplies which
- * document this is and the image bytes.
+ * A seller uploads ONE photo of a government or institutional ID (the list lives in
+ * `lib/identityDocuments.ts`, shared with the upload UI) — no live camera, no selfie. Everything
+ * security-relevant (the verification id, the timestamp, the storage path and the status) is decided
+ * here on the server; the browser only supplies which document this is and the image bytes.
  */
 import sharp from 'sharp'
+import { DOCUMENT_TYPES, DOCUMENT_TYPE_IDS, type DocumentType } from '@/lib/identityDocuments'
 
 export const IDENTITY_BUCKET = 'identity-verifications'
 export const MAX_DOCUMENT_BYTES = 8 * 1024 * 1024 // 8 MB — a phone photo of a certificate can be large
@@ -20,15 +21,9 @@ const MAX_IMAGE_PIXELS = 40_000_000
 /** Max verification uploads per user per hour. */
 export const MAX_ATTEMPTS_PER_HOUR = 8
 
-/** Any ONE of these proves the seller is a real student — the seller picks whichever they have. */
-export const DOCUMENT_TYPES = [
-  { id: 'COLLEGE_ID', label: 'College / University ID' },
-  { id: 'SCHOOL_ID', label: 'School ID' },
-  { id: 'CITIZENSHIP', label: 'Citizenship certificate' },
-  { id: 'NATIONAL_ID', label: 'National ID card' },
-] as const
-export type DocumentType = (typeof DOCUMENT_TYPES)[number]['id']
-export const DOCUMENT_TYPE_IDS = DOCUMENT_TYPES.map((d) => d.id) as DocumentType[]
+// Re-exported so existing server imports keep working; the list itself is shared with the browser.
+export { DOCUMENT_TYPES, DOCUMENT_TYPE_IDS }
+export type { DocumentType }
 
 export type ImageCheck =
   | { ok: true; buffer: Buffer; width: number; height: number }

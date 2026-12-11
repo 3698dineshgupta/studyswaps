@@ -26,7 +26,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
         <footer className="px-5 pb-6 text-center text-xs text-ink-muted sm:px-8">
           <Link href="/policies#terms" className="hover:text-ink">Terms</Link> · <Link href="/policies#privacy" className="hover:text-ink">Privacy</Link> · <Link href="/policies" className="hover:text-ink">Policies</Link>
-          <p className="mt-1">© {new Date().getFullYear()} {APP_NAME}. Made for students, by students.</p>
+          <p className="mt-1">© {new Date().getFullYear()} {APP_NAME}. Buy and sell second-hand in Nepal. We collect and deliver.</p>
         </footer>
       </div>
     </div>

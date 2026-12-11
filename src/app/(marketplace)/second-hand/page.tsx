@@ -7,8 +7,8 @@ import { breadcrumbJsonLd } from '@/lib/jsonld'
 import { LANDING_ROOT, cityHubSeo, cityLinkText, landingPath } from '@/lib/landing'
 import { DEFAULT_SHARE_IMAGE } from '@/lib/seo'
 
-const TITLE = 'Second-hand Items for Students in Kathmandu & Butwal'
-const DESCRIPTION = 'Choose your city to find second-hand books, laptops, furniture and hostel items from verified students, delivered by StudySwaps. Pay with eSewa.'
+const TITLE = 'Second-hand Items in Kathmandu & Butwal'
+const DESCRIPTION = 'Choose your city to find second-hand books, laptops, furniture and hostel items from verified sellers, delivered by StudySwaps. Pay with eSewa.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,7 +26,7 @@ export default function SecondHandIndexPage() {
       <header className="mb-6 max-w-3xl">
         <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{TITLE}</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
-          {APP_NAME} is a second-hand marketplace for verified students. We collect each item from the seller and deliver it to you, so buyer and seller never meet. Pick your city to see what is listed.
+          {APP_NAME} is a second-hand marketplace where every seller is ID-verified. We collect each item from the seller and deliver it to you, so buyer and seller never meet. Pick your city to see what is listed.
         </p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2">

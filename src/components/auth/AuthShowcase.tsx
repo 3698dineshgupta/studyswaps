@@ -20,7 +20,7 @@ const FLOATERS = [
 const POINTS = [
   { Icon: Truck, t: 'We collect & deliver', d: 'Buyer and seller never have to meet.' },
   { Icon: Wallet, t: 'Pay safely with eSewa', d: 'Sellers are paid once you confirm delivery.' },
-  { Icon: BadgeCheck, t: 'Sellers are ID-verified', d: 'Real students, checked once before they sell.' },
+  { Icon: BadgeCheck, t: 'Sellers are ID-verified', d: 'Real people, ID-checked once before they sell.' },
 ]
 
 /** Left brand panel for sign-in / sign-up (desktop only). */
@@ -54,9 +54,9 @@ export default function AuthShowcase() {
 
       <div className="relative z-10 max-w-md">
         <motion.h2 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }} className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight xl:text-5xl">
-          Everything students need, from students who care.
+          Everything you need, from people near you.
         </motion.h2>
-        <p className="mt-4 text-base leading-relaxed text-gray-300">Books, gadgets, hostel essentials and more — bought and sold across campuses in Nepal.</p>
+        <p className="mt-4 text-base leading-relaxed text-gray-300">Books, gadgets, hostel essentials and more — bought and sold across Nepal.</p>
         <ul className="mt-8 space-y-4">
           {POINTS.map(({ Icon, t, d }, i) => (
             <motion.li key={t} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: EASE, delay: 0.25 + i * 0.1 }} className="flex items-start gap-3.5">
@@ -67,7 +67,7 @@ export default function AuthShowcase() {
         </ul>
       </div>
 
-      <p className="relative z-10 flex items-center gap-2 text-sm text-gray-400"><ShieldCheck className="h-4 w-4 text-lime" /> Trusted, moderated and built for students.</p>
+      <p className="relative z-10 flex items-center gap-2 text-sm text-gray-400"><ShieldCheck className="h-4 w-4 text-lime" /> Trusted, moderated, and open to anyone in Nepal.</p>
     </aside>
   )
 }

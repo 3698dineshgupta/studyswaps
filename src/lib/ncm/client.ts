@@ -61,7 +61,7 @@ export const ncmDeliveryType = () => (process.env.NCM_DELIVERY_TYPE || 'Door2Doo
  *           StudySwaps brings it in from the seller first.
  *
  * `ticket` is the default because it is the arrangement this marketplace runs on: every order is
- * collected from a different student. Defaulting to `branch` would mean a deploy that forgot the
+ * collected from a different seller. Defaulting to `branch` would mean a deploy that forgot the
  * variable quietly stopped requesting collections — parcels created, nobody sent, and no error.
  */
 export const ncmPickupMode = () => (process.env.NCM_PICKUP_MODE === 'branch' ? 'branch' : 'ticket')

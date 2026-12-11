@@ -82,7 +82,7 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
           {filters.category ? CATEGORIES.find((c) => c.slug === filters.category)?.name : filters.search ? `Results for “${filters.search}”` : 'Browse the marketplace'}
         </h1>
         <p className="mt-1 text-sm text-ink-muted" aria-live="polite">
-          {isLoading ? 'Loading listings…' : `${data?.total ?? 0} ${data?.total === 1 ? 'item' : 'items'} from verified students`}
+          {isLoading ? 'Loading listings…' : `${data?.total ?? 0} ${data?.total === 1 ? 'item' : 'items'} from verified sellers`}
         </p>
       </div>
 

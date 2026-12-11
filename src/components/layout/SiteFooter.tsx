@@ -18,7 +18,7 @@ export default function SiteFooter() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
             <Image src="/brand/logo-full.png" alt={APP_NAME} width={1045} height={683} className="h-24 w-auto -ml-1" />
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-muted">Buy and sell with verified students. We collect and deliver — buyer and seller never have to meet.</p>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-muted">Buy and sell with verified sellers. We collect and deliver — buyer and seller never have to meet.</p>
           </div>
           {GROUPS.map((g) => (
             <nav key={g.title} aria-label={g.title}>

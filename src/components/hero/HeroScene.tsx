@@ -61,7 +61,7 @@ export default function HeroScene({ studentImage, className = '' }: HeroScenePro
       ref={sceneRef}
       data-hero-scene
       role="img"
-      aria-label="A student relaxing with a textbook, surrounded by second-hand books, laptops and study essentials"
+      aria-label="A person relaxing with a book, surrounded by second-hand books, laptops and everyday essentials"
       className={`relative isolate mx-auto h-[400px] w-full max-w-[1200px] overflow-x-clip sm:h-[470px] lg:h-[540px] ${className}`}
       style={{ '--hero-item': '110px' } as CSSProperties}
     >

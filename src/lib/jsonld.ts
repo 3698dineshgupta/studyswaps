@@ -1,6 +1,6 @@
 /**
  * Pure builders for schema.org JSON-LD (rendered by components/seo/JsonLd.tsx). No server imports, so they are unit-tested in tests/seo.
- * Only real data goes in: no seller name (student privacy), no ratings/reviews, no contact details, no invented organisation facts.
+ * Only real data goes in: no seller name (seller privacy), no ratings/reviews, no contact details, no invented organisation facts.
  */
 import { APP_NAME, CATEGORIES, PRODUCT_CONDITIONS, SITE_URL } from '@/lib/constants'
 import { LAUNCH_CITIES } from '@/lib/cities'

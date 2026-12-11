@@ -52,7 +52,7 @@ function ProfileTabsInner({ listings, orders, reviews, saved }: Props) {
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: DURATION.normal, ease: EASE }} className="pt-6">
-          {tab === 'listings' && (listings.length ? <ProductGrid products={listings} /> : <EmptyState illustration="bookStack" title="Ready to sell something?" text="List a book, gadget or hostel item and reach students near you." action={{ label: 'Start Selling', href: '/sell' }} />)}
+          {tab === 'listings' && (listings.length ? <ProductGrid products={listings} /> : <EmptyState illustration="bookStack" title="Ready to sell something?" text="List a book, gadget or hostel item and reach buyers near you." action={{ label: 'Start Selling', href: '/sell' }} />)}
 
           {tab === 'orders' && (orders.length ? (
             <ul className="space-y-3">
@@ -72,7 +72,7 @@ function ProfileTabsInner({ listings, orders, reviews, saved }: Props) {
                 </li>
               ))}
             </ul>
-          ) : <EmptyState illustration="backpack" title="No orders yet." text="Your next campus find is waiting." action={{ label: 'Explore Marketplace', href: '/browse' }} />)}
+          ) : <EmptyState illustration="backpack" title="No orders yet." text="Your next find is waiting." action={{ label: 'Explore Marketplace', href: '/browse' }} />)}
 
           {tab === 'reviews' && (reviews.length ? (
             <ul className="space-y-3">

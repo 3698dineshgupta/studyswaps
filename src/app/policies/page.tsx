@@ -49,7 +49,7 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
     id: 'how-it-works', title: 'How StudySwaps works', Icon: Handshake,
     body: (
       <>
-        <P>{APP_NAME} is a marketplace where verified students sell books, gadgets, furniture and other second-hand things to other students. We act as the <B>mediator</B> between the two sides: the buyer and the seller <B>never need to meet, call or share their address</B>.</P>
+        <P>{APP_NAME} is a marketplace where verified sellers sell books, gadgets, furniture and other second-hand things to other people. We act as the <B>mediator</B> between the two sides: the buyer and the seller <B>never need to meet, call or share their address</B>.</P>
         <UL items={[
           <>The buyer pays through eSewa. The money is held by {APP_NAME}, not handed to the seller straight away.</>,
           <>The seller hands the item to {APP_NAME} (or our delivery partner). We check it, then deliver it to the buyer&apos;s address.</>,
@@ -65,9 +65,9 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
         <P>By creating an account, listing, buying or withdrawing on {APP_NAME} you agree to these policies. If you do not agree, please do not use the service.</P>
         <H>Who can use it</H>
         <UL items={[
-          'You must be a student (or recent student) aged 16 or over. Under 18s should have a parent or guardian\'s permission.',
+          'You must be aged 16 or over. Under 18s should have a parent or guardian\'s permission. You do not need to be a student — anyone in a city we serve may buy and sell.',
           'One person, one account. Accounts cannot be sold, shared or transferred.',
-          'You must give true information — your name, college, phone number and address must be yours.',
+          'You must give true information — the name, phone number and address you give must be yours.',
           'Anyone can sign up and buy. To sell, you must first complete identity verification (see below) — it is asked for once, when you start selling.',
         ]} />
         <H>What you agree to</H>
@@ -78,7 +78,7 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
           'Do not misuse the service: no fake listings, fake orders, fake reviews, scraping, or attempts to break or overload the site.',
         ]} />
         <H>Our right to act</H>
-        <P>We may remove listings, cancel orders, hold funds, or suspend or close accounts that break these rules, look fraudulent, or put other students at risk. Where possible we will tell you why. We may also refuse or reverse a transaction that we reasonably suspect is fraudulent.</P>
+        <P>We may remove listings, cancel orders, hold funds, or suspend or close accounts that break these rules, look fraudulent, or put other people at risk. Where possible we will tell you why. We may also refuse or reverse a transaction that we reasonably suspect is fraudulent.</P>
       </>
     ),
   },
@@ -88,7 +88,7 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
       <>
         <P>To keep the community safe, every <B>seller</B> is verified before their first listing. <B>Buyers do not need to verify their identity.</B> When you choose to sell, a short verification window opens and walks you through it.</P>
         <UL items={[
-          'You upload a clear photo of one ID document: your school ID, college/university ID, citizenship certificate or national ID card.',
+          'You upload a clear photo of one ID document: your citizenship certificate, national ID card, driving licence, passport, or college/school ID.',
           'Your photos are stored privately. They are visible only to you and to the small team that reviews verification requests — never to other users.',
           'We use them only to confirm who you are and to prevent fraud. We do not use them for advertising or sell them.',
           'A request can be approved, rejected with a reason, or sent back for a clearer photo. You can try again if it is rejected.',
@@ -226,17 +226,34 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
     id: 'prohibited', title: 'Prohibited items & conduct', Icon: Ban,
     body: (
       <>
+        <P>
+          Everything on {APP_NAME} must be a <B>physical second-hand item that is legal to own, sell
+          and post in Nepal</B>, and must be yours to sell. If an item needs a licence, permit or
+          registration to own or transfer, it does not belong here — we cannot check those, so we do
+          not carry them. The seller is responsible for the legality of what they list.
+        </P>
         <P>You must not list, buy or ask us to deliver:</P>
         <UL items={[
           'Weapons, ammunition, explosives, fireworks, and anything that can be used to hurt people.',
-          'Illegal drugs, alcohol, tobacco, vapes, prescription or over-the-counter medicines.',
+          'Illegal drugs, alcohol, tobacco, vapes, prescription or over-the-counter medicines, supplements and medical devices.',
           'Stolen goods, counterfeit or fake branded products, pirated or photocopied books sold as originals, cracked software.',
-          'Hazardous chemicals, biological samples, compressed gases or any lab material that cannot be safely carried. Ordinary lab tools and equipment are fine.',
+          'Hazardous chemicals, biological samples, compressed gases, flammable liquids, or any lab material that cannot be safely carried. Ordinary lab tools and equipment are fine.',
+          'Loose or damaged lithium batteries, swollen power banks, and vape or e-cigarette batteries.',
+          'Antiquities, idols, religious or cultural artefacts, and anything protected as Nepali cultural property.',
+          'Wildlife products — skins, fur, ivory, bone, horn, shell, protected plants — and live animals.',
+          'Currency, bank cards, cheques, gift cards, vouchers, lottery tickets, crypto, and financial or investment products.',
+          'Government IDs, passports, certificates, SIM cards, or accounts and logins of any kind.',
           'Exam papers, assignments-for-hire, cheating services, or forged documents and certificates.',
-          'Government IDs, bank cards, SIM cards or accounts of any kind.',
-          'Live animals, adult or offensive material, and anything else illegal in Nepal.',
+          'Perishable food, home-made cosmetics, and anything that needs refrigeration.',
+          'Recalled, unsafe or unmarked electrical goods, and items with the safety labelling removed.',
+          'Services, labour, and anything that is not a physical object we can collect and deliver.',
+          'Adult or offensive material, and anything else illegal in Nepal.',
         ]} />
-        <P>We may open, refuse or return a package that we believe contains a prohibited item, and may report it to the authorities.</P>
+        <P>
+          We may refuse, open, return or dispose of a package we believe holds a prohibited item,
+          cancel the order, hold the funds, and report it to the authorities. Listing one can suspend
+          the account the first time — this list is not a warning system.
+        </P>
       </>
     ),
   },
@@ -246,7 +263,7 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
       <>
         <H>What we collect</H>
         <UL items={[
-          'Account details: name, email, phone, college and profile photo.',
+          'Account details: name, email, phone, city, school or college if you gave one, and profile photo.',
           'Verification photo: a photo of your ID document (private).',
           'Addresses: your delivery address and landmark as a buyer; the item\'s pickup address as a seller; and the map coordinates found by the address search.',
           'Activity: listings, cart, wishlist, orders, delivery updates, chats, notifications, and withdrawal requests (including the eSewa number you provide).',
@@ -284,7 +301,7 @@ const SECTIONS: { id: string; title: string; Icon: typeof FileText; body: ReactN
           'Report anything suspicious from the listing or order page. Reports are reviewed by our team.',
           'Enforcement can include a warning, listing removal, holding funds, temporary suspension or a permanent ban, depending on how serious the case is. Serious cases may be reported to the police.',
           'Disputes are handled by us as mediator. We look at the order history, photos and messages and make a fair decision. You can ask us to review it again.',
-          <>{APP_NAME} is a platform for student-to-student trading. Sellers are responsible for the items they list. To the extent the law allows, our liability for any order is limited to the amount you paid for it.</>,
+          <>{APP_NAME} is a platform for person-to-person trading. Sellers are responsible for the items they list. To the extent the law allows, our liability for any order is limited to the amount you paid for it.</>,
           'We can update these policies as the service grows. When something important changes we will tell you in the app, and the date below will change. Continuing to use the service means you accept the update.',
           'These policies are governed by the laws of Nepal.',
         ]} />

@@ -147,12 +147,12 @@ export async function archiveVerification(params: {
   }
 
   const message = `
-🎓 *NEW STUDENT VERIFICATION*
+🪪 *NEW SELLER VERIFICATION*
 
 *Verification ID:* \`${params.verificationNumber}\`
-*Student:* ${params.fullName}
+*Seller:* ${params.fullName}
 *College:* ${params.college}
-*Student ID:* ${params.studentId}
+*ID number:* ${params.studentId}
 *Method:* ${params.method}
 *Submitted:* ${params.submittedAt}
 *Status:* PENDING

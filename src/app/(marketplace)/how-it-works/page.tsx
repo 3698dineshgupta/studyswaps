@@ -31,7 +31,7 @@ interface Step { title: string; body: ReactNode }
 const BUYER_STEPS: Step[] = [
   {
     title: 'Browse',
-    body: <>Find books, laptops, furniture, hostel items and more from verified students. <Link href="/browse" className={link}>Browse everything</Link> or start with your city.</>,
+    body: <>Find books, laptops, furniture, hostel items and more from verified sellers. <Link href="/browse" className={link}>Browse everything</Link> or start with your city.</>,
   },
   {
     title: 'Add to cart',
@@ -57,8 +57,8 @@ const SELLER_STEPS: Step[] = [
     body: <><Link href="/register" className={link}>Create a free account</Link>. Anyone can sign up; identity verification is only asked for when you start selling.</>,
   },
   {
-    title: 'Verify your student ID, once',
-    body: <>Upload a clear photo of one ID document — your school ID, college/university ID, citizenship certificate or national ID card — from your camera or your gallery. It is stored privately and reviewed by our team, usually within 24 hours.</>,
+    title: 'Verify your ID, once',
+    body: <>Upload a clear photo of one ID document — your citizenship certificate, national ID card, driving licence, passport, or college/school IDal ID card — from your camera or your gallery. It is stored privately and reviewed by our team, usually within 24 hours.</>,
   },
   {
     title: 'List an item',
@@ -116,7 +116,7 @@ export default function HowItWorksPage() {
     ['Minimum withdrawal', formatPrice(WITHDRAWAL.minAmount), 'Sellers withdraw to eSewa only.'],
   ]
   const safety: { Icon: typeof BadgeCheck; title: string; text: string }[] = [
-    { Icon: BadgeCheck, title: 'Verified sellers', text: 'Every seller uploads a real ID document — school, college, citizenship or national ID — before their first listing.' },
+    { Icon: BadgeCheck, title: 'Verified sellers', text: 'Every seller uploads a real government or institutional ID — citizenship, national ID, licence, passport, college or schoolhip or national ID — before their first listing.' },
     { Icon: Lock, title: 'Private ID photos', text: 'Verification photos are stored privately. Only you and the small team that reviews verification requests can see them, never other users.' },
     { Icon: Handshake, title: 'We stand in the middle', text: `${APP_NAME} is the mediator. The buyer's money is held by us, items travel through us, and buyers and sellers never see each other's address or phone number.` },
   ]
@@ -131,7 +131,7 @@ export default function HowItWorksPage() {
         <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-forest-600"><ShieldCheck className="h-4 w-4" aria-hidden /> Trust &amp; safety</p>
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">How {APP_NAME} works</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
-          {APP_NAME} is a second-hand marketplace for verified students in Nepal. We sit between buyer and seller: we collect each item and deliver it, so you never have to meet a stranger or share your address. Here is how it works for buyers and sellers, what it costs and how we keep it safe.
+          {APP_NAME} is a second-hand marketplace in Nepal, open to anyone, where every seller is ID-verified. We sit between buyer and seller: we collect each item and deliver it, so you never have to meet a stranger or share your address. Here is how it works for buyers and sellers, what it costs and how we keep it safe.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/browse" className="btn-primary">Browse items</Link>

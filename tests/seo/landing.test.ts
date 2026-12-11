@@ -38,9 +38,11 @@ describe('landing copy', () => {
     }
   })
 
+  // No "for Students" suffix: the marketplace is open to anyone, so a furniture page cannot be
+  // addressed only to students.
   it('titles match the agreed pattern', () => {
-    expect(cityCategorySeo('kathmandu', 'books')!.title).toBe('Second-hand Books in Kathmandu for Students')
-    expect(cityCategorySeo('butwal', 'electronics')!.title).toBe('Used Laptops & Electronics in Butwal for Students')
+    expect(cityCategorySeo('kathmandu', 'books')!.title).toBe('Second-hand Books in Kathmandu')
+    expect(cityCategorySeo('butwal', 'electronics')!.title).toBe('Used Laptops & Electronics in Butwal')
   })
 
   it('intro text is different for every page and category pages carry tips', () => {

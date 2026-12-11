@@ -17,7 +17,7 @@ import { cn, getSupabaseImageUrl, isCloudinaryUrl } from '@/lib/utils';
 const cityOf = (location?: string | null) => SERVICE_CITIES.find((c) => location?.toLowerCase().includes(c.toLowerCase()));
 
 /**
- * "Find it near your campus": real listings grouped by city, with doorstep delivery from the seller.
+ * "Find it near you": real listings grouped by city, with doorstep delivery from the seller.
  * (Distances are calculated at checkout from the exact address; here we group by city.)
  */
 export default function NearYouSection({ products }: { products: CardProduct[] }) {
@@ -27,8 +27,8 @@ export default function NearYouSection({ products }: { products: CardProduct[] }
 
   return (
     <section aria-labelledby="near-heading" className="page-container py-14 sm:py-20">
-      <SectionHeading eyebrow="Local" title="Find it near your campus" text="We collect from the seller and deliver to your door — no awkward meetups, and the closer the seller, the lower your delivery fee." />
-      <span id="near-heading" className="sr-only">Listings near your campus</span>
+      <SectionHeading eyebrow="Local" title="Find it near you" text="We collect from the seller and deliver to your door — no awkward meetups, and the closer the seller, the lower your delivery fee." />
+      <span id="near-heading" className="sr-only">Listings in your city</span>
 
       <LayoutGroup id="near-tabs">
         <div role="tablist" aria-label="City" className="mb-6 flex flex-wrap gap-2">

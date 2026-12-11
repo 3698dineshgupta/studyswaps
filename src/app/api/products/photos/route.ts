@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
       .eq('auth_user_id', user.id)
       .single();
     if (!profile) return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
-    if (profile.verification_status !== 'VERIFIED') return NextResponse.json({ error: 'Only verified students can upload photos' }, { status: 403 });
+    if (profile.verification_status !== 'VERIFIED') return NextResponse.json({ error: 'Only verified sellers can upload photos' }, { status: 403 });
     if (profile.account_status !== 'ACTIVE') return NextResponse.json({ error: 'Your account is not active' }, { status: 403 });
 
     const limited = await rateLimit(request, LIMITS.photoUpload, user.id);

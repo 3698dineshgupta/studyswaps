@@ -26,17 +26,17 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 pt-10 text-center sm:pt-12">
         <div {...rise(0)} className="hero-rise mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-forest-300/50 bg-white/80 px-4 py-1.5 text-xs font-semibold text-forest-600 shadow-sm backdrop-blur">
-          <Sparkles className="h-3.5 w-3.5" /> Student-to-student marketplace
+          <Sparkles className="h-3.5 w-3.5" /> Person-to-person marketplace
         </div>
 
         <h1 {...rise(1)} className="hero-rise font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-          Everything Students Need,
+          Everything You Need,
           <br />
           <span className="bg-gradient-to-r from-forest via-emerald-500 to-teal-500 bg-clip-text text-transparent">In One Marketplace.</span>
         </h1>
 
         <p {...rise(2)} className="hero-rise mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-          Buy, sell and discover affordable books, electronics and essentials from students around you.
+          Buy, sell and discover affordable books, electronics and essentials from people near you.
         </p>
 
         <form {...rise(3)} action="/browse" className="hero-rise mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-full border border-slate-200 bg-paper p-1.5 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.18)] transition-shadow focus-within:border-forest-300 focus-within:shadow-[0_12px_40px_-10px_rgba(11,43,31,0.35)]">

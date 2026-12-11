@@ -12,13 +12,14 @@ const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
   password: z.string().min(8).max(72),
   phone: z.string().trim().transform((v) => v.replace(/[\s-]/g, '')).refine((v) => /^(\+977)?9[78]\d{8}$/.test(v), 'Enter a valid Nepali mobile number'),
-  college: z.string().trim().min(2).max(150),
+  // Optional: anyone may join, so there may be no school to name.
+  college: z.string().trim().max(150).optional().or(z.literal('')),
   location: z.enum(LAUNCH_CITIES.map((c) => c.name) as [string, ...string[]]),
   intent: z.enum(['buyer', 'seller']),
 }).strict();
 
 // POST /api/auth/register — account creation through OUR server so it can be limited:
-//   • 10 accounts / hour and 30 / day per IP (a college network shares one IP), 3 attempts / hour per email, 400 / day overall (circuit breaker)
+//   • 10 accounts / hour and 30 / day per IP (a campus or office network shares one IP), 3 attempts / hour per email, 400 / day overall (circuit breaker)
 // The profile details are written by the server, not trusted from the browser's metadata.
 export async function POST(request: NextRequest) {
   try {
@@ -51,7 +52,7 @@ export async function POST(request: NextRequest) {
 
     // The database trigger created the profile row; fill it in with the details we validated
     await admin.from('profiles').update({
-      full_name: d.full_name, phone: d.phone, college_name: d.college, location: d.location,
+      full_name: d.full_name, phone: d.phone, college_name: d.college?.trim() || null, location: d.location,
       ...(d.intent === 'seller' ? { is_seller: true } : {}),
     }).eq('auth_user_id', created.user.id);
 

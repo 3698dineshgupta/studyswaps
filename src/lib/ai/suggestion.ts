@@ -57,7 +57,7 @@ export const suggestionJsonSchema = {
     recognised: {
       type: 'boolean',
       description:
-        'True only if the photo clearly shows a single second-hand item a student could sell. False for screenshots, blurry photos, photos of people, or anything you cannot identify.',
+        'True only if the photo clearly shows a single second-hand item someone could sell. False for screenshots, blurry photos, photos of people, or anything you cannot identify.',
     },
     category: { type: 'string', enum: CATEGORY_SLUGS, description: 'Best-fitting marketplace category.' },
     title: {

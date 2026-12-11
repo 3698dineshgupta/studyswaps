@@ -2,7 +2,7 @@
  * Copy and URL helpers for the city / city x category landing pages under /second-hand.
  * Pure (no server imports) so it is unit-tested in tests/seo/landing.test.ts.
  *
- * All text is hand-written and states only what is true of the product: verified student sellers, StudySwaps collects
+ * All text is hand-written and states only what is true of the product: verified sellers, StudySwaps collects
  * from the seller and delivers (buyer and seller never meet), payment by eSewa. No user, listing or price statistics
  * are written here; the only number a page shows is the real count of currently listed items, added by the page itself.
  */
@@ -44,18 +44,18 @@ interface CityCopy {
 const CITY_COPY: Record<CitySlug, CityCopy> = {
   kathmandu: {
     description:
-      'Buy and sell second-hand books, laptops, furniture and hostel items with verified students in Kathmandu. We collect and deliver. Pay with eSewa.',
+      'Buy and sell second-hand books, laptops, furniture and hostel items with verified sellers in Kathmandu. We collect and deliver. Pay with eSewa.',
     intro: [
-      'StudySwaps is where students in the Kathmandu Valley pass on what they no longer need and find what they do: textbooks, laptops, study furniture and hostel essentials. Every seller is a verified student, so you are buying from people in your own campus community.',
+      'StudySwaps is where people across the Kathmandu Valley pass on what they no longer need and find what they do: textbooks, laptops, study furniture and hostel essentials. Every seller is a verified seller, so you are buying from people in your own campus community.',
       'You never have to arrange a meet-up. StudySwaps collects the item from the seller and delivers it to your address in the city, and you pay online with eSewa.',
     ],
     areas: 'Listings in the Kathmandu Valley include items from Kathmandu, Lalitpur and Bhaktapur.',
   },
   butwal: {
     description:
-      'Find second-hand books, laptops, furniture and hostel items from verified students in Butwal and Rupandehi, delivered to your door. Pay with eSewa.',
+      'Find second-hand books, laptops, furniture and hostel items from verified sellers in Butwal and Rupandehi, delivered to your door. Pay with eSewa.',
     intro: [
-      'Studying in Butwal, Devdaha or elsewhere around Rupandehi? This is the place to find used textbooks, laptops, furniture and hostel items from other verified students, at student-friendly prices.',
+      'In Butwal, Devdaha or elsewhere around Rupandehi? This is the place to find used textbooks, laptops, furniture and hostel items from verified sellers, at low prices.',
       'You never have to meet a stranger to buy: StudySwaps collects the item from the seller and delivers it to your door, so buyer and seller never meet. Payment is through eSewa.',
     ],
     areas: 'Listings in this area cover Butwal and nearby parts of Rupandehi such as Devdaha and Tilottama.',
@@ -63,7 +63,7 @@ const CITY_COPY: Record<CitySlug, CityCopy> = {
 }
 
 interface CategoryCopy {
-  /** Used in titles and the H1: "<noun> in <City> for Students" */
+  /** Used in titles and the H1: "<noun> in <City>" */
   noun: string
   /** Lower-case link text: "second-hand books" gives "Second-hand books in Kathmandu" */
   linkNoun: string
@@ -77,7 +77,7 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   books: {
     noun: 'Second-hand Books',
     linkNoun: 'second-hand books',
-    description: 'Buy second-hand textbooks, reference books and notes in {city} from verified students. We deliver, so you never meet the seller. Pay with eSewa.',
+    description: 'Buy second-hand textbooks, reference books and notes in {city} from verified sellers. We deliver, so you never meet the seller. Pay with eSewa.',
     intro: [
       'Textbooks, reference books and class notes are the things students most often pass from one batch to the next. A used copy usually costs less than a new one, and the seller can tell you exactly which course and semester it was used for.',
     ],
@@ -90,9 +90,9 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   electronics: {
     noun: 'Used Laptops & Electronics',
     linkNoun: 'used laptops & electronics',
-    description: 'Shop used laptops, phones, calculators and other electronics in {city} from verified students. We deliver to your door and you pay with eSewa.',
+    description: 'Shop used laptops, phones, calculators and other electronics in {city} from verified sellers. We deliver to your door and you pay with eSewa.',
     intro: [
-      'Laptops, phones, calculators, headphones and chargers change hands often as students upgrade or finish their courses. Buying used is a practical way to get a working device for study without paying the price of a new one.',
+      'Laptops, phones, calculators, headphones and chargers change hands often as people upgrade or move on. Buying used is a practical way to get a working device for study without paying the price of a new one.',
     ],
     tips: [
       'Check the specifications (processor, RAM, storage) match what your course needs.',
@@ -103,9 +103,9 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   furniture: {
     noun: 'Second-hand Furniture',
     linkNoun: 'second-hand furniture',
-    description: 'Find used study desks, chairs, shelves and other furniture in {city} from verified students. Collected from the seller and delivered by StudySwaps.',
+    description: 'Find used study desks, chairs, shelves and other furniture in {city} from verified sellers. Collected from the seller and delivered by StudySwaps.',
     intro: [
-      'Moving into a rented room or hostel usually means needing a desk, a chair or a shelf quickly. Students who are leaving the city often sell theirs, so you can furnish a room with second-hand pieces.',
+      'Moving into a rented room or hostel usually means needing a desk, a chair or a shelf quickly. People leaving the city often sell theirs, so you can furnish a room with second-hand pieces.',
     ],
     tips: [
       'Measure your room and doorway; check the size given in the description.',
@@ -116,9 +116,9 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   clothing: {
     noun: 'Second-hand Clothing',
     linkNoun: 'second-hand clothing',
-    description: 'Buy pre-loved jackets, uniforms and everyday clothing in {city} from verified students at student-friendly prices. Delivered to you, paid with eSewa.',
+    description: 'Buy pre-loved jackets, uniforms and everyday clothing in {city} from verified sellers at low prices. Delivered to you, paid with eSewa.',
     intro: [
-      'Winter jackets, college uniforms and everyday clothes are often worn for a season or two and then outgrown. Second-hand clothing from other students is an easy way to save money on things you would otherwise buy new.',
+      'Winter jackets, college uniforms and everyday clothes are often worn for a season or two and then outgrown. Second-hand clothing from someone nearby is an easy way to save money on things you would otherwise buy new.',
     ],
     tips: [
       'Check the size and measurements in the description, not just the label.',
@@ -129,9 +129,9 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   bicycles: {
     noun: 'Used Bicycles',
     linkNoun: 'used bicycles',
-    description: 'Find second-hand bicycles for getting around campus in {city}, listed by verified students. StudySwaps delivers to your address; pay with eSewa.',
+    description: 'Find second-hand bicycles for getting around campus in {city}, listed by verified sellers. StudySwaps delivers to your address; pay with eSewa.',
     intro: [
-      'A bicycle is a cheap way to get between hostel, campus and market. Students who finish their studies often sell theirs, so a used bicycle can be far more affordable than a new one.',
+      'A bicycle is a cheap way to get between hostel, campus and market. People who are moving on often sell theirs, so a used bicycle can be far more affordable than a new one.',
     ],
     tips: [
       'Check that the frame size suits your height.',
@@ -142,7 +142,7 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   'hostel-items': {
     noun: 'Second-hand Hostel Items',
     linkNoun: 'second-hand hostel items',
-    description: 'Get hostel essentials such as bedding, kitchenware, heaters and fans in {city} second-hand from verified students. Delivered by StudySwaps.',
+    description: 'Get hostel essentials such as bedding, kitchenware, heaters and fans in {city} second-hand from verified sellers. Delivered by StudySwaps.',
     intro: [
       'Starting at a new hostel or rented room means buying a lot of small things at once: bedding, buckets, kitchenware, a heater for winter or a fan for summer. Students moving out often sell these as a bundle or one by one.',
     ],
@@ -155,7 +155,7 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   'lab-equipment': {
     noun: 'Second-hand Lab Equipment',
     linkNoun: 'second-hand lab equipment',
-    description: 'Buy used lab coats, kits and practical-class supplies in {city} from verified students at student-friendly prices, delivered to you by StudySwaps.',
+    description: 'Buy used lab coats, kits and practical-class supplies in {city} from verified sellers at low prices, delivered to you by StudySwaps.',
     intro: [
       'Science, medical and engineering courses come with a list of lab coats, kits, glassware and instruments. Students in later years often have complete sets they no longer need, which makes second-hand a good way to cover your practical list.',
     ],
@@ -168,7 +168,7 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   'agricultural-equipment': {
     noun: 'Used Agri Equipment',
     linkNoun: 'used agricultural equipment',
-    description: 'Find used hand tools and equipment for agriculture and forestry courses in {city}, listed by verified students. Delivered by StudySwaps; pay with eSewa.',
+    description: 'Find used hand tools and equipment for agriculture and forestry courses in {city}, listed by verified sellers. Delivered by StudySwaps; pay with eSewa.',
     intro: [
       'Agriculture and forestry courses need practical gear such as hand tools, measuring instruments and field equipment. Students from earlier batches sometimes sell what they no longer use.',
     ],
@@ -181,9 +181,9 @@ const CATEGORY_COPY: Record<string, CategoryCopy> = {
   other: {
     noun: 'More Second-hand Items',
     linkNoun: 'other second-hand items',
-    description: 'Browse other second-hand items in {city} from verified students, from study lamps and bags to everyday things. Delivered by StudySwaps, paid with eSewa.',
+    description: 'Browse other second-hand items in {city} from verified sellers, from study lamps and bags to everyday things. Delivered by StudySwaps, paid with eSewa.',
     intro: [
-      'Not everything students sell fits a neat category. This page collects the rest: study lamps, bags, stationery and other everyday things that are still perfectly useful.',
+      'Not everything people sell fits a neat category. This page collects the rest: study lamps, bags, stationery and other everyday things that are still perfectly useful.',
     ],
     tips: [
       'Read the listing description and look through all the photos.',
@@ -223,7 +223,7 @@ export function cityCategorySeo(slug: CitySlug, categorySlug: string): LandingSe
   const city = cityOrThrow(slug)
   const cat = CATEGORY_COPY[categorySlug]
   if (!cat || !CATEGORIES.some((c) => c.slug === categorySlug)) return null
-  const heading = `${cat.noun} in ${city.name} for Students`
+  const heading = `${cat.noun} in ${city.name}`
   const delivery = `In ${city.name}, StudySwaps collects the item from the seller and delivers it to your address, so you never meet the seller, and you pay with eSewa.`
   return {
     title: heading,

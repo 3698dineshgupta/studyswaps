@@ -64,7 +64,7 @@ export async function GET() {
 
     // Everything the UI needs to tell the seller exactly whether they can withdraw right now, and why not
     const blockers: string[] = [];
-    if (profile.verification_status !== 'VERIFIED') blockers.push('Your student identity must be verified.');
+    if (profile.verification_status !== 'VERIFIED') blockers.push('Your identity must be verified.');
     if (profile.account_status !== 'ACTIVE') blockers.push('Your account must be active.');
     if (openWithdrawal) blockers.push('You already have a withdrawal in progress.');
     if (available < WITHDRAWAL.minAmount) blockers.push(`You need at least Rs. ${WITHDRAWAL.minAmount} available (you have Rs. ${available}).`);

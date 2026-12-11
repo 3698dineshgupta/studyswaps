@@ -180,7 +180,7 @@ export default function AdminVerificationPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Verification Requests</h1>
-        <p className="text-gray-500 mt-1">Review student identity verification submissions</p>
+        <p className="text-gray-500 mt-1">Review identity verification submissions</p>
       </div>
 
       {/* Status Filter Tabs */}

@@ -79,7 +79,7 @@ function LoginForm() {
           )}
         </AnimatePresence>
 
-        <AuthField label="Email" type="email" autoComplete="email" inputMode="email" placeholder="you@college.edu" icon={<Mail />} value={form.email} error={errors.email}
+        <AuthField label="Email" type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" icon={<Mail />} value={form.email} error={errors.email}
           onChange={(e) => { setForm((p) => ({ ...p, email: e.target.value })); setErrors((p) => ({ ...p, email: '' })); }} autoFocus />
         <AuthField label="Password" type={showPass ? 'text' : 'password'} autoComplete="current-password" placeholder="Your password" icon={<Lock />} right={toggle} value={form.password} error={errors.password}
           onChange={(e) => { setForm((p) => ({ ...p, password: e.target.value })); setErrors((p) => ({ ...p, password: '' })); }} />

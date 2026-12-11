@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     if (!profile) return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
 
     if (profile.verification_status !== 'VERIFIED') {
-      return NextResponse.json({ error: 'Only verified students can withdraw funds' }, { status: 403 });
+      return NextResponse.json({ error: 'Only verified sellers can withdraw funds' }, { status: 403 });
     }
     if (profile.account_status !== 'ACTIVE') {
       return NextResponse.json({ error: 'Your account is not active' }, { status: 403 });

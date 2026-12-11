@@ -10,10 +10,10 @@ import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos'
 import { formatPrice } from '@/lib/utils'
 
 export const HOW_PATH = '/how-it-works'
-export const HOW_TITLE = 'How StudySwaps Works — Buy & Sell Second-hand with Verified Students'
+export const HOW_TITLE = 'How StudySwaps Works — Buy & Sell Second-hand with Verified Sellers'
 export const HOW_SHARE_TITLE = 'How StudySwaps Works'
 export const HOW_DESCRIPTION =
-  'How StudySwaps works: browse and pay with eSewa, we deliver; or verify your student ID once and sell. Fees, payouts and safety explained.'
+  'How StudySwaps works: browse and pay with eSewa, we deliver; or verify your ID once and sell. Fees, payouts and safety explained.'
 
 export const COMMISSION_PCT = `${Math.round(SELLER_COMMISSION_RATE * 100)}%`
 export const PHOTO_RANGE = `${PHOTO_MIN}–${PHOTO_MAX}`

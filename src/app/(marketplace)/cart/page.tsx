@@ -75,7 +75,7 @@ export default function CartPage() {
       {isLoading ? (
         <CartSkeleton />
       ) : items.length === 0 ? (
-        <EmptyState illustration="backpack" title="Your cart is empty" text="Save a few finds and they'll be waiting here. Your next campus bargain is one tap away." action={{ label: 'Explore Marketplace', href: '/browse' }} />
+        <EmptyState illustration="backpack" title="Your cart is empty" text="Save a few finds and they'll be waiting here. Your next bargain is one tap away." action={{ label: 'Explore Marketplace', href: '/browse' }} />
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-3">
           <div className="space-y-3 lg:col-span-2">
@@ -170,7 +170,7 @@ export default function CartPage() {
               <ul className="mt-5 space-y-2.5 border-t border-gray-100 pt-5 text-xs text-ink-muted">
                 <li className="flex items-center gap-2"><Lock className="h-3.5 w-3.5 text-forest-600" /> Secure eSewa payment</li>
                 <li className="flex items-center gap-2"><Store className="h-3.5 w-3.5 text-forest-600" /> Pickup hubs inside your city</li>
-                <li className="flex items-center gap-2"><BadgeCheck className="h-3.5 w-3.5 text-forest-600" /> Verified student sellers</li>
+                <li className="flex items-center gap-2"><BadgeCheck className="h-3.5 w-3.5 text-forest-600" /> Identity-verified sellers</li>
               </ul>
             </div>
           </aside>

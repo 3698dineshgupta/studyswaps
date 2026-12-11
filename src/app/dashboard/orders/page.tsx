@@ -74,7 +74,7 @@ export default function DashboardOrdersPage() {
       {isLoading ? (
         <div className="space-y-3" role="status" aria-label="Loading orders">{[0, 1].map((i) => <Skeleton key={i} className="h-28 rounded-2xl" />)}</div>
       ) : !orders?.length ? (
-        <EmptyState illustration="backpack" title="No orders yet" text="When a student buys one of your items, it shows up here — ready for you to hand over." action={{ label: 'Create a listing', href: '/sell' }} />
+        <EmptyState illustration="backpack" title="No orders yet" text="When someone buys one of your items, it shows up here — ready for you to hand over." action={{ label: 'Create a listing', href: '/sell' }} />
       ) : (
         <motion.ul variants={stagger(0.06)} initial="hidden" animate="show" className="space-y-3">
           {orders.map((o) => {

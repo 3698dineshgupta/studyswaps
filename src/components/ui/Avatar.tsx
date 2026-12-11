@@ -14,7 +14,7 @@ interface AvatarProps {
 }
 
 export default function Avatar({ name, src, size = 'md', className }: AvatarProps) {
-  const label = name?.trim() || 'Student';
+  const label = name?.trim() || 'Seller';
   return (
     <span
       className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-semibold', SIZES[size], !src && tintFor(label), className)}

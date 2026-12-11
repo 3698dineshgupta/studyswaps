@@ -8,18 +8,18 @@ import SectionHeading from './SectionHeading';
 import { SPRING } from '@/lib/motion';
 
 const FEATURES = [
-  { Icon: BadgeCheck, title: 'Verified Student Sellers', text: 'Every seller passes a live ID check before they can list.' },
+  { Icon: BadgeCheck, title: 'Verified Sellers', text: 'Every seller passes a live ID check before they can list.' },
   { Icon: LockKeyhole, title: 'Secure Payments', text: 'Pay with eSewa. Funds are released to the seller only after delivery.' },
   { Icon: MapPin, title: 'Doorstep Delivery', text: 'We collect from the seller and bring it to your address — no meetups.' },
   { Icon: Eye, title: 'Transparent Listings', text: 'Honest condition labels, real photos and clear pricing.' },
-  { Icon: Star, title: 'Seller Ratings', text: 'Ratings and reviews from students who already bought.' },
+  { Icon: Star, title: 'Seller Ratings', text: 'Ratings and reviews from buyers who already bought.' },
 ];
 
 export default function TrustSection() {
   return (
     <section aria-labelledby="trust-heading" className="page-container py-14 sm:py-20">
-      <SectionHeading align="center" eyebrow="Trust" title="Buy with confidence" text="A marketplace built by students, for students — with safety designed in, not bolted on." />
-      <span id="trust-heading" className="sr-only">Why students trust StudySwaps</span>
+      <SectionHeading align="center" eyebrow="Trust" title="Buy with confidence" text="A marketplace with real checks on both sides — with safety designed in, not bolted on." />
+      <span id="trust-heading" className="sr-only">Why people trust StudySwaps</span>
       <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" gap={0.08}>
         {FEATURES.map(({ Icon, title, text }) => (
           <RevealItem key={title}>

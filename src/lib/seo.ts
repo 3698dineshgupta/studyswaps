@@ -7,55 +7,55 @@ import { cityFromText, cityBySlug } from '@/lib/cities'
 import { formatPrice, getSupabaseImageUrl } from '@/lib/utils'
 
 export const SITE_DESCRIPTION =
-  'StudySwaps: verified students in Nepal buy and sell second-hand books, laptops and hostel items in Kathmandu & Butwal, delivered without meeting the seller.'
+  'StudySwaps: verified sellers in Nepal buy and sell second-hand books, laptops and hostel items in Kathmandu & Butwal, delivered without meeting the seller.'
 
 // Absolute title (skips the "| StudySwaps" template, which would double the brand)
 export const HOME_TITLE = 'StudySwaps — Second-hand Books, Laptops & Hostel Items in Nepal'
 
 export const BROWSE_SEO = {
-  title: 'Browse Second-hand Books, Laptops & More for Students',
+  title: 'Browse Second-hand Books, Laptops, Furniture & More',
   description:
-    'Browse second-hand books, laptops, furniture, hostel items and more from verified students in Nepal. Pay securely and get it delivered without meeting the seller.',
+    'Browse second-hand books, laptops, furniture, hostel items and more from verified sellers in Nepal. Pay securely and get it delivered without meeting the seller.',
 }
 
 // Hand-written per category: "Agri Equipment" or "Other" would read badly in a mechanical "<name> for sale" template.
 // Keys must cover every slug in CATEGORIES (checked by tests/seo/metadata.test.ts).
 export const CATEGORY_SEO: Record<string, { title: string; description: string }> = {
   books: {
-    title: 'Second-hand Books & Notes for Students in Nepal',
-    description: 'Buy used textbooks, reference books and study notes from verified students in Nepal at student-friendly prices, delivered without meeting the seller.',
+    title: 'Second-hand Books & Notes in Nepal',
+    description: 'Buy used textbooks, reference books and study notes from verified sellers in Nepal at low prices, delivered without meeting the seller.',
   },
   electronics: {
-    title: 'Used Laptops & Electronics for Students in Nepal',
-    description: 'Find second-hand laptops, phones, calculators and other electronics from verified students in Nepal. Secure payment, delivered without meeting the seller.',
+    title: 'Used Laptops & Electronics in Nepal',
+    description: 'Find second-hand laptops, phones, calculators and other electronics from verified sellers in Nepal. Secure payment, delivered without meeting the seller.',
   },
   furniture: {
-    title: 'Second-hand Furniture for Students in Nepal',
-    description: 'Shop used desks, chairs, shelves and other student furniture from verified students in Nepal. Secure payment, delivered without meeting the seller.',
+    title: 'Second-hand Furniture in Nepal',
+    description: 'Shop used desks, chairs, shelves and other second-hand furniture from verified sellers in Nepal. Secure payment, delivered without meeting the seller.',
   },
   clothing: {
-    title: 'Second-hand Clothing for Students in Nepal',
-    description: 'Buy pre-loved jackets, uniforms and everyday clothing from verified students in Nepal at low prices, delivered without meeting the seller.',
+    title: 'Second-hand Clothing in Nepal',
+    description: 'Buy pre-loved jackets, uniforms and everyday clothing from verified sellers in Nepal at low prices, delivered without meeting the seller.',
   },
   bicycles: {
-    title: 'Used Bicycles for Students in Nepal',
-    description: 'Find second-hand bicycles for getting around campus from verified students in Nepal. Secure payment, delivered without meeting the seller.',
+    title: 'Used Bicycles in Nepal',
+    description: 'Find second-hand bicycles for getting around campus from verified sellers in Nepal. Secure payment, delivered without meeting the seller.',
   },
   'hostel-items': {
-    title: 'Second-hand Hostel Items for Students in Nepal',
-    description: 'Get hostel essentials like bedding, kitchenware, heaters and fans second-hand from verified students in Nepal, delivered without meeting the seller.',
+    title: 'Second-hand Hostel Items in Nepal',
+    description: 'Get hostel essentials like bedding, kitchenware, heaters and fans second-hand from verified sellers in Nepal, delivered without meeting the seller.',
   },
   'lab-equipment': {
-    title: 'Second-hand Lab Equipment for Students in Nepal',
-    description: 'Buy used lab equipment and practical-class supplies from verified students in Nepal at student-friendly prices, delivered without meeting the seller.',
+    title: 'Second-hand Lab Equipment in Nepal',
+    description: 'Buy used lab equipment and practical-class supplies from verified sellers in Nepal at low prices, delivered without meeting the seller.',
   },
   'agricultural-equipment': {
-    title: 'Second-hand Agricultural Equipment for Students',
-    description: 'Find used agricultural tools and equipment for agriculture and forestry courses from verified students in Nepal, delivered without meeting the seller.',
+    title: 'Second-hand Agricultural Equipment in Nepal',
+    description: 'Find used agricultural tools and equipment for agriculture and forestry courses from verified sellers in Nepal, delivered without meeting the seller.',
   },
   other: {
-    title: 'More Second-hand Finds for Students in Nepal',
-    description: 'Browse other second-hand items listed by verified students in Nepal, from study gear to everyday things, delivered without meeting the seller.',
+    title: 'More Second-hand Finds in Nepal',
+    description: 'Browse other second-hand items listed by verified sellers in Nepal, from study gear to everyday things, delivered without meeting the seller.',
   },
 }
 
@@ -85,7 +85,7 @@ export interface ProductSeoInput {
   location?: string | null
   description?: string | null
   delivery_available?: boolean | null
-  /** Only claim "verified student" when the seller really is VERIFIED */
+  /** Only claim "verified seller" when the seller really is VERIFIED */
   sellerVerified?: boolean
 }
 
@@ -106,7 +106,7 @@ export function buildProductDescription(p: ProductSeoInput, max = 155): string {
   const head = `${title}${cond ? ` — ${cond} condition` : ''}${Number.isFinite(price) ? `${cond ? ',' : ' —'} ${formatPrice(price)}` : ''}${place ? ` in ${place}` : ''}.`
   // Optional sentences, dropped last-first when they do not fit
   const extras = [
-    p.sellerVerified ? 'Sold by a verified student on StudySwaps.' : '',
+    p.sellerVerified ? 'Sold by a verified seller on StudySwaps.' : '',
     p.delivery_available ? 'Delivered to your door.' : '',
   ].filter(Boolean)
   while (extras.length && [head, ...extras].join(' ').length > max) extras.pop()

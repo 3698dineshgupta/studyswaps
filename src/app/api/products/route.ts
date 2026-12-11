@@ -91,7 +91,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
-// POST /api/products — create listing (verified students only)
+// POST /api/products — create listing (verified sellers only)
 // multipart: data (JSON), photos[]
 export async function POST(request: NextRequest) {
   try {
@@ -112,7 +112,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
     }
     if (profile.verification_status !== 'VERIFIED') {
-      return NextResponse.json({ error: 'Only verified students can create listings' }, { status: 403 });
+      return NextResponse.json({ error: 'Only verified sellers can create listings' }, { status: 403 });
     }
     if (profile.account_status !== 'ACTIVE') {
       return NextResponse.json({ error: 'Your account is not active' }, { status: 403 });

@@ -29,6 +29,10 @@ const h2 = 'font-display text-xl font-extrabold text-ink';
 
 /**
  * The seller identity-verification journey: upload a photo of any one ID document → details → review → submit.
+ *
+ * The only required details are the name on the document. School or college is asked for because a
+ * student ID is still a valid document and the two fields help a reviewer match it — but it is
+ * optional, because most sellers here are not students.
  * Used both on the /verify page and inside the "verify to start selling" popup.
  */
 export default function VerificationFlow({ defaults, onSubmitted }: VerificationFlowProps) {
@@ -42,7 +46,7 @@ export default function VerificationFlow({ defaults, onSubmitted }: Verification
 
   const handleSubmit = async () => {
     if (!verificationId || !documentType) { toast.error('Please upload your document first'); setStep(1); return; }
-    if (!form.full_name || !form.college_name) { toast.error('Please fill all required fields'); return; }
+    if (!form.full_name) { toast.error('Please enter your full name as shown on the document'); return; }
     setLoading(true);
     try {
       const res = await fetch('/api/verification/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ document_type: documentType, verification_id: verificationId, form }) });
@@ -71,12 +75,12 @@ export default function VerificationFlow({ defaults, onSubmitted }: Verification
           {step === 0 && (
             <div className="space-y-5">
               <div>
-                <h2 className={h2}>Verify your student identity</h2>
+                <h2 className={h2}>Verify your identity</h2>
                 <p className="mt-1 text-sm text-ink-muted">Sellers are verified once so buyers can trust who they buy from. It takes about a minute.</p>
               </div>
               <ul className="space-y-2.5">
                 {[
-                  { Icon: ShieldCheck, t: 'Keeps the marketplace fraud-free', d: 'Every seller has a real ID on file.' },
+                  { Icon: ShieldCheck, t: 'Keeps the marketplace fraud-free', d: 'Every seller has a real, checked ID on file.' },
                   { Icon: Lock, t: 'Private by design', d: 'Your document is stored privately and seen only by our review team.' },
                   { Icon: Timer, t: 'Reviewed within 24 hours', d: 'You get a notification the moment you are approved.' },
                 ].map(({ Icon, t, d }) => (
@@ -86,7 +90,7 @@ export default function VerificationFlow({ defaults, onSubmitted }: Verification
                   </li>
                 ))}
               </ul>
-              <div className="rounded-xl border border-dashed border-gray-300 p-3.5 text-sm text-ink-soft"><b className="text-ink">Have ready:</b> a photo of any one of your school ID, college/university ID, citizenship certificate or national ID card.</div>
+              <div className="rounded-xl border border-dashed border-gray-300 p-3.5 text-sm text-ink-soft"><b className="text-ink">Have ready:</b> a photo of any one of your citizenship certificate, national ID card, driving licence, passport, or college/school ID.</div>
               <Button onClick={() => setStep(1)} fullWidth size="lg">Get started</Button>
             </div>
           )}
@@ -104,9 +108,9 @@ export default function VerificationFlow({ defaults, onSubmitted }: Verification
               <h2 className={h2}>Your details</h2>
               <Input label="Full name" placeholder="As shown on your document" value={form.full_name} onChange={(e) => update('full_name', e.target.value)} required />
               <Input label="Date of birth" type="date" value={form.date_of_birth} onChange={(e) => update('date_of_birth', e.target.value)} />
-              <Input label="College / school name" placeholder="XYZ College" value={form.college_name} onChange={(e) => update('college_name', e.target.value)} required />
-              <Input label="Student ID / roll number" placeholder="12345" value={form.student_id_number} onChange={(e) => update('student_id_number', e.target.value)} />
-              <div className="flex gap-3">{back(1)}<Button onClick={() => { if (!form.full_name || !form.college_name) { toast.error('Fill the required fields'); return; } setStep(3); }} className="flex-1" size="lg">Next</Button></div>
+              <Input label="School or college (optional)" placeholder="Only if your document is a student ID" value={form.college_name} onChange={(e) => update('college_name', e.target.value)} />
+              <Input label="ID / roll number (optional)" placeholder="12345" value={form.student_id_number} onChange={(e) => update('student_id_number', e.target.value)} />
+              <div className="flex gap-3">{back(1)}<Button onClick={() => { if (!form.full_name) { toast.error('Enter your full name as shown on the document'); return; } setStep(3); }} className="flex-1" size="lg">Next</Button></div>
             </div>
           )}
 
@@ -114,7 +118,7 @@ export default function VerificationFlow({ defaults, onSubmitted }: Verification
             <div className="space-y-4">
               <div><h2 className={h2}>Review</h2><p className="mt-1 text-sm text-ink-muted">Make sure everything is correct.</p></div>
               <dl className="space-y-2.5 rounded-xl bg-gray-50 p-4 text-sm">
-                {[['Name', form.full_name], ['Date of birth', form.date_of_birth || '—'], ['College / school', form.college_name], ['Student ID no.', form.student_id_number || '—'], ['Document', documentType ? DOCUMENT_TYPES.find((d) => d.id === documentType)?.label : 'Missing'], ['Uploaded', verificationId ? 'Yes ✓' : 'Missing']].map(([k, v]) => (
+                {[['Name', form.full_name], ['Date of birth', form.date_of_birth || '—'], ['School or college', form.college_name || '—'], ['ID number', form.student_id_number || '—'], ['Document', documentType ? DOCUMENT_TYPES.find((d) => d.id === documentType)?.label : 'Missing'], ['Uploaded', verificationId ? 'Yes ✓' : 'Missing']].map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4"><dt className="text-ink-muted">{k}</dt><dd className="text-right font-semibold text-ink">{v}</dd></div>
                 ))}
               </dl>

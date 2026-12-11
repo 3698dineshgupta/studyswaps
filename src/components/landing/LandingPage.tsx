@@ -95,7 +95,7 @@ export default function LandingPage({ city, categorySlug, seo, listings, counts 
               {listings ? `Nothing listed${category ? ` in ${category.name}` : ''} in ${cityName} right now` : 'Listings could not be loaded right now'}
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
-              {listings ? 'New items from verified students are added all the time. Have something to pass on? Be the first to list it.' : 'Please try again in a few minutes, or browse everything that is listed.'}
+              {listings ? 'New items from verified sellers are added all the time. Have something to pass on? Be the first to list it.' : 'Please try again in a few minutes, or browse everything that is listed.'}
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <Link href={browseHref} className="btn-primary px-5 py-2.5">Browse all listings</Link>

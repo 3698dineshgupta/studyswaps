@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
  * the search, in that order, and stays stuck to the top as you scroll.
  *
  * It deliberately does not promise minutes. Blinkit can say "8 mins" because it holds the stock;
- * StudySwaps collects a used item from another student and hands it to a courier, so a countdown
+ * StudySwaps collects a used item from another seller and hands it to a courier, so a countdown
  * here would be a lie. The honest equivalent is who carries it and what the rate is.
  */
 export default function DeliveryBar({

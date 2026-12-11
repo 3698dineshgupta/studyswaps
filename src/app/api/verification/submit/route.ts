@@ -4,6 +4,7 @@ import { createServerClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { TelegramService } from '@/lib/telegram/service';
 import { DOCUMENT_TYPE_IDS, IDENTITY_ERRORS } from '@/lib/identity';
+import { LEGACY_METHOD } from '@/lib/identityDocuments';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
 
 const bodySchema = z.object({
@@ -12,7 +13,7 @@ const bodySchema = z.object({
   form: z.object({
     full_name: z.string().trim().min(2).max(100),
     date_of_birth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().or(z.literal('')),
-    college_name: z.string().trim().min(2).max(200),
+    college_name: z.string().trim().max(200).optional().or(z.literal('')),
     student_id_number: z.string().trim().max(50).optional().or(z.literal('')),
   }),
 });
@@ -65,20 +66,33 @@ export async function POST(request: NextRequest) {
     if (capture.status !== 'pending') return fail('ALREADY_USED');
     if (Date.now() - new Date(capture.captured_at).getTime() > UPLOAD_MAX_AGE_MS) return fail('DOCUMENT_EXPIRED');
 
-    const { data: created, error: requestError } = await admin
-      .from('verification_requests')
-      .insert({
-        profile_id: profile.id,
-        method: documentType,
-        status: 'PENDING',
-        full_name: form.full_name,
-        date_of_birth: form.date_of_birth || null,
-        college_name: form.college_name,
-        student_id: form.student_id_number || 'N/A',
-        identity_verification_id: capture.id,
-      })
-      .select('id, verification_number, submitted_at')
-      .single();
+    /**
+     * `college_name` and `student_id` are NOT NULL on this table and the marketplace no longer asks
+     * for either, so an omitted institution is stored as the same 'N/A' the student id has always
+     * used. The document photo is what a reviewer actually checks.
+     */
+    const row = (method: string) => ({
+      profile_id: profile.id,
+      method,
+      status: 'PENDING',
+      full_name: form.full_name,
+      date_of_birth: form.date_of_birth || null,
+      college_name: form.college_name?.trim() || 'N/A',
+      student_id: form.student_id_number || 'N/A',
+      identity_verification_id: capture.id,
+    });
+    const insert = (method: string) =>
+      admin.from('verification_requests').insert(row(method)).select('id, verification_number, submitted_at').single();
+
+    let { data: created, error: requestError } = await insert(documentType);
+    /**
+     * 22P02 = the `verification_method` enum does not hold this value, i.e.
+     * `supabase/run-022-identity-document-types.sql` has not been applied. Store the nearest value
+     * the old enum does hold rather than reject a verification the seller filled in correctly; the
+     * document they actually showed is in the audit log below either way.
+     */
+    const legacy = requestError?.code === '22P02' ? LEGACY_METHOD[documentType] : undefined;
+    if (legacy) ({ data: created, error: requestError } = await insert(legacy));
 
     if (requestError || !created) {
       // 23505 = this upload is already linked to a request
@@ -90,7 +104,7 @@ export async function POST(request: NextRequest) {
 
     await admin
       .from('profiles')
-      .update({ verification_status: 'PENDING', college_name: form.college_name, college_id: form.student_id_number || null })
+      .update({ verification_status: 'PENDING', college_name: form.college_name?.trim() || null, college_id: form.student_id_number || null })
       .eq('id', profile.id);
 
     await admin.from('audit_logs').insert({
@@ -99,7 +113,8 @@ export async function POST(request: NextRequest) {
       action: 'VERIFICATION_SUBMITTED',
       entity_type: 'verification_request',
       entity_id: created.id,
-      new_data: { method: documentType, identity_verification: verificationId },
+      // `stored_method` differs from `method` only on a database still missing run-022.
+      new_data: { method: documentType, stored_method: legacy ?? documentType, identity_verification: verificationId },
     });
 
     // Notify reviewers (no image is sent); queue a retry if Telegram is down
@@ -108,7 +123,7 @@ export async function POST(request: NextRequest) {
         verificationId: created.id,
         verificationNumber: created.verification_number,
         fullName: form.full_name,
-        college: form.college_name,
+        college: form.college_name?.trim() || 'Not given',
         method: `${documentType} · uploaded document`,
         studentId: form.student_id_number || 'N/A',
         submittedAt: new Date(created.submitted_at).toLocaleString('en-GB', { timeZone: 'Asia/Kathmandu' }),

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!p) return { title: 'Listing not found', robots: { index: false, follow: false } };
   const title = `${p.title} — Rs. ${Number(p.price).toLocaleString()}`;
   const canonical = `/product/${id}`;
-  // Built from the listing's real fields; "verified student" is only claimed when this seller is VERIFIED
+  // Built from the listing's real fields; "verified seller" is only claimed when this seller is VERIFIED
   const description = buildProductDescription({ ...p, sellerVerified: p.seller?.verification_status === 'VERIFIED' });
   // The listing's own photo makes the shared link preview useful; with no photo the site-wide share image is used
   const image = productImageUrl(p.images);

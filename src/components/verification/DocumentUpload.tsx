@@ -1,23 +1,31 @@
 'use client';
 
 /**
- * A plain photo upload of a real ID document — school ID, college/university ID, citizenship certificate or
- * national ID card. The photo can come from the camera or the gallery (the native file picker offers both on
- * phones); nothing forces a live camera session. The server decides the verification id and where it is stored.
+ * A plain photo upload of a government or institutional ID. The photo can come from the camera or the
+ * gallery (the native file picker offers both on phones); nothing forces a live camera session. The
+ * server decides the verification id and where it is stored.
+ *
+ * Which documents count is NOT decided here — `lib/identityDocuments.ts` owns that list, so the
+ * server validator and this picker cannot drift apart. This file only chooses an icon per document.
  */
 
 import { useRef, useState } from 'react';
-import { Book, CheckCircle, CreditCard, FileText, GraduationCap, Lock, RotateCcw, Upload } from 'lucide-react';
+import { Book, CheckCircle, Car, CreditCard, FileText, GraduationCap, Lock, Plane, RotateCcw, Upload } from 'lucide-react';
 import Button from '@/components/ui/Button';
+import { DOCUMENT_TYPES as TYPES, type DocumentType } from '@/lib/identityDocuments';
 import { cn } from '@/lib/utils';
 
-export const DOCUMENT_TYPES = [
-  { id: 'COLLEGE_ID', label: 'College / University ID', Icon: GraduationCap },
-  { id: 'SCHOOL_ID', label: 'School ID', Icon: Book },
-  { id: 'CITIZENSHIP', label: 'Citizenship certificate', Icon: FileText },
-  { id: 'NATIONAL_ID', label: 'National ID card', Icon: CreditCard },
-] as const;
-export type DocumentTypeId = (typeof DOCUMENT_TYPES)[number]['id'];
+const ICONS: Record<DocumentType, typeof FileText> = {
+  CITIZENSHIP: FileText,
+  NATIONAL_ID: CreditCard,
+  DRIVING_LICENCE: Car,
+  PASSPORT: Plane,
+  COLLEGE_ID: GraduationCap,
+  SCHOOL_ID: Book,
+};
+
+export const DOCUMENT_TYPES = TYPES.map((d) => ({ ...d, Icon: ICONS[d.id] }));
+export type DocumentTypeId = DocumentType;
 
 interface Props {
   /** Called with the server-issued verification id once the document is stored. */

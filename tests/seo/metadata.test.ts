@@ -56,7 +56,7 @@ describe('buildProductDescription', () => {
     expect(d).toContain('Good condition')
     expect(d).toContain('Rs.')
     expect(d).toContain('in Kathmandu')
-    expect(d).toContain('Sold by a verified student on StudySwaps.')
+    expect(d).toContain('Sold by a verified seller on StudySwaps.')
     expect(d).toContain('Delivered to your door.')
   })
   it('does not claim verification (or delivery) unless true', () => {

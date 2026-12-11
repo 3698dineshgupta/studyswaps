@@ -150,7 +150,7 @@ export default function DashboardWalletPage() {
         <div className="card p-5">
           <h2 className="mb-3 flex items-center gap-2 font-display font-bold text-ink"><Lock className="h-4 w-4 text-forest-600" /> Withdrawal requirements</h2>
           <ul className="space-y-2 text-sm text-ink-soft">
-            <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" /> <span>Your student identity must be <b>verified</b> and your account active.</span></li>
+            <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" /> <span>Your identity must be <b>verified</b> and your account active.</span></li>
             <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" /> <span>Only <b>Available</b> earnings can be withdrawn — not Held ones.</span></li>
             <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" /> <span>Minimum {formatPrice(WITHDRAWAL.minAmount)}, maximum {formatPrice(WITHDRAWAL.maxAmount)} per request.</span></li>
             <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" /> <span>Payout is to <b>eSewa only</b>, using the mobile number linked to your eSewa.</span></li>

@@ -69,7 +69,7 @@ export default async function ProfilePage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{profile.full_name}</h1>
                   {verified ? (
-                    <span className="flex items-center gap-1 rounded-full bg-lime/25 px-2.5 py-1 text-xs font-bold text-forest"><BadgeCheck className="h-3.5 w-3.5" /> Verified Student</span>
+                    <span className="flex items-center gap-1 rounded-full bg-lime/25 px-2.5 py-1 text-xs font-bold text-forest"><BadgeCheck className="h-3.5 w-3.5" /> Verified Seller</span>
                   ) : (
                     <Link href="/verify" className="flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 hover:bg-amber-200"><ShieldAlert className="h-3.5 w-3.5" /> Get verified</Link>
                   )}
