@@ -10,6 +10,7 @@ import DeliveryBar from '@/components/app/DeliveryBar';
 import { ItemRail, RailHeading } from '@/components/app/Rails';
 import ItemCard from '@/components/app/ItemCard';
 import PromoBanners from '@/components/home/PromoBanners';
+import DealsSpotlight from '@/components/home/DealsSpotlight';
 import CategoryStrip from '@/components/home/CategoryStrip';
 import SellCta from '@/components/home/SellCta';
 import TrustSection from '@/components/home/TrustSection';
@@ -84,6 +85,60 @@ export default async function HomePage() {
 
   const empty = all.length === 0;
 
+  /**
+   * The spotlight's numbers are read off the listings, never written by hand.
+   *
+   * A hard-coded "up to 60% off" is a price claim the shop cannot keep: the moment the one
+   * discounted textbook sells, the homepage is lying. These compute the best real saving in each
+   * group, and a group with nothing discounted says how many items it has instead of inventing a
+   * percentage.
+   */
+  const bestDiscount = (items: CardProduct[]) =>
+    items.reduce((best, p) => {
+      const was = Number(p.original_price ?? 0);
+      const now = Number(p.price);
+      return was > now ? Math.max(best, Math.round(((was - now) / was) * 100)) : best;
+    }, 0);
+
+  const cheapest = (items: CardProduct[]) =>
+    items.reduce((low, p) => Math.min(low, Number(p.price)), Infinity);
+
+  const topDeal = deals[0] ?? all[0];
+
+  /**
+   * Five tiles drawing from one small pool will show the same photo more than once unless they are
+   * told not to. In two launch cities that is the normal case, not the edge case, so each tile
+   * takes the first listing nobody above it has claimed, and falls back to the general pool.
+   */
+  const claimed = new Set<string>(topDeal ? [topDeal.id] : []);
+  const claim = (...pools: CardProduct[][]) => {
+    for (const pool of pools) {
+      const found = pool.find((p) => !claimed.has(p.id));
+      if (found) { claimed.add(found.id); return found; }
+    }
+    return undefined;
+  };
+
+  const hostelish = [...inCategory('hostel-items'), ...inCategory('furniture')];
+  const tile = (title: string, href: string, items: CardProduct[]) => ({
+    title,
+    href,
+    product: claim(items, all),
+    off: bestDiscount(items),
+    count: items.length,
+  });
+
+  const categoryPicks = [
+    tile('Books & Notes', '/browse?category=books', inCategory('books')),
+    tile('Tech & Gadgets', '/browse?category=electronics', inCategory('electronics')),
+    tile('Hostel & Room', '/browse?category=hostel-items', hostelish),
+    {
+      // The budget tile leads with the real floor price; a percentage says less here than a number.
+      ...tile('Under Rs 500', '/browse?sort=price_asc', budget),
+      from: budget.length ? cheapest(budget) : undefined,
+    },
+  ];
+
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
@@ -94,15 +149,18 @@ export default async function HomePage() {
 
       <main className="min-h-[60vh] bg-canvas">
         <div className="page-container">
-          {/* The order of the shop front, top to bottom: what this place is, where to go, then
-              what is in it. The banners come first because a second-hand marketplace has to
-              explain its mechanics before a stranger will trust it with money. */}
-          <PromoBanners />
+          {/* The order of the shop front, top to bottom: the best real prices right now, where to
+              go, then what this place is. */}
+          <DealsSpotlight topDeal={topDeal} categoryPicks={categoryPicks} cityName={place?.name} />
 
           <section className="pt-5" aria-label="Browse by category">
             <h2 className="app-title mb-3 text-[15px] text-ink">Shop by category</h2>
             <CategoryStrip counts={counts} />
           </section>
+
+          <div className="mt-4">
+            <PromoBanners />
+          </div>
 
           {empty ? (
             // An empty shop is an invitation, not an apology.

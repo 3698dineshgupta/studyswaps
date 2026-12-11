@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { AlertCircle, Camera, Check, ChevronLeft, ChevronRight, ImagePlus, RotateCw, Star, Trash2 } from 'lucide-react';
+import { AlertCircle, Camera, Check, ChevronLeft, ChevronRight, ImagePlus, RotateCw, Sparkles, Star, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
 import { compressImage } from '@/lib/compressImage';
+import { applyWhiteStudioBackground } from '@/lib/whiteBackground';
 import { SPRING } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
@@ -56,6 +57,7 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const [dragId, setDragId] = useState<string | null>(null);
+  const [whiteBg, setWhiteBg] = useState(false);
   const started = useRef(new Set<string>());
 
   const patch = useCallback((id: string, p: Partial<PhotoItem>) => setItems((cur) => cur.map((i) => (i.id === id ? { ...i, ...p } : i))), [setItems]);
@@ -89,7 +91,12 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
     });
     if (good.length > room) toast(`You can upload up to ${PHOTO_MAX} photos — added the first ${room}`);
     // Shrink each photo first (fast uploads on mobile data; also keeps requests under serverless size limits)
-    const shrunk = await Promise.all(good.slice(0, room).map(compressImage));
+    const shrunk = await Promise.all(
+      good.slice(0, room).map(async (f) => {
+        const compressed = await compressImage(f);
+        return whiteBg ? applyWhiteStudioBackground(compressed) : compressed;
+      }),
+    );
     const fresh: PhotoItem[] = shrunk.map((file) => ({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, file, preview: URL.createObjectURL(file), status: 'queued', progress: 0,
     }));
@@ -122,6 +129,25 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
         </div>
         <p className={cn('rounded-full px-3 py-1 text-sm font-bold tabular-nums', short ? 'bg-amber-100 text-amber-800' : 'bg-violet-100 text-violet-900')} aria-live="polite">{count} / {PHOTO_MAX} photos</p>
       </div>
+
+      {/* White Studio Background Toggle */}
+      <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-violet-200/80 bg-violet-50/70 px-4 py-2.5 transition hover:bg-violet-50">
+        <span className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-violet-700 shadow-sm">
+            <Sparkles className="h-4 w-4" />
+          </span>
+          <span>
+            <span className="block text-sm font-bold text-ink">White Studio Background</span>
+            <span className="block text-xs text-ink-soft">Replaces a plain background with white. Works best on a wall or a sheet; busy backgrounds may be left alone. Saves a new copy at up to 1200px.</span>
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          checked={whiteBg}
+          onChange={(e) => setWhiteBg(e.target.checked)}
+          className="h-5 w-5 accent-violet-700"
+        />
+      </label>
 
       {count === 0 ? (
         <div
