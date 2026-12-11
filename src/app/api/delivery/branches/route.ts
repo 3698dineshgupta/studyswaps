@@ -35,10 +35,24 @@ export async function GET(request: NextRequest) {
     const q = (sp.get('q') ?? '').trim().slice(0, 60);
     if (q.length < 2) return NextResponse.json({ branches: [] });
 
-    const branches = await searchBranches(createAdminClient(), q, {
+    const admin = createAdminClient();
+    const branches = await searchBranches(admin, q, {
       assignedOnly: sp.get('assigned') === '1',
       limit: 20,
     });
+
+    /**
+     * Tell an empty cache apart from a genuine no-match.
+     *
+     * Without this the picker says "no branch covers that" when the branch list has simply never
+     * been synced — which tells a buyer their town is not served and sends them away, when the real
+     * problem is ours and invisible to them. Only checked when a search found nothing, so the normal
+     * path still costs one query.
+     */
+    if (!branches.length) {
+      const { count } = await admin.from('ncm_branches').select('name', { count: 'exact', head: true });
+      if (!count) return NextResponse.json({ branches: [], unavailable: true });
+    }
 
     // NCM refreshes branches rarely, so an answer is good for far longer than this. `private`
     // because the response is tied to a signed-in session.

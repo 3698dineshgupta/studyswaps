@@ -83,6 +83,13 @@ export default function BranchPicker({
         const json = await res.json().catch(() => ({}))
         if (mine !== seq.current) return
         if (!res.ok) throw new Error(json.error || `Could not load branches (${res.status})`)
+        // The branch list has never been synced. Not the buyer's problem to solve, and telling them
+        // "no branch covers that" would send them away believing their town is not served.
+        if (json.unavailable) {
+          setResults([])
+          setFailed('Delivery branches are not loaded yet. Please contact support — this is on our side, not yours.')
+          return
+        }
         const branches: BranchSelection[] = json.branches ?? []
         BRANCH_CACHE.set(key, branches)
         if (BRANCH_CACHE.size > 200) BRANCH_CACHE.delete(BRANCH_CACHE.keys().next().value as string)
