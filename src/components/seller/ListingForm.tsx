@@ -11,8 +11,9 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import { categoryMeta } from '@/components/marketplace/categoryMeta';
 import { CATEGORIES, PRODUCT_CONDITIONS } from '@/lib/constants';
-import type { BranchSelection } from '@/lib/delivery';
+import type { BranchSelection, PlaceSelection } from '@/lib/delivery';
 import BranchPicker from '@/components/checkout/BranchPicker';
+import AddressSearch from '@/components/checkout/AddressSearch';
 import DeliveryChoice from './DeliveryChoice';
 import PhotoUploader, { uploadedCount, type PhotoItem } from '@/components/seller/PhotoUploader';
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
@@ -27,12 +28,17 @@ interface FormState {
   price: string; original_price: string; negotiable: boolean; address_line: string; landmark: string;
   /** The NCM branch our courier collects this item from. */
   branch: BranchSelection | null;
+  /**
+   * An exact map point, so the rider can find the door. Optional, and NOT the address: the branch
+   * routes the parcel, this is only the last fifty metres.
+   */
+  place: PlaceSelection | null;
   /** Parcel weight in kg. The courier prices by it, and only the seller can know it. */
   weight_kg: string;
   /** Who pays the courier: the buyer at checkout, or the seller out of their earnings. */
   delivery_paid_by: 'BUYER' | 'SELLER';
 }
-const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, address_line: '', landmark: '', branch: null, weight_kg: '1', delivery_paid_by: 'BUYER' };
+const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, address_line: '', landmark: '', branch: null, place: null, weight_kg: '1', delivery_paid_by: 'BUYER' };
 
 const label = 'mb-1.5 block text-sm font-semibold text-ink-soft';
 const field = 'w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:border-green-500 focus:ring-4 focus:ring-green-500/10';
@@ -119,7 +125,7 @@ export default function ListingForm() {
         negotiable: form.negotiable, location: form.branch?.district || form.branch?.name || '', preferred_meeting_point: '',
         weight_kg: Number(form.weight_kg), delivery_paid_by: form.delivery_paid_by,
         photo_refs: photos.map((p) => p.ref).filter(Boolean),
-        pickup: form.branch ? { branch: form.branch.name, address_line: form.address_line.trim(), landmark: form.landmark.trim() } : undefined,
+        pickup: form.branch ? { branch: form.branch.name, address_line: form.address_line.trim(), landmark: form.landmark.trim(), ...(form.place ? { place: form.place } : {}) } : undefined,
       }));
       const res = await fetch('/api/products', { method: 'POST', body: fd });
       const json = await res.json().catch(() => ({}));
@@ -214,6 +220,19 @@ export default function ListingForm() {
                   <Input label="Model (optional)" value={form.model} onChange={(e) => set('model', e.target.value)} />
                   <Input label="Year bought (optional)" type="number" value={form.year_purchased} onChange={(e) => set('year_purchased', e.target.value)} />
                 </div>
+                {/* The branch routes the parcel; this is how the rider finds the door. Optional,
+                    because a seller without it still gets collected — the ticket just carries a
+                    street and a landmark instead of a map link. */}
+                <AddressSearch
+                  label="Pin your exact spot (optional)"
+                  showMap
+                  value={form.place}
+                  onChange={(place) => set('place', place)}
+                />
+                <p className="-mt-2 text-xs text-ink-muted">
+                  Our courier&apos;s rider gets this as a map link. Without it they have only your street and
+                  landmark, which is often enough in town but slower on the edges.
+                </p>
               </>
             )}
 
@@ -259,6 +278,19 @@ export default function ListingForm() {
                   <div><label className={label} htmlFor="al">House / building & street</label><input id="al" className={field} placeholder="e.g. House 23, Ward 10" value={form.address_line} onChange={(e) => set('address_line', e.target.value)} /></div>
                   <div><label className={label} htmlFor="lm">Landmark</label><input id="lm" className={field} placeholder="e.g. Near the blue gate" value={form.landmark} onChange={(e) => set('landmark', e.target.value)} /></div>
                 </div>
+                {/* The branch routes the parcel; this is how the rider finds the door. Optional,
+                    because a seller without it still gets collected — the ticket just carries a
+                    street and a landmark instead of a map link. */}
+                <AddressSearch
+                  label="Pin your exact spot (optional)"
+                  showMap
+                  value={form.place}
+                  onChange={(place) => set('place', place)}
+                />
+                <p className="-mt-2 text-xs text-ink-muted">
+                  Our courier&apos;s rider gets this as a map link. Without it they have only your street and
+                  landmark, which is often enough in town but slower on the edges.
+                </p>
               </>
             )}
 

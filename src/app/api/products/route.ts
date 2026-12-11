@@ -231,6 +231,8 @@ export async function POST(request: NextRequest) {
         product_id: product.id,
         latitude: pickup.place ? pickup.place.lat : point.lat,
         longitude: pickup.place ? pickup.place.lon : point.lon,
+        // Only a pin the seller dropped may ever be handed to a rider as a location.
+        has_exact_pin: !!pickup.place,
         address: [pickup.address_line, pickupBranch?.name ?? pickup.place?.label].filter(Boolean).join(', '),
         landmark: pickup.landmark,
 

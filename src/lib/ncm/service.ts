@@ -481,14 +481,27 @@ async function resolveSellerPickup(
     .limit(1)
     .maybeSingle()
   const { data: pin } = firstItem?.product_id
-    ? await admin.from('product_pickups').select('address, landmark').eq('product_id', firstItem.product_id).maybeSingle()
+    ? await admin.from('product_pickups').select('address, landmark, latitude, longitude, has_exact_pin').eq('product_id', firstItem.product_id).maybeSingle()
     : { data: null }
 
-  const address = [pin?.address ?? seller?.location ?? '', pin?.landmark ? `near ${pin.landmark}` : '']
+  /**
+   * A map link, but only from a pin the seller actually dropped.
+   *
+   * The same columns hold the centre of the listing's city when they gave none, and a rider sent to
+   * the middle of Butwal by a link they trust is worse off than one with only a street and a
+   * landmark. has_exact_pin is the difference; without it, no link.
+   */
+  const mapLink =
+    pin?.has_exact_pin && Number.isFinite(Number(pin.latitude)) && Number.isFinite(Number(pin.longitude))
+      ? `https://maps.google.com/?q=${Number(pin.latitude).toFixed(6)},${Number(pin.longitude).toFixed(6)}`
+      : ''
+
+  const address = [pin?.address ?? seller?.location ?? '', pin?.landmark ? `near ${pin.landmark}` : '', mapLink]
     .filter(Boolean)
     .join(', ')
     .trim()
   if (!address) return null
 
-  return { name: clip(seller?.full_name ?? 'StudySwaps seller', 60), phone, address: clip(address, 200) }
+  // Room for the map link: NCM caps the whole ticket message at 500 characters.
+  return { name: clip(seller?.full_name ?? 'StudySwaps seller', 60), phone, address: clip(address, 320) }
 }
