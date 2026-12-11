@@ -12,7 +12,7 @@ export default function VerificationStepper({ steps, currentStep }: Verification
     <div className="relative">
       <div className="absolute top-4 left-4 right-4 h-0.5 bg-gray-100 hidden md:block">
         <div
-          className="h-full bg-lime/100 transition-all duration-500"
+          className="h-full bg-jade transition-all duration-500"
           style={{ width: `${(currentStep / (steps.length - 1)) * 100}%` }}
         />
       </div>
@@ -24,7 +24,7 @@ export default function VerificationStepper({ steps, currentStep }: Verification
               i < currentStep
                 ? 'bg-forest border-forest text-white'
                 : i === currentStep
-                ? 'bg-paper border-forest text-forest-600'
+                ? 'bg-paper border-forest text-jade-600'
                 : 'bg-paper border-gray-200 text-gray-400'
             }`}>
               {i < currentStep ? (
@@ -34,7 +34,7 @@ export default function VerificationStepper({ steps, currentStep }: Verification
               )}
             </div>
             <span className={`text-xs font-medium text-center hidden sm:block ${
-              i === currentStep ? 'text-forest-600' : i < currentStep ? 'text-forest-600' : 'text-gray-400'
+              i === currentStep ? 'text-jade-600' : i < currentStep ? 'text-jade-600' : 'text-gray-400'
             }`}>
               {step.label}
             </span>

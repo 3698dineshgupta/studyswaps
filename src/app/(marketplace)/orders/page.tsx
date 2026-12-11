@@ -104,7 +104,7 @@ export default function OrdersPage() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search order number or item"
           aria-label="Search your orders"
-          className="h-12 w-full rounded-2xl border border-gray-200 bg-paper pl-11 pr-11 text-[15px] font-medium text-ink shadow-soft outline-none transition-colors placeholder:font-normal placeholder:text-ink-muted focus:border-forest-600 focus:ring-2 focus:ring-lime/40"
+          className="h-12 w-full rounded-2xl border border-gray-200 bg-paper pl-11 pr-11 text-[15px] font-medium text-ink shadow-soft outline-none transition-colors placeholder:font-normal placeholder:text-ink-muted focus:border-jade focus:ring-2 focus:ring-jade-300"
         />
         {q && (
           <button

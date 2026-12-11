@@ -28,7 +28,7 @@ const AuthField = forwardRef<HTMLInputElement, AuthFieldProps>(function AuthFiel
           className={cn(
             'h-12 w-full rounded-xl border bg-paper text-[15px] text-ink outline-none transition-all placeholder:text-gray-400',
             icon ? 'pl-11' : 'pl-4', right ? 'pr-12' : 'pr-4',
-            error ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' : 'border-gray-200 hover:border-gray-300 focus:border-forest-600 focus:ring-4 focus:ring-forest-600/10',
+            error ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' : 'border-gray-200 hover:border-gray-300 focus:border-jade focus:ring-4 focus:ring-forest-600/10',
             className,
           )}
           {...props}

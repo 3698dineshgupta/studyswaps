@@ -26,7 +26,7 @@ const NEXT: Record<string, { status: string; label: string }> = {
 };
 
 const PILL: Record<string, string> = {
-  PAYMENT_CONFIRMED: 'bg-sky-100 text-sky-800', DELIVERED: 'bg-lime/25 text-forest', BUYER_CONFIRMED: 'bg-lime/25 text-forest', COMPLETED: 'bg-lime/25 text-forest',
+  PAYMENT_CONFIRMED: 'bg-sky-100 text-sky-800', DELIVERED: 'bg-jade-100 text-forest', BUYER_CONFIRMED: 'bg-jade-100 text-forest', COMPLETED: 'bg-jade-100 text-forest',
   CANCELLED: 'bg-red-100 text-red-700', CREATED: 'bg-gray-100 text-gray-700', PAYMENT_PENDING: 'bg-amber-100 text-amber-800',
 };
 
@@ -100,7 +100,7 @@ export default function DashboardOrdersPage() {
                       {next.label} <ArrowRight className="h-4 w-4" />
                     </motion.button>
                   ) : o.status === 'DELIVERED' ? (
-                    <p className="flex items-center gap-1.5 text-xs font-medium text-forest-600"><PackageCheck className="h-4 w-4" /> Delivered — earnings unlock when the buyer confirms</p>
+                    <p className="flex items-center gap-1.5 text-xs font-medium text-jade-600"><PackageCheck className="h-4 w-4" /> Delivered — earnings unlock when the buyer confirms</p>
                   ) : null}
                 </div>
               </motion.li>

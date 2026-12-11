@@ -41,7 +41,7 @@ export function MobileNav() {
                     whileTap={{ scale: 0.9 }}
                     whileHover={{ scale: 1.05 }}
                     transition={SPRING.bouncy}
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl bg-forest text-lime shadow-[0_14px_28px_-10px_rgba(11,43,31,0.85)] ring-1 ring-forest-700"
+                    className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-jade-600 via-jade-700 to-forest text-white shadow-[0_14px_30px_-8px_rgba(14,159,99,0.7),inset_0_1px_0_0_rgba(255,255,255,0.3)] ring-1 ring-jade-700/40"
                   >
                     <Icon className="h-6 w-6" strokeWidth={2.5} />
                   </motion.span>

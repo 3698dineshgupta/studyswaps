@@ -92,7 +92,7 @@ export default function CartPage() {
               </div>
             )}
             {freeDelivery && sellerCount === 1 && (
-              <div className="rounded-2xl border border-forest-300/50 bg-lime/10 p-4 text-sm text-forest">
+              <div className="rounded-2xl border border-jade-100 bg-jade-50 p-4 text-sm text-forest">
                 <p className="font-display font-bold">Free delivery on this order</p>
                 <p className="mt-1 text-forest">
                   This seller is covering the courier. You pay the item price and the platform fee, nothing for
@@ -152,7 +152,7 @@ export default function CartPage() {
                 <div className="flex justify-between"><dt className="text-ink-muted">Subtotal</dt><dd className="font-semibold"><AnimatedNumber value={total} format={formatPrice} /></dd></div>
                 <div className="flex justify-between"><dt className="text-ink-muted">Delivery</dt><dd className="text-right font-medium text-ink-soft">at checkout<span className="block text-[11px] font-normal text-ink-muted">our courier’s rate for your area</span></dd></div>
                 <div className="flex justify-between"><dt className="text-ink-muted">Platform fee</dt><dd className="font-medium text-ink-soft">{formatPrice(PLATFORM_FEE)}</dd></div>
-                <div className="flex justify-between"><dt className="text-ink-muted">Discount</dt><dd className={savings > 0 ? 'font-semibold text-forest-600' : 'text-ink-muted'}>{savings > 0 ? `You save ${formatPrice(savings)}` : '—'}</dd></div>
+                <div className="flex justify-between"><dt className="text-ink-muted">Discount</dt><dd className={savings > 0 ? 'font-semibold text-jade-600' : 'text-ink-muted'}>{savings > 0 ? `You save ${formatPrice(savings)}` : '—'}</dd></div>
                 <div className="flex items-baseline justify-between border-t border-gray-100 pt-4">
                   <dt className="font-semibold text-ink">Total</dt>
                   <dd className="font-display text-2xl font-extrabold text-ink"><AnimatedNumber value={total + PLATFORM_FEE} format={formatPrice} /></dd>
@@ -168,9 +168,9 @@ export default function CartPage() {
               <Link href="/browse" className="mt-3 block text-center text-sm font-medium text-ink-muted transition-colors hover:text-ink">Continue shopping</Link>
 
               <ul className="mt-5 space-y-2.5 border-t border-gray-100 pt-5 text-xs text-ink-muted">
-                <li className="flex items-center gap-2"><Lock className="h-3.5 w-3.5 text-forest-600" /> Secure eSewa payment</li>
-                <li className="flex items-center gap-2"><Store className="h-3.5 w-3.5 text-forest-600" /> Pickup hubs inside your city</li>
-                <li className="flex items-center gap-2"><BadgeCheck className="h-3.5 w-3.5 text-forest-600" /> Identity-verified sellers</li>
+                <li className="flex items-center gap-2"><Lock className="h-3.5 w-3.5 text-jade-600" /> Secure eSewa payment</li>
+                <li className="flex items-center gap-2"><Store className="h-3.5 w-3.5 text-jade-600" /> Pickup hubs inside your city</li>
+                <li className="flex items-center gap-2"><BadgeCheck className="h-3.5 w-3.5 text-jade-600" /> Identity-verified sellers</li>
               </ul>
             </div>
           </aside>

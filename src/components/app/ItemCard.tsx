@@ -23,8 +23,8 @@ import { cn, formatPrice, formatRelativeTime, getSupabaseImageUrl, isCloudinaryU
  */
 
 const CONDITION: Record<string, { label: string; tone: string }> = {
-  NEW: { label: 'New', tone: 'bg-lime/25 text-lime-dark' },
-  LIKE_NEW: { label: 'Like new', tone: 'bg-lime/20 text-lime-dark' },
+  NEW: { label: 'New', tone: 'bg-jade-100 text-jade-800' },
+  LIKE_NEW: { label: 'Like new', tone: 'bg-jade-100 text-jade-800' },
   GOOD: { label: 'Good', tone: 'bg-forest/10 text-forest' },
   FAIR: { label: 'Fair', tone: 'bg-amber-100 text-amber-800' },
   POOR: { label: 'Well used', tone: 'bg-stone-200 text-stone-700' },
@@ -64,7 +64,7 @@ function AddOne({ product }: { product: CardProduct }) {
         'absolute bottom-2 right-2 z-10 flex h-9 w-9 items-center justify-center rounded-xl border-2 shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-1',
         inCart
           ? 'cursor-default border-forest bg-forest text-lime'
-          : 'border-lime-600/70 bg-lime text-lime-dark hover:scale-105 active:scale-95',
+          : 'border-lime-600/70 bg-lime text-jade-800 hover:scale-105 active:scale-95',
       )}
     >
       {inCart ? <Check className="h-4 w-4" strokeWidth={3} /> : <Plus className="h-4 w-4" strokeWidth={3} />}
@@ -154,7 +154,7 @@ export default function ItemCard({
         {/* The seller is covering the courier. Worth its own line: it is the difference between the
             price shown and the price paid, which is the thing buyers compare on. */}
         {product.delivery_paid_by === 'SELLER' && !soldOut && (
-          <span className="micro mt-auto inline-flex w-fit items-center gap-1 rounded bg-lime/25 px-1.5 py-1 text-lime-dark">
+          <span className="micro mt-auto inline-flex w-fit items-center gap-1 rounded bg-jade-100 px-1.5 py-1 text-jade-800">
             <Truck className="h-3 w-3" />
             Free delivery
           </span>

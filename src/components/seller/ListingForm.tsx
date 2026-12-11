@@ -43,19 +43,19 @@ interface FormState {
 const INITIAL: FormState = { category: '', title: '', description: '', condition: 'GOOD', brand: '', model: '', year_purchased: '', price: '', original_price: '', negotiable: false, address_line: '', landmark: '', branch: null, place: null, weight_kg: '1', delivery_paid_by: 'BUYER' };
 
 const label = 'mb-1.5 block text-sm font-semibold text-ink-soft';
-const field = 'w-full rounded-xl border border-gray-200 bg-paper px-4 py-3 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:border-forest-600 focus:ring-4 focus:ring-forest-600/10';
+const field = 'w-full rounded-xl border border-gray-200 bg-paper px-4 py-3 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:border-jade focus:ring-4 focus:ring-forest-600/10';
 
 /** Spells out exactly what a seller earns and when they can withdraw it. */
 function FeeNotice({ price }: { price: number }) {
   const fee = commissionFor(price);
   const net = Math.round((price - fee) * 100) / 100;
   return (
-    <div className="space-y-3 rounded-2xl border border-forest-300/50 bg-lime/10 p-4 text-sm text-forest">
+    <div className="space-y-3 rounded-2xl border border-jade-100 bg-jade-50 p-4 text-sm text-forest">
       <p className="font-display font-bold">What you&apos;ll earn</p>
       <dl className="space-y-1.5">
         <div className="flex justify-between"><dt>Your price</dt><dd className="font-semibold">{formatPrice(price)}</dd></div>
         <div className="flex justify-between"><dt>StudySwaps fee ({SELLER_COMMISSION_RATE * 100}%)</dt><dd className="font-semibold">− {formatPrice(fee)}</dd></div>
-        <div className="flex justify-between border-t border-forest-300/50 pt-1.5 text-base"><dt className="font-bold">You receive</dt><dd className="font-extrabold">{formatPrice(net)}</dd></div>
+        <div className="flex justify-between border-t border-jade-100 pt-1.5 text-base"><dt className="font-bold">You receive</dt><dd className="font-extrabold">{formatPrice(net)}</dd></div>
       </dl>
       <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-forest/90">
         <li>The fee is deducted only when your item is sold. Listing is free.</li>
@@ -309,8 +309,8 @@ export default function ListingForm() {
   if (done) {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: DURATION.slow, ease: EASE }} className="rounded-3xl border border-gray-200/70 bg-paper p-10 text-center shadow-soft">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...SPRING.bouncy, delay: 0.15 }} className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-lime/25">
-          <CheckCircle2 className="h-10 w-10 text-forest-600" />
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...SPRING.bouncy, delay: 0.15 }} className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-jade-100">
+          <CheckCircle2 className="h-10 w-10 text-jade-600" />
         </motion.div>
         <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink">Listing submitted!</h2>
         <p className="mx-auto mt-2 max-w-md text-ink-muted">{done.number ? `Listing ${done.number} is` : 'Your listing is'} with our moderators. It goes live on the marketplace as soon as it&apos;s approved.</p>
@@ -353,7 +353,7 @@ export default function ListingForm() {
                       const { Icon } = categoryMeta(c.slug);
                       const on = form.category === c.slug;
                       return (
-                        <motion.button key={c.slug} type="button" whileTap={{ scale: 0.97 }} onClick={() => set('category', c.slug)} aria-pressed={on} className={cn('flex items-center gap-2.5 rounded-xl border-2 px-3.5 py-3 text-left text-sm font-semibold transition-colors', on ? 'border-forest bg-lime/10 text-forest' : 'border-gray-200 text-ink-soft hover:border-gray-300')}>
+                        <motion.button key={c.slug} type="button" whileTap={{ scale: 0.97 }} onClick={() => set('category', c.slug)} aria-pressed={on} className={cn('flex items-center gap-2.5 rounded-xl border-2 px-3.5 py-3 text-left text-sm font-semibold transition-colors', on ? 'border-forest bg-jade-50 text-forest' : 'border-gray-200 text-ink-soft hover:border-gray-300')}>
                           <Icon className="h-[18px] w-[18px] shrink-0" /> <span className="truncate">{c.name}</span>
                           {on && <Check className="ml-auto h-4 w-4 shrink-0" strokeWidth={3} />}
                         </motion.button>
@@ -367,7 +367,7 @@ export default function ListingForm() {
                   <span className={label}>Condition</span>
                   <div className="flex flex-wrap gap-2">
                     {PRODUCT_CONDITIONS.map((c) => (
-                      <button key={c.value} type="button" onClick={() => { decided.current.condition = true; set('condition', c.value); }} aria-pressed={form.condition === c.value} className={cn('rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition-colors', form.condition === c.value ? 'border-forest bg-lime/10 text-forest' : 'border-gray-200 text-ink-soft hover:border-gray-300')}>{c.label}</button>
+                      <button key={c.value} type="button" onClick={() => { decided.current.condition = true; set('condition', c.value); }} aria-pressed={form.condition === c.value} className={cn('rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition-colors', form.condition === c.value ? 'border-forest bg-jade-50 text-forest' : 'border-gray-200 text-ink-soft hover:border-gray-300')}>{c.label}</button>
                     ))}
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export default function ListingForm() {
                   </div>
                 </div>
                 {form.price && form.original_price && Number(form.original_price) > Number(form.price) && (
-                  <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl bg-lime/10 p-3.5 text-sm font-medium text-forest">
+                  <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl bg-jade-50 p-3.5 text-sm font-medium text-forest">
                     Buyers will see <b>{Math.round((1 - Number(form.price) / Number(form.original_price)) * 100)}% off</b> — they save {formatPrice(Number(form.original_price) - Number(form.price))}.
                   </motion.p>
                 )}
@@ -430,7 +430,7 @@ export default function ListingForm() {
               <>
                 <div><h2 className="font-display text-2xl font-bold text-ink">Where is the item?</h2><p className="mt-1 text-sm text-ink-muted">Our rider collects it from this address after a sale — you and the buyer never meet. Our courier collects from the pickup area you choose, so pick the right one.</p></div>
                 {reusedFrom && (
-                  <p className="rounded-2xl border border-forest-300/50 bg-lime/10 px-4 py-3 text-sm text-forest">
+                  <p className="rounded-2xl border border-jade-100 bg-jade-50 px-4 py-3 text-sm text-forest">
                     Filled in from your last listing{reusedFrom ? <> (&ldquo;{reusedFrom}&rdquo;)</> : null}. Change it if you&apos;re selling this one from somewhere else.
                   </p>
                 )}
@@ -473,7 +473,7 @@ export default function ListingForm() {
                   ))}
                 </dl>
                 <FeeNotice price={Number(form.price)} />
-                <p className="text-xs text-ink-muted">By publishing you confirm you own this item and it isn&apos;t on our <Link href="/policies#prohibited" target="_blank" className="font-medium text-forest-600 underline-offset-2 hover:underline">prohibited items</Link> list, and you accept the <Link href="/policies#payouts" target="_blank" className="font-medium text-forest-600 underline-offset-2 hover:underline">seller payout terms</Link>.</p>
+                <p className="text-xs text-ink-muted">By publishing you confirm you own this item and it isn&apos;t on our <Link href="/policies#prohibited" target="_blank" className="font-medium text-jade-600 underline-offset-2 hover:underline">prohibited items</Link> list, and you accept the <Link href="/policies#payouts" target="_blank" className="font-medium text-jade-600 underline-offset-2 hover:underline">seller payout terms</Link>.</p>
               
               </>
             )}

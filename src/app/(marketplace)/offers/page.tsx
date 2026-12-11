@@ -22,7 +22,7 @@ type OfferRow = any;
 const STATUS_TONE: Record<string, string> = {
   PENDING: 'bg-amber-100 text-amber-800',
   COUNTERED: 'bg-sky-100 text-sky-800',
-  ACCEPTED: 'bg-lime/25 text-forest',
+  ACCEPTED: 'bg-jade-100 text-forest',
   REJECTED: 'bg-red-100 text-red-700',
   EXPIRED: 'bg-gray-100 text-gray-500',
   WITHDRAWN: 'bg-gray-100 text-gray-500',
@@ -238,7 +238,7 @@ export default function OffersPage() {
   return (
     <div className="page-container max-w-3xl py-8 sm:py-10">
       <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lime/25 text-forest-600"><Handshake className="h-6 w-6" /></span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-jade-100 text-jade-600"><Handshake className="h-6 w-6" /></span>
         <div>
           <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Offers</h1>
           <p className="text-sm text-ink-muted">Negotiate prices with buyers and sellers.</p>
@@ -248,7 +248,7 @@ export default function OffersPage() {
       <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ id: 'sent', label: 'Sent' }, { id: 'received', label: 'Received' }]} />
 
       {showTelegramNudge && (
-        <p className="mt-4 rounded-xl bg-lime/10 px-3.5 py-2.5 text-xs text-forest">
+        <p className="mt-4 rounded-xl bg-jade-50 px-3.5 py-2.5 text-xs text-forest">
           Get these instantly — <Link href="/profile?tab=notifications" className="font-semibold underline-offset-2 hover:underline">connect Telegram</Link>
         </p>
       )}

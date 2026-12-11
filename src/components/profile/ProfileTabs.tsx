@@ -66,7 +66,7 @@ function ProfileTabsInner({ listings, orders, reviews, saved }: Props) {
                     </div>
                     <div className="shrink-0 text-right">
                       <p className="font-display font-bold text-ink">{formatPrice(o.total)}</p>
-                      <p className="text-xs font-medium text-forest-600">{ORDER_STATUS_LABELS[o.status] ?? o.status}</p>
+                      <p className="text-xs font-medium text-jade-600">{ORDER_STATUS_LABELS[o.status] ?? o.status}</p>
                     </div>
                   </Link>
                 </li>

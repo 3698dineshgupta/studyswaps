@@ -29,8 +29,8 @@ export default function SellCta() {
       <Reveal>
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-center sm:px-12 sm:py-24">
           {/* soft glows */}
-          <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-lime/100 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-jade blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-lime/25 blur-3xl" />
           <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]" />
 
           {FLOATERS.map((f, i) => (
@@ -61,7 +61,7 @@ export default function SellCta() {
             </ul>
 
             <motion.div className="mt-9 inline-block" whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
-              <Link href="/sell" className="group inline-flex h-14 items-center gap-2 rounded-full bg-lime/100 px-9 text-base font-bold text-ink shadow-[0_18px_40px_-12px_rgba(34,197,94,0.8)] transition-colors hover:bg-lime-600">
+              <Link href="/sell" className="sheen group inline-flex h-14 items-center gap-2 rounded-full bg-gradient-to-br from-lime via-lime to-lime-600 px-9 text-base font-extrabold text-lime-dark shadow-[0_18px_40px_-12px_rgba(34,197,94,0.8)] transition-colors hover:bg-lime-600">
                 Start Selling
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>

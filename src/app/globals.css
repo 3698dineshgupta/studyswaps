@@ -26,7 +26,7 @@
 
   /* Visible, consistent keyboard focus everywhere */
   :focus-visible {
-    @apply outline-none ring-2 ring-forest-600 ring-offset-2 ring-offset-white;
+    @apply outline-none ring-2 ring-jade ring-offset-2 ring-offset-white;
   }
 
   /* Smooth scrolling */
@@ -54,18 +54,31 @@
   /**
    * The primary action, everywhere.
    *
-   * Deep forest rather than the bright green it used to be: a dark, saturated surface is what
-   * separates a premium shopfront from a template, and it is the colour the app shell (bottom nav,
-   * rails, delivery bar) already speaks. Lime stays reserved for prices and accents, so the two
-   * never compete for the same glance.
+   * A flat deep-forest fill read expensive and inert at once — the thing that makes a surface look
+   * premium rather than merely dark is LIGHT on it: a jade gradient so the fill has a direction, a
+   * specular top edge (`shadow-sheen`) so it looks lit from above, and a coloured glow pooling
+   * underneath instead of a grey drop shadow. Lime stays reserved for prices and live state.
    */
   .btn-primary {
-    @apply bg-forest text-paper font-bold px-5 py-2.5 rounded-xl
-           hover:bg-forest-700 active:bg-forest-600
-           shadow-[0_10px_24px_-12px_rgba(11,43,31,0.9)]
-           transition-all duration-150 active:scale-[0.98]
-           focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 focus-visible:ring-offset-2
-           disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none
+    @apply relative overflow-hidden bg-gradient-to-br from-jade-600 via-jade-700 to-forest text-white font-bold px-5 py-2.5 rounded-xl
+           shadow-[0_10px_26px_-10px_rgba(14,159,99,0.55),inset_0_1px_0_0_rgba(255,255,255,0.22)]
+           hover:shadow-[0_16px_38px_-10px_rgba(14,159,99,0.7),inset_0_1px_0_0_rgba(255,255,255,0.3)]
+           hover:brightness-[1.06]
+           active:scale-[0.98] active:brightness-95
+           transition-all duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-jade-400 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:brightness-100
+           inline-flex items-center justify-center gap-2;
+  }
+
+  /** The deep variant: same light treatment, forest-led, for use on top of jade or lime surfaces. */
+  .btn-deep {
+    @apply relative overflow-hidden bg-gradient-to-br from-forest-600 via-forest to-forest text-paper font-bold px-5 py-2.5 rounded-xl
+           shadow-[0_12px_30px_-12px_rgba(11,43,31,0.9),inset_0_1px_0_0_rgba(255,255,255,0.14)]
+           hover:brightness-110 active:scale-[0.98]
+           transition-all duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed
            inline-flex items-center justify-center gap-2;
   }
 
@@ -91,14 +104,16 @@
     @apply bg-paper rounded-2xl border border-gray-200/70 shadow-soft overflow-hidden;
   }
 
+  /* Lift AND light: the border warms to jade and a faint coloured glow appears under the card. */
   .card-hover {
     @apply card cursor-pointer transition-all duration-300 ease-out
-           hover:-translate-y-1 hover:shadow-lift hover:border-gray-200;
+           hover:-translate-y-1 hover:border-jade-100
+           hover:shadow-[0_2px_4px_rgba(20,23,28,0.04),0_18px_40px_-16px_rgba(14,159,99,0.3)];
   }
 
   .input-field {
     @apply w-full px-4 py-3 rounded-xl border border-gray-200
-           focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-forest-600
+           focus:outline-none focus:ring-2 focus:ring-jade-300 focus:border-jade
            placeholder:text-ink-muted text-ink bg-paper
            disabled:bg-gray-50 disabled:text-gray-500
            transition-colors duration-150;
@@ -113,7 +128,7 @@
   }
 
   .badge-verified {
-    @apply badge bg-forest text-lime;
+    @apply badge bg-gradient-to-br from-jade-600 to-forest text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)];
   }
 
   .badge-pending {
@@ -141,6 +156,98 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* ----------------------------------------------------------------------
+     Light.
+
+     Four reusable effects, so "premium" is a property of the system rather
+     than something re-hand-rolled per screen:
+
+       .aurora       coloured light bleeding from behind a dark section
+       .sheen        a specular highlight travelling across a surface, once
+       .lux-border   a hairline gradient edge (jade -> lime) on a dark panel
+       .glass        a blurred translucent layer that still shows light through
+
+     All four are decorative and sit behind `pointer-events-none` children or
+     ::before, so none of them can swallow a tap.
+     ---------------------------------------------------------------------- */
+
+  /* Two jade/lime pools drifting behind a dark surface. Put on the SECTION, not the content. */
+  .aurora {
+    position: relative;
+    isolation: isolate;
+  }
+  .aurora::before,
+  .aurora::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(64px);
+    pointer-events: none;
+  }
+  .aurora::before {
+    inset: -20% 40% 40% -10%;
+    background: radial-gradient(circle, rgba(14, 159, 99, 0.55), transparent 70%);
+    animation: drift 18s ease-in-out infinite;
+  }
+  .aurora::after {
+    inset: 30% -15% -25% 45%;
+    background: radial-gradient(circle, rgba(182, 242, 74, 0.32), transparent 70%);
+    animation: drift 24s ease-in-out infinite reverse;
+  }
+
+  /* A highlight that crosses the surface. Reserve it for ONE element per screen. */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .sheen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 35%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: sweep 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* Hairline gradient edge: the detail that reads as machined rather than drawn. */
+  .lux-border {
+    position: relative;
+  }
+  .lux-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(182, 242, 74, 0.75), rgba(14, 159, 99, 0.35) 45%, rgba(255, 255, 255, 0.06));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  /* Luminous text for a dark panel: the figure glows rather than merely being coloured. */
+  .text-lit {
+    text-shadow: 0 0 24px rgba(182, 242, 74, 0.45);
+  }
+
+  /* One ambient light source, for a dark hero or footer. */
+  .light-pool {
+    background-image: radial-gradient(60% 55% at 15% 0%, rgba(14, 159, 99, 0.3), transparent 70%),
+      radial-gradient(45% 50% at 95% 10%, rgba(182, 242, 74, 0.16), transparent 70%);
   }
 
   .line-clamp-2 {
@@ -186,6 +293,15 @@
 @keyframes pageIn {
   from { opacity: 0.4; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Light effects are decorative: with reduced motion they stay, they just stop moving. */
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before,
+  .aurora::after,
+  .sheen::after {
+    animation: none !important;
+  }
 }
 
 /* Respect reduced motion: no movement, no loops */

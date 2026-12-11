@@ -126,7 +126,7 @@ export function ProductCard({ product, priority = false, className }: ProductCar
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-3.5">
-        {category?.name && <span className="text-[11px] font-semibold uppercase tracking-wider text-forest-600">{category.name}</span>}
+        {category?.name && <span className="text-[11px] font-semibold uppercase tracking-wider text-jade-600">{category.name}</span>}
 
         <h3 className="line-clamp-2 font-display text-[15px] font-semibold leading-snug text-ink">
           {/* Stretched link: the whole card is clickable without nesting the heart button inside an <a> */}

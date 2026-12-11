@@ -90,7 +90,7 @@ export default function DocumentUpload({ onComplete, initialDocumentType, upload
   if (savedType) {
     return (
       <div className="space-y-4 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-lime/25"><CheckCircle className="h-7 w-7 text-forest-600" /></div>
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-jade-100"><CheckCircle className="h-7 w-7 text-jade-600" /></div>
         <div>
           <p className="font-semibold text-gray-900">Document uploaded</p>
           <p className="mt-1 text-sm text-gray-500">{DOCUMENT_TYPES.find((d) => d.id === savedType)?.label}</p>
@@ -108,9 +108,9 @@ export default function DocumentUpload({ onComplete, initialDocumentType, upload
           {DOCUMENT_TYPES.map(({ id, label, Icon }) => (
             <button
               key={id} type="button" role="radio" aria-checked={docType === id} onClick={() => setDocType(id)}
-              className={cn('flex items-center gap-2.5 rounded-xl border-2 p-3 text-left transition-colors', docType === id ? 'border-forest bg-lime/10' : 'border-gray-200 hover:border-gray-300')}
+              className={cn('flex items-center gap-2.5 rounded-xl border-2 p-3 text-left transition-colors', docType === id ? 'border-forest bg-jade-50' : 'border-gray-200 hover:border-gray-300')}
             >
-              <Icon className={cn('h-5 w-5 shrink-0', docType === id ? 'text-forest-600' : 'text-gray-400')} />
+              <Icon className={cn('h-5 w-5 shrink-0', docType === id ? 'text-jade-600' : 'text-gray-400')} />
               <span className="text-sm font-semibold text-ink">{label}</span>
             </button>
           ))}
@@ -129,7 +129,7 @@ export default function DocumentUpload({ onComplete, initialDocumentType, upload
         ) : (
           <button
             type="button" onClick={() => inputRef.current?.click()}
-            className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50/60 p-8 text-gray-400 transition-colors hover:border-forest-300 hover:bg-lime/10 hover:text-forest-600"
+            className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50/60 p-8 text-gray-400 transition-colors hover:border-jade-300 hover:bg-jade-50 hover:text-jade-700"
           >
             <Upload className="h-7 w-7" />
             <span className="text-sm font-semibold">Choose a photo</span>

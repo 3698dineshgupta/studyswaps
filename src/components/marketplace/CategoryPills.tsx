@@ -39,14 +39,14 @@ function AllCategoriesSheet({ open, onClose, active }: { open: boolean; onClose:
               <button type="button" onClick={onClose} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-ink-soft"><X className="h-4 w-4" /></button>
             </div>
             <div className="grid grid-cols-3 gap-2.5">
-              <Link href="/browse" onClick={onClose} className={cn('flex flex-col items-center gap-2 rounded-2xl border p-3 text-center text-xs font-semibold', !active ? 'border-forest-300 bg-lime/10 text-forest' : 'border-gray-100 bg-gray-50 text-ink-soft')}>
+              <Link href="/browse" onClick={onClose} className={cn('flex flex-col items-center gap-2 rounded-2xl border p-3 text-center text-xs font-semibold', !active ? 'border-jade-300 bg-jade-50 text-forest' : 'border-gray-100 bg-gray-50 text-ink-soft')}>
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper shadow-soft"><LayoutGrid className="h-5 w-5" /></span>All items
               </Link>
               {CATEGORIES.map((cat, i) => {
                 const { Icon, tint } = categoryMeta(cat.slug)
                 return (
                   <motion.div key={cat.slug} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * (i + 1), duration: 0.25 }}>
-                    <Link href={`/browse?category=${cat.slug}`} onClick={onClose} className={cn('flex h-full flex-col items-center gap-2 rounded-2xl border p-3 text-center text-xs font-semibold', active === cat.slug ? 'border-forest-300 bg-lime/10 text-forest' : 'border-gray-100 bg-gray-50 text-ink-soft')}>
+                    <Link href={`/browse?category=${cat.slug}`} onClick={onClose} className={cn('flex h-full flex-col items-center gap-2 rounded-2xl border p-3 text-center text-xs font-semibold', active === cat.slug ? 'border-jade-300 bg-jade-50 text-forest' : 'border-gray-100 bg-gray-50 text-ink-soft')}>
                       <span className={cn('flex h-10 w-10 items-center justify-center rounded-xl', tint)}><Icon className="h-5 w-5" /></span>
                       {cat.name}
                     </Link>
@@ -93,7 +93,7 @@ export default function CategoryPills({ className }: { className?: string }) {
                   isActive ? 'text-forest' : 'text-ink-soft hover:bg-paper hover:text-ink hover:shadow-soft'
                 )}
               >
-                {isActive && <motion.span layoutId="category-active" transition={SPRING.snappy} className="absolute inset-0 rounded-full bg-lime/25 ring-1 ring-forest-300/50" />}
+                {isActive && <motion.span layoutId="category-active" transition={SPRING.snappy} className="absolute inset-0 rounded-full bg-jade-100 ring-1 ring-jade-100" />}
                 <Icon className="relative h-4 w-4 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" strokeWidth={2} aria-hidden />
                 <span className="relative">{cat.name}</span>
               </Link>

@@ -61,7 +61,7 @@ export function FlyingProductAnimation({ flight, onDone }: { flight: Flight; onD
     <motion.div
       aria-hidden
       data-fly
-      className="pointer-events-none fixed z-[120] overflow-hidden rounded-2xl bg-lime/10 shadow-[0_18px_40px_-10px_rgba(20,23,28,0.45)] ring-2 ring-white will-change-transform"
+      className="pointer-events-none fixed z-[120] overflow-hidden rounded-2xl bg-jade-50 shadow-[0_18px_40px_-10px_rgba(20,23,28,0.45)] ring-2 ring-white will-change-transform"
       style={{
         left: flight.from.x + flight.from.w / 2 - SIZE / 2,
         top: flight.from.y + flight.from.h / 2 - SIZE / 2,

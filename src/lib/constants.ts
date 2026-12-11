@@ -28,7 +28,7 @@ export const ESEWA_VERIFY_URLS = {
 
 export const PRODUCT_CONDITIONS = [
   { value: 'NEW', label: 'New', color: 'bg-forest text-lime' },
-  { value: 'LIKE_NEW', label: 'Like New', color: 'bg-lime/30 text-lime-dark' },
+  { value: 'LIKE_NEW', label: 'Like New', color: 'bg-jade-100 text-jade-800' },
   { value: 'GOOD', label: 'Good', color: 'bg-forest/10 text-forest' },
   { value: 'FAIR', label: 'Fair', color: 'bg-amber-100 text-amber-800' },
   { value: 'POOR', label: 'Poor', color: 'bg-red-100 text-red-800' },

@@ -31,7 +31,7 @@ function VerifyInner() {
 
         {status === 'VERIFIED' ? (
           <div className="space-y-4 rounded-2xl border border-gray-200/70 bg-paper p-8 text-center">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-forest-600" />
+            <CheckCircle2 className="mx-auto h-12 w-12 text-jade-600" />
             <h2 className="font-display text-xl font-extrabold text-ink">You&apos;re verified</h2>
             <p className="text-sm text-ink-muted">You can list items for sale right away.</p>
             <Button onClick={() => router.push(safeNext)} size="lg">Start selling</Button>

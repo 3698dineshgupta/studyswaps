@@ -135,7 +135,7 @@ export function Header() {
           <form onSubmit={handleSearch} role="search" className="group mx-auto hidden min-w-0 flex-1 max-w-xl transition-[max-width] duration-300 focus-within:max-w-2xl md:block">
             <label className="sr-only" htmlFor="site-search">Search the marketplace</label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400 transition-colors group-focus-within:text-forest-600" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400 transition-colors group-focus-within:text-jade-600" />
               <input
                 id="site-search"
                 ref={searchRef}
@@ -143,7 +143,7 @@ export function Header() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search books, electronics, furniture, hostel items..."
-                className="h-11 w-full rounded-full border border-gray-200 bg-white/90 pl-11 pr-14 text-sm text-ink shadow-sm outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-gray-300 focus:border-forest-600 focus:bg-paper focus:shadow-lift focus:ring-4 focus:ring-forest-600/10"
+                className="h-11 w-full rounded-full border border-gray-200 bg-white/90 pl-11 pr-14 text-sm text-ink shadow-sm outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-gray-300 focus:border-jade focus:bg-paper focus:shadow-lift focus:ring-4 focus:ring-forest-600/10"
               />
               <kbd className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-md border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[11px] font-medium text-gray-400 transition-opacity group-focus-within:opacity-0 lg:block">/</kbd>
             </div>
@@ -160,7 +160,7 @@ export function Header() {
             {profile && <IconLink href="/notifications" label="Notifications" count={notifCount} className="hidden sm:block"><Bell className="h-[20px] w-[20px]" /></IconLink>}
 
             <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }} transition={SPRING.snappy} className="ml-1.5 hidden sm:block">
-              <Link href="/sell" className="flex h-10 items-center gap-1.5 rounded-full bg-forest px-4 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(11,43,31,0.8)] transition-colors hover:bg-forest-700">
+              <Link href="/sell" className="flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-br from-jade-600 via-jade-700 to-forest px-4 text-sm font-bold text-white shadow-[0_8px_22px_-8px_rgba(14,159,99,0.6),inset_0_1px_0_0_rgba(255,255,255,0.22)] transition-all hover:brightness-110 hover:shadow-glow-lg">
                 <Plus className="h-4 w-4" strokeWidth={2.5} /> Sell
               </Link>
             </motion.div>
@@ -191,8 +191,8 @@ export function Header() {
                         </div>
                         <nav className="py-1">
                           {menuLinks.map((item) => { const { href, label, Icon } = item; const adminItem = 'admin' in item; const badge = 'count' in item ? item.count : 0; return (
-                            <Link key={href} href={href} role="menuitem" onClick={() => setMenuOpen(false)} className={cn('group flex items-center gap-3 px-4 py-2.5 text-sm transition-colors', adminItem ? 'mx-1.5 my-1 rounded-xl bg-lime/10 font-semibold text-forest hover:bg-lime/25' : 'text-ink-soft hover:bg-gray-50 hover:text-ink')}>
-                              <Icon className={cn('h-4 w-4 transition-transform group-hover:scale-110', adminItem ? 'text-forest-600' : 'text-gray-400 group-hover:text-forest-600')} /> {label}
+                            <Link key={href} href={href} role="menuitem" onClick={() => setMenuOpen(false)} className={cn('group flex items-center gap-3 px-4 py-2.5 text-sm transition-colors', adminItem ? 'mx-1.5 my-1 rounded-xl bg-jade-50 font-semibold text-forest hover:bg-jade-100' : 'text-ink-soft hover:bg-gray-50 hover:text-ink')}>
+                              <Icon className={cn('h-4 w-4 transition-transform group-hover:scale-110', adminItem ? 'text-jade-600' : 'text-gray-400 group-hover:text-jade-700')} /> {label}
                               {!!badge && <span className="ml-auto flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-forest px-1 text-[10px] font-bold text-white">{badge > 9 ? '9+' : badge}</span>}
                             </Link>
                           ) })}
@@ -224,7 +224,7 @@ export function Header() {
             <form onSubmit={handleSearch} role="search" className="px-4 pb-3">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-                <input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search" placeholder="Search books, electronics, furniture..." className="h-11 w-full rounded-full border border-gray-200 bg-paper pl-11 pr-4 text-sm outline-none focus:border-forest-600 focus:ring-4 focus:ring-forest-600/10" />
+                <input type="search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search" placeholder="Search books, electronics, furniture..." className="h-11 w-full rounded-full border border-gray-200 bg-paper pl-11 pr-4 text-sm outline-none focus:border-jade focus:ring-4 focus:ring-forest-600/10" />
               </div>
             </form>
           </motion.div>

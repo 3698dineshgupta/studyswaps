@@ -25,7 +25,7 @@ export default function ProductLabel({ name, price, counterScale }: ProductLabel
       >
         <span className="font-semibold text-slate-900">{name}</span>
         <span className="mx-1.5 text-slate-300">—</span>
-        <span className="font-bold text-forest-600">{price}</span>
+        <span className="font-bold text-jade-600">{price}</span>
       </motion.div>
     </motion.div>
   );

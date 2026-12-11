@@ -37,14 +37,14 @@ function MediatorFlow() {
         {nodes.map((node, i) => (
           <div key={node.label} className="contents">
             <motion.div className="flex w-20 shrink-0 flex-col items-center gap-1.5 text-center sm:w-24" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.12, duration: 0.45, ease: EASE }}>
-              <motion.div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-paper text-forest-600 shadow-sm ring-1 ring-lime/30" animate={{ scale: [1, 1.08, 1] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8, ease: 'easeInOut' }}>
+              <motion.div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-paper text-jade-600 shadow-sm ring-1 ring-jade-100" animate={{ scale: [1, 1.08, 1] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8, ease: 'easeInOut' }}>
                 <node.icon className="h-5 w-5" />
               </motion.div>
               <p className="text-xs font-semibold text-gray-900">{node.label}</p>
               <p className="hidden text-[10px] leading-tight text-gray-500 sm:block">{node.sub}</p>
             </motion.div>
             {i < nodes.length - 1 && (
-              <div className="relative mx-1 mb-6 h-px flex-1 border-t-2 border-dashed border-forest-300/50 sm:mb-8">
+              <div className="relative mx-1 mb-6 h-px flex-1 border-t-2 border-dashed border-jade-100 sm:mb-8">
                 <motion.span className="absolute -top-[9px] flex h-4 w-4 items-center justify-center rounded-md bg-forest text-white shadow" initial={{ left: '0%', opacity: 0 }} animate={{ left: ['0%', '92%'], opacity: [0, 1, 1, 0] }} transition={{ duration: 2.2, repeat: Infinity, delay: i * 1.1, ease: 'easeInOut', repeatDelay: 1.1 }}>
                   <Package className="h-2.5 w-2.5" />
                 </motion.span>
@@ -53,7 +53,7 @@ function MediatorFlow() {
           </div>
         ))}
       </div>
-      <p className="mt-3 text-center text-xs text-gray-600">We collect the item from the seller and bring it to you — <span className="font-semibold text-forest-600">you and the seller never need to meet.</span></p>
+      <p className="mt-3 text-center text-xs text-gray-600">We collect the item from the seller and bring it to you — <span className="font-semibold text-jade-600">you and the seller never need to meet.</span></p>
     </div>
   );
 }
@@ -65,7 +65,7 @@ function DeliveryQuote({ quote, hasBranch }: { quote: QuoteState; hasBranch: boo
 
   return (
     <div className="rounded-2xl border border-gray-200/70 bg-paper p-4 shadow-soft" aria-live="polite">
-      <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink"><Route className="h-4 w-4 text-forest-600" /> Delivery fee</div>
+      <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink"><Route className="h-4 w-4 text-jade-600" /> Delivery fee</div>
 
       <AnimatePresence mode="wait" initial={false}>
         {!hasBranch ? (
@@ -88,7 +88,7 @@ function DeliveryQuote({ quote, hasBranch }: { quote: QuoteState; hasBranch: boo
               {/* The seller offered to cover the courier, so the buyer is charged nothing. The real
                   charge is not hidden — it is simply not theirs to pay. */}
               {quote.pricing.deliveryPaidBy === 'SELLER' ? (
-                <p className="font-display text-2xl font-extrabold text-forest-600">Free</p>
+                <p className="font-display text-2xl font-extrabold text-jade-600">Free</p>
               ) : (
                 <p className="font-display text-2xl font-extrabold text-ink">{formatPrice(quote.pricing.buyerDeliveryFee)}</p>
               )}
@@ -113,7 +113,7 @@ export default function DeliveryStep({ value, onChange, quote }: DeliveryStepPro
       <MediatorFlow />
 
       <div className="space-y-4 rounded-2xl border border-gray-100 bg-gray-50/60 p-4 sm:p-5">
-        <div className="flex items-center gap-2 text-sm font-semibold text-ink"><MapPin className="h-4 w-4 text-forest-600" /> Where should we deliver?</div>
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink"><MapPin className="h-4 w-4 text-jade-600" /> Where should we deliver?</div>
 
         {/* The courier's own area list is the ONLY way an address is given now. A map pin used to sit
             here as well, but two address controls is one too many: the pin never routed the parcel,

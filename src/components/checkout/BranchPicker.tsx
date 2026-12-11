@@ -148,9 +148,9 @@ export default function BranchPicker({
       </label>
 
       {value ? (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-forest-300/50 bg-lime/10 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-jade-100 bg-jade-50 px-4 py-3">
           <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-ink">
-            <Check className="h-4 w-4 shrink-0 text-forest-600" />
+            <Check className="h-4 w-4 shrink-0 text-jade-600" />
             <span className="truncate">
               {value.name}
               {value.district && <span className="text-ink-muted"> · {value.district}</span>}
@@ -180,7 +180,7 @@ export default function BranchPicker({
             autoComplete="off"
             className={cn(
               'w-full rounded-xl border bg-paper py-3 pl-10 pr-10 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:ring-4 focus:ring-forest-600/10',
-              error ? 'border-red-300 focus:border-red-400' : 'border-gray-200 focus:border-forest-600',
+              error ? 'border-red-300 focus:border-red-400' : 'border-gray-200 focus:border-jade',
             )}
             placeholder="Search your town or district, e.g. Butwal"
             value={query}
@@ -218,10 +218,10 @@ export default function BranchPicker({
                     onClick={() => pick(b)}
                     className={cn(
                       'flex w-full items-start gap-2.5 px-4 py-2.5 text-left text-sm transition-colors',
-                      i === active ? 'bg-lime/10 text-ink' : 'text-ink-soft hover:bg-gray-50',
+                      i === active ? 'bg-jade-50 text-ink' : 'text-ink-soft hover:bg-gray-50',
                     )}
                   >
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-jade-600" />
                     <span className="min-w-0">
                       <span className="block truncate font-medium text-ink">
                         {b.name}

@@ -90,7 +90,7 @@ export default async function HomePage() {
 
       <DeliveryBar />
 
-      <main className="min-h-[60vh] bg-canvas pb-24 lg:pb-0">
+      <main className="min-h-[60vh] bg-canvas">
         <div className="page-container">
           <section className="py-4" aria-label="Browse by category">
             <CategoryRail counts={counts} />

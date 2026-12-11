@@ -54,7 +54,7 @@ export default function LandingPage({ city, categorySlug, seo, listings, counts 
           {seo.intro.map((p) => <p key={p}>{p}</p>)}
         </div>
         {listings && total > 0 && (
-          <p className="mt-3 text-sm font-semibold text-forest-600">
+          <p className="mt-3 text-sm font-semibold text-jade-600">
             {total} {total === 1 ? 'item' : 'items'} currently listed{category ? ` under ${category.name}` : ''} in {cityName}
           </p>
         )}
@@ -108,7 +108,7 @@ export default function LandingPage({ city, categorySlug, seo, listings, counts 
       {seo.tips.length > 0 && (
         <section aria-labelledby="tips-heading" className="mt-10 max-w-3xl">
           <h2 id="tips-heading" className="mb-3 font-display text-lg font-bold text-ink">Before you buy</h2>
-          <ul className="list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-soft marker:text-forest-600">
+          <ul className="list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink-soft marker:text-jade-600">
             {seo.tips.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </section>

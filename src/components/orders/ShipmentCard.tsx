@@ -22,7 +22,7 @@ function statusChip(status: string, delivered: boolean, halted: boolean) {
   if (halted) return { className: 'bg-red-50 text-red-700 ring-red-200', dot: 'bg-red-500' };
   if (delivered) return { className: 'bg-forest text-lime ring-forest', dot: 'bg-lime' };
   if (status === 'PAYMENT_PENDING' || status === 'CREATED') return { className: 'bg-amber-50 text-amber-800 ring-amber-200', dot: 'bg-amber-500' };
-  return { className: 'bg-lime/20 text-lime-dark ring-lime/40', dot: 'bg-lime-600' };
+  return { className: 'bg-jade-100 text-jade-800 ring-jade-300', dot: 'bg-lime-600' };
 }
 
 /**

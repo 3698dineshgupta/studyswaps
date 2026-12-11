@@ -81,9 +81,9 @@ export default function MakeOfferTrigger({ productId, sellerId, price }: { produ
         disabled={sent}
         whileHover={sent ? undefined : { y: -1 }}
         whileTap={sent ? undefined : { scale: 0.96 }}
-        animate={sent ? undefined : { boxShadow: ['0 0 0 0 rgba(11,43,31,0.35)', '0 0 0 6px rgba(11,43,31,0)', '0 0 0 0 rgba(11,43,31,0)'] }}
+        animate={sent ? undefined : { boxShadow: ['0 0 0 0 rgba(14,159,99,0.5)', '0 0 0 7px rgba(14,159,99,0)', '0 0 0 0 rgba(14,159,99,0)'] }}
         transition={sent ? undefined : { boxShadow: { duration: 2.2, repeat: Infinity, repeatDelay: 1.2 } }}
-        className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_16px_-6px_rgba(11,43,31,0.7)] transition-colors hover:bg-forest-700 disabled:cursor-default disabled:bg-lime/25 disabled:text-forest-600 disabled:shadow-none"
+        className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-jade-600 via-jade-700 to-forest px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_18px_-6px_rgba(14,159,99,0.6),inset_0_1px_0_0_rgba(255,255,255,0.22)] transition-all hover:brightness-110 disabled:cursor-default disabled:bg-jade-100 disabled:text-jade-600 disabled:shadow-none"
       >
         <Tag className="h-3.5 w-3.5" /> {sent ? 'Offer sent ✓' : 'Make an offer'}
       </motion.button>

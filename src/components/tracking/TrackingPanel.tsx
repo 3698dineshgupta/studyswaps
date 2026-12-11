@@ -116,7 +116,7 @@ export default function TrackingPanel({ orderId }: { orderId: string }) {
               </p>
             )}
           </div>
-          <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl', delivered ? 'bg-forest text-lime' : 'bg-lime/25 text-forest')}>
+          <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl', delivered ? 'bg-forest text-lime' : 'bg-jade-100 text-forest')}>
             {delivered ? <Package className="h-5 w-5" /> : <Truck className="h-5 w-5" />}
           </span>
         </div>
@@ -212,7 +212,7 @@ export default function TrackingPanel({ orderId }: { orderId: string }) {
         href={supportWhatsAppUrl(`Order ${data.orderNumber}`)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center gap-2 border-t border-gray-200/70 bg-canvas px-5 py-4 text-sm font-bold text-forest transition-colors hover:bg-lime/10"
+        className="flex items-center justify-center gap-2 border-t border-gray-200/70 bg-canvas px-5 py-4 text-sm font-bold text-forest transition-colors hover:bg-jade-50"
       >
         <Headset className="h-4 w-4" /> Something wrong? Talk to us
       </a>

@@ -103,7 +103,7 @@ export default function AddressSearch({ value, onChange, label = 'Search your ar
           placeholder={placeholder ?? (city === 'butwal' ? 'e.g. Traffic Chowk, Butwal' : 'e.g. Baneshwor, Kathmandu')}
           className={cn(
             'h-12 w-full rounded-xl border bg-paper pl-10 pr-10 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:ring-4',
-            error ? 'border-red-300 focus:border-red-400 focus:ring-red-500/10' : value ? 'border-forest-600 focus:ring-forest-600/10' : 'border-gray-200 focus:border-forest-600 focus:ring-forest-600/10'
+            error ? 'border-red-300 focus:border-red-400 focus:ring-red-500/10' : value ? 'border-forest-600 focus:ring-forest-600/10' : 'border-gray-200 focus:border-jade focus:ring-forest-600/10'
           )}
         />
         <div className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -128,8 +128,8 @@ export default function AddressSearch({ value, onChange, label = 'Search your ar
               <li className="px-4 py-3 text-sm text-red-600">{failed}</li>
             ) : results.map((p, i) => (
               <li key={p.sig} role="option" aria-selected={i === active}>
-                <button type="button" onClick={() => pick(p)} onMouseEnter={() => setActive(i)} className={cn('flex w-full items-start gap-3 px-4 py-2.5 text-left text-sm transition-colors', i === active ? 'bg-lime/10' : 'hover:bg-gray-50')}>
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" />
+                <button type="button" onClick={() => pick(p)} onMouseEnter={() => setActive(i)} className={cn('flex w-full items-start gap-3 px-4 py-2.5 text-left text-sm transition-colors', i === active ? 'bg-jade-50' : 'hover:bg-gray-50')}>
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-jade-600" />
                   <span className="text-ink-soft">{p.label}</span>
                 </button>
               </li>
@@ -144,11 +144,11 @@ export default function AddressSearch({ value, onChange, label = 'Search your ar
       {showMap && (
         <>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => setMapOpen((o) => !o)} aria-expanded={mapOpen} className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-forest-300 hover:text-forest active:scale-95">
-              <MapIcon className="h-3.5 w-3.5 text-forest-600" /> {mapOpen ? 'Hide map' : 'Pick on map'}
+            <button type="button" onClick={() => setMapOpen((o) => !o)} aria-expanded={mapOpen} className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:border-jade-300 hover:text-forest active:scale-95">
+              <MapIcon className="h-3.5 w-3.5 text-jade-600" /> {mapOpen ? 'Hide map' : 'Pick on map'}
             </button>
             {value && (
-              <a href={`https://www.google.com/maps?q=${value.lat},${value.lon}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-forest-600 hover:text-forest">
+              <a href={`https://www.google.com/maps?q=${value.lat},${value.lon}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-jade-600 hover:text-forest">
                 Open in Google Maps <ExternalLink className="h-3 w-3" />
               </a>
             )}

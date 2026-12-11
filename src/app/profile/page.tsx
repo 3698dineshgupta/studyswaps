@@ -55,7 +55,7 @@ export default async function ProfilePage() {
         <div className="page-container max-w-5xl py-8 sm:py-10">
           {/* Identity card */}
           <section className="relative overflow-hidden rounded-3xl border border-gray-200/70 bg-paper shadow-soft">
-            <div className="h-28 bg-[radial-gradient(80%_120%_at_20%_0%,#bbf7d0,transparent),radial-gradient(60%_100%_at_90%_0%,#a7f3d0,transparent)] bg-emerald-50 sm:h-36" />
+            <div className="h-28 bg-[radial-gradient(80%_120%_at_20%_0%,#C6F5DF,transparent),radial-gradient(60%_100%_at_90%_0%,#D7F89B,transparent)] bg-emerald-50 sm:h-36" />
             <div className="px-5 pb-6 sm:px-8">
               <div className="-mt-12 flex flex-wrap items-end justify-between gap-4 sm:-mt-14">
                 <Avatar name={profile.full_name} src={profile.profile_photo} size="xl" className="ring-4 ring-white" />
@@ -69,16 +69,16 @@ export default async function ProfilePage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{profile.full_name}</h1>
                   {verified ? (
-                    <span className="flex items-center gap-1 rounded-full bg-lime/25 px-2.5 py-1 text-xs font-bold text-forest"><BadgeCheck className="h-3.5 w-3.5" /> Verified Seller</span>
+                    <span className="flex items-center gap-1 rounded-full bg-jade-100 px-2.5 py-1 text-xs font-bold text-forest"><BadgeCheck className="h-3.5 w-3.5" /> Verified Seller</span>
                   ) : (
                     <Link href="/verify" className="flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 hover:bg-amber-200"><ShieldAlert className="h-3.5 w-3.5" /> Get verified</Link>
                   )}
                 </div>
                 <p className="mt-1 text-sm text-ink-muted">{user.email}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-ink-soft">
-                  {profile.college_name && <span className="flex items-center gap-1.5"><GraduationCap className="h-4 w-4 text-forest-600" /> {profile.college_name}</span>}
-                  {profile.location && <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-forest-600" /> {profile.location}</span>}
-                  <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-forest-600" /> Joined {formatDate(profile.created_at)}</span>
+                  {profile.college_name && <span className="flex items-center gap-1.5"><GraduationCap className="h-4 w-4 text-jade-600" /> {profile.college_name}</span>}
+                  {profile.location && <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-jade-600" /> {profile.location}</span>}
+                  <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-jade-600" /> Joined {formatDate(profile.created_at)}</span>
                   <Rating value={profile.seller_rating} count={profile.seller_review_count} size="md" />
                 </div>
               </div>

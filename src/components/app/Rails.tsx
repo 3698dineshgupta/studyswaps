@@ -34,7 +34,7 @@ export function RailHeading({
       {href && (
         <Link
           href={href}
-          className="flex shrink-0 items-center gap-0.5 rounded-lg px-1 py-0.5 text-xs font-semibold text-forest transition-colors hover:text-lime-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+          className="flex shrink-0 items-center gap-0.5 rounded-lg px-1 py-0.5 text-xs font-semibold text-forest transition-colors hover:text-jade-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
         >
           {typeof count === 'number' ? <span className="tnum">All {count}</span> : 'See all'}
           <ChevronRight className="h-3.5 w-3.5" />

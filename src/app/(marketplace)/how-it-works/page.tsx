@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: HOW_SHARE_TITLE, description: HOW_DESCRIPTION, images: [DEFAULT_SHARE_IMAGE.url] },
 }
 
-const link = 'font-semibold text-forest-600 underline-offset-2 hover:underline'
+const link = 'font-semibold text-jade-600 underline-offset-2 hover:underline'
 const B = ({ children }: { children: ReactNode }) => <b className="font-semibold text-ink">{children}</b>
 
 interface Step { title: string; body: ReactNode }
@@ -91,7 +91,7 @@ function Steps({ steps, label }: { steps: Step[]; label: string }) {
     <ol aria-label={label} className="mt-5 space-y-3">
       {steps.map((s, i) => (
         <li key={s.title} className="card flex gap-4 p-4 sm:p-5">
-          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime/10 font-display text-sm font-extrabold text-forest-600">{i + 1}</span>
+          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-jade-50 font-display text-sm font-extrabold text-jade-600">{i + 1}</span>
           <div className="min-w-0">
             <h3 className="font-display text-base font-bold text-ink">{s.title}</h3>
             <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{s.body}</p>
@@ -128,7 +128,7 @@ export default function HowItWorksPage() {
       <JsonLd data={faqJsonLd(HOW_FAQ)} />
 
       <header className="max-w-3xl">
-        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-forest-600"><ShieldCheck className="h-4 w-4" aria-hidden /> Trust &amp; safety</p>
+        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-jade-600"><ShieldCheck className="h-4 w-4" aria-hidden /> Trust &amp; safety</p>
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">How {APP_NAME} works</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
           {APP_NAME} is a second-hand marketplace in Nepal, open to anyone, where every seller is ID-verified. We sit between buyer and seller: we collect each item and deliver it, so you never have to meet a stranger or share your address. Here is how it works for buyers and sellers, what it costs and how we keep it safe.
@@ -174,14 +174,14 @@ export default function HowItWorksPage() {
         <ul className="mt-5 grid gap-3 md:grid-cols-3">
           {safety.map(({ Icon, title, text }) => (
             <li key={title} className="card p-5">
-              <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-lime/10 text-forest-600"><Icon className="h-5 w-5" aria-hidden /></span>
+              <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-jade-50 text-jade-600"><Icon className="h-5 w-5" aria-hidden /></span>
               <h3 className="font-display text-base font-bold text-ink">{title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{text}</p>
             </li>
           ))}
         </ul>
         <p className="mt-4 flex max-w-3xl gap-2 text-[15px] leading-relaxed text-ink-soft">
-          <EyeOff className="mt-1 h-4 w-4 shrink-0 text-forest-600" aria-hidden />
+          <EyeOff className="mt-1 h-4 w-4 shrink-0 text-jade-600" aria-hidden />
           <span>Read the full <Link href="/policies#privacy" className={link}>privacy policy</Link>, the <Link href="/policies#terms" className={link}>terms of use</Link> and the <Link href="/policies#verification" className={link}>identity verification</Link> rules.</span>
         </p>
       </section>

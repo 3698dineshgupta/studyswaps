@@ -118,7 +118,7 @@ export default function CheckoutPage() {
   if (!isLoading && items.length === 0) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center">
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-lime/10"><ShoppingBag className="h-8 w-8 text-forest-600" /></div>
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-jade-50"><ShoppingBag className="h-8 w-8 text-jade-600" /></div>
         <h1 className="text-xl font-bold text-ink">Your cart is empty</h1>
         <p className="mt-1 text-sm text-ink-muted">Add something you like to continue to checkout.</p>
         <Link href="/browse" className="mt-5 inline-block"><Button>Browse listings</Button></Link>
@@ -138,7 +138,7 @@ export default function CheckoutPage() {
               <motion.div key={step} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.28, ease: EASE }} className="space-y-5 rounded-2xl border border-gray-200 bg-paper p-6">
                 {step === 0 && (
                   <>
-                    <h2 className="flex items-center gap-2 font-bold text-ink"><Package className="h-5 w-5 text-forest-600" /> Contact information</h2>
+                    <h2 className="flex items-center gap-2 font-bold text-ink"><Package className="h-5 w-5 text-jade-600" /> Contact information</h2>
                     <Input label="Full name" placeholder="Your full name" value={contact.full_name} onChange={(e) => setContact((c) => ({ ...c, full_name: e.target.value }))} required />
                     <Input label="Phone number" type="tel" placeholder="98XXXXXXXX" value={contact.phone} onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))} required />
                     <Button onClick={goDelivery} fullWidth size="lg">Continue to delivery</Button>
@@ -147,7 +147,7 @@ export default function CheckoutPage() {
 
                 {step === 1 && (
                   <>
-                    <h2 className="flex items-center gap-2 font-bold text-ink"><MapPin className="h-5 w-5 text-forest-600" /> Delivery address</h2>
+                    <h2 className="flex items-center gap-2 font-bold text-ink"><MapPin className="h-5 w-5 text-jade-600" /> Delivery address</h2>
                     <DeliveryStep value={delivery} onChange={patchDelivery} quote={quote} />
                     <div className="flex gap-3">
                       <Button variant="outline" onClick={() => setStep(0)} className="flex-1">Back</Button>
@@ -158,15 +158,15 @@ export default function CheckoutPage() {
 
                 {step === 2 && (
                   <>
-                    <h2 className="flex items-center gap-2 font-bold text-ink"><CreditCard className="h-5 w-5 text-forest-600" /> Payment</h2>
-                    <div className="flex items-center gap-4 rounded-xl border-2 border-forest-600 bg-lime/10 p-4">
+                    <h2 className="flex items-center gap-2 font-bold text-ink"><CreditCard className="h-5 w-5 text-jade-600" /> Payment</h2>
+                    <div className="flex items-center gap-4 rounded-xl border-2 border-forest-600 bg-jade-50 p-4">
                       <span className="text-3xl">💚</span>
                       <div>
                         <p className="font-semibold text-ink">Pay with eSewa</p>
                         <p className="text-xs text-gray-600">You&apos;ll be taken to eSewa to pay <b>{formatPrice(grandTotal)}</b> securely, then brought straight back here.</p>
                       </div>
                     </div>
-                    <p className="flex items-center gap-1.5 text-xs text-ink-muted"><Lock className="h-3.5 w-3.5 text-forest-600" /> eSewa is our only payment method. We never see your eSewa PIN.</p>
+                    <p className="flex items-center gap-1.5 text-xs text-ink-muted"><Lock className="h-3.5 w-3.5 text-jade-600" /> eSewa is our only payment method. We never see your eSewa PIN.</p>
                     <div className="flex gap-3">
                       <Button variant="outline" onClick={() => setStep(1)} className="flex-1">Back</Button>
                       <Button onClick={() => setStep(3)} className="flex-1" size="lg">Review order</Button>
@@ -185,11 +185,11 @@ export default function CheckoutPage() {
                         </div>
                       ))}
                     </div>
-                    <p className="rounded-xl bg-lime/10 p-3 text-xs text-forest">StudySwaps collects your item from the seller and delivers it to you — no meeting required.</p>
+                    <p className="rounded-xl bg-jade-50 p-3 text-xs text-forest">StudySwaps collects your item from the seller and delivers it to you — no meeting required.</p>
                     <p className="text-center text-[11px] leading-relaxed text-ink-muted">
-                      By paying you agree to our <Link href="/policies#terms" target="_blank" className="font-medium text-forest-600 underline-offset-2 hover:underline">Terms</Link>,{' '}
-                      <Link href="/policies#delivery" target="_blank" className="font-medium text-forest-600 underline-offset-2 hover:underline">Delivery</Link> and{' '}
-                      <Link href="/policies#refunds" target="_blank" className="font-medium text-forest-600 underline-offset-2 hover:underline">Refund policy</Link>.
+                      By paying you agree to our <Link href="/policies#terms" target="_blank" className="font-medium text-jade-600 underline-offset-2 hover:underline">Terms</Link>,{' '}
+                      <Link href="/policies#delivery" target="_blank" className="font-medium text-jade-600 underline-offset-2 hover:underline">Delivery</Link> and{' '}
+                      <Link href="/policies#refunds" target="_blank" className="font-medium text-jade-600 underline-offset-2 hover:underline">Refund policy</Link>.
                     </p>
                     <div className="flex flex-col-reverse gap-3 sm:flex-row">
                       <Button variant="outline" onClick={() => setStep(2)} className="sm:flex-1">Back</Button>
@@ -210,12 +210,12 @@ export default function CheckoutPage() {
                 <dt className="text-ink-muted">Delivery{p && <span className="text-xs text-gray-400"> · {p.distanceKm} km</span>}</dt>
                 {/* No "from Rs. X" any more: the fee is the courier's rate for the chosen area, so we
                     do not know it, and cannot promise a floor, until an area is picked. */}
-                <dd>{p ? (sellerPaysDelivery ? <span className="font-semibold text-forest-600">Free</span> : <AnimatedNumber value={deliveryFee} format={formatPrice} />) : <span className="text-xs text-gray-400">pick your area</span>}</dd>
+                <dd>{p ? (sellerPaysDelivery ? <span className="font-semibold text-jade-600">Free</span> : <AnimatedNumber value={deliveryFee} format={formatPrice} />) : <span className="text-xs text-gray-400">pick your area</span>}</dd>
               </div>
               <div className="flex justify-between"><dt className="text-ink-muted">Platform fee</dt><dd>{formatPrice(PLATFORM_FEE)}</dd></div>
               <div className="flex justify-between border-t pt-3 text-base font-bold">
                 <dt>Total</dt>
-                <dd className="text-forest-600">{p ? <AnimatedNumber value={grandTotal} format={formatPrice} /> : <span>{formatPrice(total + PLATFORM_FEE)}<span className="text-xs font-normal text-gray-400"> + delivery</span></span>}</dd>
+                <dd className="text-jade-600">{p ? <AnimatedNumber value={grandTotal} format={formatPrice} /> : <span>{formatPrice(total + PLATFORM_FEE)}<span className="text-xs font-normal text-gray-400"> + delivery</span></span>}</dd>
               </div>
             </dl>
             <p className="mt-3 text-[11px] leading-relaxed text-gray-400">The platform fee is a flat {formatPrice(PLATFORM_FEE)} per order. Delivery is charged at our courier&apos;s own rate for your area — we add nothing on top.</p>

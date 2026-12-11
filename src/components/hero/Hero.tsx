@@ -25,21 +25,21 @@ export default function Hero() {
       <HeroBackdrop />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 pt-10 text-center sm:pt-12">
-        <div {...rise(0)} className="hero-rise mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-forest-300/50 bg-white/80 px-4 py-1.5 text-xs font-semibold text-forest-600 shadow-sm backdrop-blur">
+        <div {...rise(0)} className="hero-rise mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-jade-100 bg-white/80 px-4 py-1.5 text-xs font-semibold text-jade-600 shadow-sm backdrop-blur">
           <Sparkles className="h-3.5 w-3.5" /> Person-to-person marketplace
         </div>
 
         <h1 {...rise(1)} className="hero-rise font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
           Everything You Need,
           <br />
-          <span className="bg-gradient-to-r from-forest via-emerald-500 to-teal-500 bg-clip-text text-transparent">In One Marketplace.</span>
+          <span className="bg-gradient-to-r from-forest via-jade to-lime-600 bg-clip-text text-transparent drop-shadow-[0_2px_18px_rgba(14,159,99,0.25)]">In One Marketplace.</span>
         </h1>
 
         <p {...rise(2)} className="hero-rise mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
           Buy, sell and discover affordable books, electronics and essentials from people near you.
         </p>
 
-        <form {...rise(3)} action="/browse" className="hero-rise mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-full border border-slate-200 bg-paper p-1.5 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.18)] transition-shadow focus-within:border-forest-300 focus-within:shadow-[0_12px_40px_-10px_rgba(11,43,31,0.35)]">
+        <form {...rise(3)} action="/browse" className="hero-rise mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-full border border-slate-200 bg-paper p-1.5 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.18)] transition-shadow focus-within:border-jade-300 focus-within:shadow-[0_12px_40px_-10px_rgba(11,43,31,0.35)]">
           <Search className="ml-4 h-5 w-5 shrink-0 text-slate-400" />
           <input
             name="q"
@@ -62,7 +62,7 @@ export default function Hero() {
           </Link>
           <Link
             href="/sell"
-            className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-forest bg-paper px-7 text-sm font-semibold text-forest-600 transition-all hover:-translate-y-0.5 hover:bg-lime/10"
+            className="inline-flex h-12 items-center gap-2 rounded-full border-2 border-forest bg-paper px-7 text-sm font-semibold text-jade-600 transition-all hover:-translate-y-0.5 hover:bg-jade-50"
           >
             <Plus className="h-4 w-4" /> Sell an Item
           </Link>

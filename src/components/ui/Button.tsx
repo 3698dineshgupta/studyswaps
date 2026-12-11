@@ -15,11 +15,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const base = 'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none text-center leading-tight';
 
     const variants = {
-      // Deep forest, with the glow tinted to the surface rather than a generic grey drop shadow —
-      // the one detail that reads "considered" on a phone, where the button is half the screen.
-      primary: 'bg-forest hover:bg-forest-700 active:bg-forest-600 text-paper font-bold focus:ring-forest-600 shadow-[0_10px_24px_-12px_rgba(11,43,31,0.9)] hover:shadow-[0_14px_30px_-12px_rgba(11,43,31,0.95)] disabled:shadow-none',
-      secondary: 'bg-lime/15 hover:bg-lime/30 active:bg-lime/40 text-forest ring-1 ring-inset ring-lime/40 focus:ring-lime',
-      outline: 'border-2 border-forest text-forest hover:bg-forest hover:text-paper active:bg-forest-700 focus:ring-forest-600',
+      // Lit rather than flat: a jade gradient for direction, a specular top edge, and a coloured
+      // glow pooling under it. A grey drop shadow on a dark fill is what made this look inert.
+      primary: 'bg-gradient-to-br from-jade-600 via-jade-700 to-forest text-white font-bold focus:ring-jade-400 shadow-[0_10px_26px_-10px_rgba(14,159,99,0.55),inset_0_1px_0_0_rgba(255,255,255,0.22)] hover:shadow-[0_16px_38px_-10px_rgba(14,159,99,0.7),inset_0_1px_0_0_rgba(255,255,255,0.3)] hover:brightness-[1.06] active:brightness-95 disabled:shadow-none disabled:brightness-100',
+      secondary: 'bg-jade-50 hover:bg-jade-100 active:bg-jade-100 text-forest ring-1 ring-inset ring-jade-300 focus:ring-lime',
+      outline: 'border-2 border-jade text-jade-700 hover:bg-jade hover:text-white hover:shadow-glow active:brightness-95 focus:ring-jade-400',
       ghost: 'text-gray-600 hover:bg-gray-100 active:bg-gray-200 focus:ring-gray-400',
       danger: 'bg-red-600 hover:bg-red-700 active:bg-red-800 text-white focus:ring-red-500 shadow-sm',
       success: 'bg-emerald-600 hover:bg-emerald-700 text-white focus:ring-emerald-500 shadow-sm',

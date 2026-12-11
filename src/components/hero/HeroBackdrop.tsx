@@ -24,9 +24,9 @@ export default function HeroBackdrop() {
   useEffect(() => { if (isLowPower() || window.innerWidth < 640) setCount(5); }, []);
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(34,197,94,0.10),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(65%_55%_at_50%_0%,rgba(14,159,99,0.16),transparent_70%)]" />
       <div className="absolute -left-32 top-24 h-80 w-80 rounded-full bg-lime/40 blur-3xl" />
-      <div className="absolute -right-32 top-56 h-96 w-96 rounded-full bg-emerald-200/30 blur-3xl" />
+      <div className="absolute -right-32 top-56 h-96 w-96 rounded-full bg-jade-300/40 blur-3xl" />
       {/* faint dot grid, faded towards the edges */}
       <div className="absolute inset-0 opacity-[0.5] [background-image:radial-gradient(rgba(20,23,28,0.10)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(70%_60%_at_50%_35%,black,transparent)]" />
       {!reduced && active &&

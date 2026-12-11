@@ -45,7 +45,7 @@ export default function NearYouSection({ products }: { products: CardProduct[] }
         <motion.div key={city} variants={fadeUp} initial="hidden" animate="show" exit={{ opacity: 0, transition: { duration: 0.12 } }}>
           {shown.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-gray-300 bg-white/60 p-10 text-center text-sm text-ink-muted">
-              No listings in {city} yet — <Link href="/sell" className="font-semibold text-forest-600 hover:underline">be the first to sell here</Link>.
+              No listings in {city} yet — <Link href="/sell" className="font-semibold text-jade-600 hover:underline">be the first to sell here</Link>.
             </div>
           ) : (
             <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -58,7 +58,7 @@ export default function NearYouSection({ products }: { products: CardProduct[] }
                     <Link href={`/product/${p.id}`} className="card-hover group flex h-full flex-col">
                       <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
                         {src && <Image src={src} alt={p.title} fill sizes="(max-width:640px) 100vw, 25vw" unoptimized={isCloudinaryUrl(src)} className="object-cover transition-transform duration-500 group-hover:scale-105" />}
-                        <span className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-forest-600 shadow-soft backdrop-blur">
+                        <span className="absolute left-2.5 top-2.5 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-jade-600 shadow-soft backdrop-blur">
                           <Store className="h-3 w-3" /> Doorstep delivery
                         </span>
                       </div>
@@ -66,7 +66,7 @@ export default function NearYouSection({ products }: { products: CardProduct[] }
                         <h3 className="line-clamp-1 font-display text-[15px] font-semibold text-ink">{p.title}</h3>
                         <Price value={p.price} original={p.original_price} />
                         <div className="mt-auto space-y-2 border-t border-gray-100 pt-3">
-                          <p className="flex items-center gap-1.5 text-xs text-ink-muted"><MapPin className="h-3.5 w-3.5 text-forest-600" /> {p.location}</p>
+                          <p className="flex items-center gap-1.5 text-xs text-ink-muted"><MapPin className="h-3.5 w-3.5 text-jade-600" /> {p.location}</p>
                           <SellerBadge name={seller?.full_name} photo={seller?.profile_photo} verified={seller?.verification_status === 'VERIFIED'} />
                         </div>
                       </div>

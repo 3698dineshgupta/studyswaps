@@ -106,7 +106,7 @@ export default function ImageUploader({
             onDrop={onDrop}
             className={cn(
               'w-24 h-24 rounded-xl border-2 border-dashed flex flex-col items-center justify-center gap-1 transition-all',
-              dragging ? 'border-forest-600 bg-lime/10' : 'border-gray-300 hover:border-forest-300 hover:bg-lime/10'
+              dragging ? 'border-forest-600 bg-jade-50' : 'border-gray-300 hover:border-jade-300 hover:bg-jade-50'
             )}>
             <Upload className="w-5 h-5 text-gray-400" />
             <span className="text-xs text-gray-400">Add photo</span>

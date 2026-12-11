@@ -110,8 +110,8 @@ export default function ChatPage() {
                   product: { title: string; price: number };
                 }) => (
                   <button key={conv.id} onClick={() => setActiveConversation(conv.id)}
-                    className={`w-full flex items-start gap-3 p-4 hover:bg-gray-50 transition-colors text-left border-b border-gray-50 ${activeConversation === conv.id ? 'bg-lime/10' : ''}`}>
-                    <div className="w-10 h-10 bg-lime/25 rounded-full flex items-center justify-center text-forest-600 font-bold flex-shrink-0">
+                    className={`w-full flex items-start gap-3 p-4 hover:bg-gray-50 transition-colors text-left border-b border-gray-50 ${activeConversation === conv.id ? 'bg-jade-50' : ''}`}>
+                    <div className="w-10 h-10 bg-jade-100 rounded-full flex items-center justify-center text-jade-600 font-bold flex-shrink-0">
                       {conv.buyer?.full_name?.[0] || 'U'}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -132,7 +132,7 @@ export default function ChatPage() {
                     <button onClick={() => setActiveConversation(null)} className="md:hidden p-1 rounded-lg hover:bg-gray-100">
                       <ArrowLeft className="w-5 h-5" />
                     </button>
-                    <div className="w-9 h-9 bg-lime/25 rounded-full flex items-center justify-center text-forest-600 font-bold">U</div>
+                    <div className="w-9 h-9 bg-jade-100 rounded-full flex items-center justify-center text-jade-600 font-bold">U</div>
                     <div>
                       <p className="font-semibold text-gray-900 text-sm">Conversation</p>
                     </div>

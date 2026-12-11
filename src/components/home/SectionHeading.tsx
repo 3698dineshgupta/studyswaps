@@ -15,12 +15,12 @@ export default function SectionHeading({ eyebrow, title, text, action, align = '
   return (
     <Reveal className={`mb-8 flex flex-wrap items-end justify-between gap-4 ${align === 'center' ? 'flex-col items-center text-center' : ''}`}>
       <div className={align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-2xl'}>
-        {eyebrow && <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-forest-600">{eyebrow}</p>}
+        {eyebrow && <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-jade-600">{eyebrow}</p>}
         <h2 className="section-title">{title}</h2>
         {text && <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{text}</p>}
       </div>
       {action && (
-        <Link href={action.href} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-forest-600 hover:text-forest">
+        <Link href={action.href} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-jade-600 hover:text-forest">
           {action.label}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>

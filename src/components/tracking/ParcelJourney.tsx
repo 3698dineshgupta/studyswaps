@@ -48,7 +48,7 @@ export default function ParcelJourney({ journey }: { journey: Journey }) {
                 className={cn(
                   'relative z-10 flex h-9 w-9 items-center justify-center rounded-full border-2 transition-colors',
                   done && 'border-forest bg-forest text-paper',
-                  current && 'border-lime bg-lime text-lime-dark',
+                  current && 'border-lime bg-lime text-jade-800',
                   s.state === 'upcoming' && 'border-gray-200 bg-paper text-gray-300',
                 )}
               >
@@ -83,7 +83,7 @@ export default function ParcelJourney({ journey }: { journey: Journey }) {
                   {s.label}
                 </p>
                 {current && (
-                  <span className="rounded-full bg-lime/25 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-lime-dark">
+                  <span className="rounded-full bg-jade-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-jade-800">
                     Now
                   </span>
                 )}
