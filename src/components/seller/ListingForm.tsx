@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from 'lucide-react';
@@ -15,6 +15,8 @@ import type { BranchSelection, PlaceSelection } from '@/lib/delivery';
 import BranchPicker from '@/components/checkout/BranchPicker';
 import AddressSearch from '@/components/checkout/AddressSearch';
 import DeliveryChoice from './DeliveryChoice';
+import AutoFillBanner, { AutoFillPromise, type AutoFillState } from './AutoFillBanner';
+import { mergeSuggestion, type DetailFields, type ListingSuggestion } from '@/lib/ai/suggestion';
 import PhotoUploader, { uploadedCount, type PhotoItem } from '@/components/seller/PhotoUploader';
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
 import { commissionFor, SELLER_COMMISSION_RATE, WITHDRAWAL } from '@/lib/pricing';
@@ -71,7 +73,128 @@ export default function ListingForm() {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState<{ id: string; number: string } | null>(null);
 
+  /** Photo auto-fill: what state it is in, what it filled, and what it asked the seller to check. */
+  const [autoFill, setAutoFill] = useState<AutoFillState>('idle');
+  const [autoFilled, setAutoFilled] = useState<(keyof DetailFields)[]>([]);
+  const [autoNote, setAutoNote] = useState<string | null>(null);
+  /** Where the seller's own answers were carried over from, so we can tell them we did it. */
+  const [reusedFrom, setReusedFrom] = useState<string | null>(null);
+
+  /**
+   * Condition and weight start at a default ('GOOD', '1') rather than empty, so their value cannot
+   * tell us whether the seller chose it. These remember whether anyone has decided them yet —
+   * either the seller touching the control, or their previous listing supplying an answer.
+   */
+  const decided = useRef({ condition: false, weight: false });
+  /** The photo ref we have already asked about, so a reorder or a re-render never asks twice. */
+  const asked = useRef<string | null>(null);
+
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((p) => ({ ...p, [k]: v }));
+
+  /**
+   * Carry over what this seller told us on their last listing.
+   *
+   * Their branch, street, landmark, pin, usual parcel weight and delivery choice describe *them*,
+   * not the item, and none of it changes between a textbook and a desk lamp. Runs once, before any
+   * photo is up, so these answers are already in place when the photo suggestion arrives — which
+   * means the seller's own earlier answer wins over a guess from a picture, as it should.
+   */
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const res = await fetch('/api/seller/listing-defaults');
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!alive || !json?.found || !json.defaults) return;
+        const d = json.defaults;
+        setForm((p) => ({
+          ...p,
+          // Only ever fill a blank: a seller who started typing while this was in flight keeps their words.
+          category: p.category || d.category || '',
+          brand: p.brand || d.brand || '',
+          weight_kg: d.weight_kg || p.weight_kg,
+          delivery_paid_by: d.delivery_paid_by === 'SELLER' ? 'SELLER' : p.delivery_paid_by,
+          branch: p.branch ?? d.branch ?? null,
+          address_line: p.address_line || d.address_line || '',
+          landmark: p.landmark || d.landmark || '',
+          place: p.place ?? d.place ?? null,
+        }));
+        if (d.weight_kg) decided.current.weight = true;
+        if (d.branch || d.address_line) setReusedFrom(typeof json.from?.title === 'string' ? json.from.title : null);
+      } catch {
+        // A seller who gets nothing back simply fills the form in, exactly as before.
+      }
+    })();
+    return () => { alive = false; };
+  }, []);
+
+  /** Puts the photo's suggestions into the blanks, and remembers which so Undo can take them back. */
+  const applySuggestion = useCallback((s: ListingSuggestion) => {
+    setForm((p) => {
+      const { next, filled } = mergeSuggestion(
+        { category: p.category, title: p.title, description: p.description, condition: p.condition, brand: p.brand, model: p.model, weight_kg: p.weight_kg },
+        s,
+        { condition: !decided.current.condition, weight: !decided.current.weight },
+      );
+      setAutoFilled(filled);
+      return { ...p, ...next };
+    });
+  }, []);
+
+  /** Takes back only what the photo filled. Anything the seller typed is theirs and stays. */
+  const undoAutoFill = () => {
+    setForm((p) => {
+      const next = { ...p };
+      for (const k of autoFilled) {
+        if (k === 'condition') next.condition = INITIAL.condition;
+        else if (k === 'weight_kg') next.weight_kg = INITIAL.weight_kg;
+        else next[k] = '';
+      }
+      return next;
+    });
+    setAutoFilled([]);
+    setAutoFill('idle');
+    setAutoNote(null);
+  };
+
+  /**
+   * Read the cover photo as soon as it is safely uploaded.
+   *
+   * The cover is the photo the seller chose to lead with, so it is the one most likely to show the
+   * whole item. We ask once per photo; if the seller swaps the cover for a different shot we ask
+   * again about that one, because the first answer was about a different picture.
+   */
+  useEffect(() => {
+    const cover = photos.find((p) => p.status === 'done' && p.ref);
+    if (!cover?.ref || asked.current === cover.ref) return;
+    asked.current = cover.ref;
+    let alive = true;
+    setAutoFill('reading');
+    setAutoNote(null);
+    (async () => {
+      try {
+        const res = await fetch('/api/seller/listing-suggest', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: cover.ref }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!alive) return;
+        if (json?.suggestion) {
+          applySuggestion(json.suggestion as ListingSuggestion);
+          setAutoNote(typeof json.suggestion.note === 'string' && json.suggestion.note ? json.suggestion.note : null);
+          setAutoFill('filled');
+        } else {
+          setAutoNote(typeof json?.error === 'string' ? json.error : null);
+          setAutoFill('unavailable');
+        }
+      } catch {
+        if (alive) { setAutoNote(null); setAutoFill('unavailable'); }
+      }
+    })();
+    return () => { alive = false; };
+  }, [photos, applySuggestion]);
 
   // Photos are uploaded as soon as they're picked; previews are the local files
   const previews = photos.map((p) => p.preview);
@@ -138,6 +261,37 @@ export default function ListingForm() {
     }
   };
 
+  /**
+   * Start a second listing without making the seller re-answer anything about themselves.
+   *
+   * Where they are, how they pack, who pays the courier — they just told us, one screen ago. What
+   * does NOT carry over is everything that belongs to the item: its title, description, condition,
+   * model, year and price. Publishing one item's description on another would be worse than blank.
+   */
+  const listAnother = () => {
+    setForm((p) => ({
+      ...INITIAL,
+      category: p.category,
+      brand: p.brand,
+      weight_kg: p.weight_kg,
+      delivery_paid_by: p.delivery_paid_by,
+      branch: p.branch,
+      address_line: p.address_line,
+      landmark: p.landmark,
+      place: p.place,
+    }));
+    photos.forEach((p) => URL.revokeObjectURL(p.preview));
+    setPhotos([]);
+    setStep(0);
+    setDone(null);
+    // The new item gets a fresh reading of its own photo, and its own condition and weight.
+    asked.current = null;
+    decided.current = { condition: false, weight: true };
+    setAutoFill('idle');
+    setAutoFilled([]);
+    setAutoNote(null);
+  };
+
   // The exact card buyers will see
   const previewProduct: CardProduct = {
     id: 'preview',
@@ -162,7 +316,7 @@ export default function ListingForm() {
         <p className="mx-auto mt-2 max-w-md text-ink-muted">{done.number ? `Listing ${done.number} is` : 'Your listing is'} with our moderators. It goes live on the marketplace as soon as it&apos;s approved.</p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link href="/profile" className="btn-primary px-6 py-3">View my listings</Link>
-          <button onClick={() => { setForm(INITIAL); photos.forEach((p) => URL.revokeObjectURL(p.preview)); setPhotos([]); setStep(0); setDone(null); }} className="btn-secondary px-6 py-3">List another item</button>
+          <button onClick={listAnother} className="btn-secondary px-6 py-3">List another item</button>
         </div>
       </motion.div>
     );
@@ -182,6 +336,7 @@ export default function ListingForm() {
                   <h2 className="font-display text-2xl font-bold text-ink">Add photos</h2>
                   <p className="mt-1 text-sm text-ink-muted">Listings need {PHOTO_MIN}–{PHOTO_MAX} real photos. Clear photos sell faster — show any scratches honestly to build trust.</p>
                 </div>
+                <AutoFillPromise />
                 <PhotoUploader items={photos} setItems={setPhotos} />
               </>
             )}
@@ -190,6 +345,7 @@ export default function ListingForm() {
             {step === 1 && (
               <>
                 <div><h2 className="font-display text-2xl font-bold text-ink">Tell us about it</h2><p className="mt-1 text-sm text-ink-muted">The more precise you are, the fewer questions you&apos;ll get.</p></div>
+                <AutoFillBanner state={autoFill} filled={autoFilled} note={autoNote} onUndo={undoAutoFill} />
                 <div>
                   <span className={label}>Category</span>
                   <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -211,7 +367,7 @@ export default function ListingForm() {
                   <span className={label}>Condition</span>
                   <div className="flex flex-wrap gap-2">
                     {PRODUCT_CONDITIONS.map((c) => (
-                      <button key={c.value} type="button" onClick={() => set('condition', c.value)} aria-pressed={form.condition === c.value} className={cn('rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition-colors', form.condition === c.value ? 'border-green-600 bg-green-50 text-green-800' : 'border-gray-200 text-ink-soft hover:border-gray-300')}>{c.label}</button>
+                      <button key={c.value} type="button" onClick={() => { decided.current.condition = true; set('condition', c.value); }} aria-pressed={form.condition === c.value} className={cn('rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition-colors', form.condition === c.value ? 'border-green-600 bg-green-50 text-green-800' : 'border-gray-200 text-ink-soft hover:border-gray-300')}>{c.label}</button>
                     ))}
                   </div>
                 </div>
@@ -248,7 +404,7 @@ export default function ListingForm() {
                   <div className="sm:col-span-2">
                     <DeliveryChoice
                       weightKg={form.weight_kg}
-                      onWeight={(v) => set('weight_kg', v)}
+                      onWeight={(v) => { decided.current.weight = true; set('weight_kg', v); }}
                       paidBy={form.delivery_paid_by}
                       onPaidBy={(v) => set('delivery_paid_by', v)}
                       price={Number(form.price) || 0}
@@ -273,6 +429,11 @@ export default function ListingForm() {
             {step === 3 && (
               <>
                 <div><h2 className="font-display text-2xl font-bold text-ink">Where is the item?</h2><p className="mt-1 text-sm text-ink-muted">Our rider collects it from this address after a sale — you and the buyer never meet. Our courier collects from the pickup area you choose, so pick the right one.</p></div>
+                {reusedFrom && (
+                  <p className="rounded-2xl border border-green-200 bg-green-50/70 px-4 py-3 text-sm text-green-900">
+                    Filled in from your last listing{reusedFrom ? <> (&ldquo;{reusedFrom}&rdquo;)</> : null}. Change it if you&apos;re selling this one from somewhere else.
+                  </p>
+                )}
                 <BranchPicker label="Pickup branch" assignedOnly hint="Our courier collects through these branches. Pick the one nearest you." value={form.branch} onChange={(branch) => set('branch', branch)} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div><label className={label} htmlFor="al">House / building & street</label><input id="al" className={field} placeholder="e.g. House 23, Ward 10" value={form.address_line} onChange={(e) => set('address_line', e.target.value)} /></div>

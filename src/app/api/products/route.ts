@@ -6,6 +6,7 @@ import { ensureBucket, uploadFile, validateImageFiles } from '@/lib/storage';
 import { isCloudinaryConfigured, isOwnCloudinaryProductUrl, uploadImageToCloudinary } from '@/lib/cloudinary';
 import { PHOTO_MAX, PHOTO_MIN } from '@/lib/photos';
 import { verifyPlace } from '@/lib/geo';
+import { storePickupAddress } from '@/lib/pickupAddress';
 import { cityFromText, cityOfPoint, cityOrFilter, isCitySlug, withCityName } from '@/lib/cities';
 import { canOfferFreeDelivery, centroidFor } from '@/lib/pricing';
 import { resolveCityForUser } from '@/lib/city';
@@ -233,7 +234,7 @@ export async function POST(request: NextRequest) {
         longitude: pickup.place ? pickup.place.lon : point.lon,
         // Only a pin the seller dropped may ever be handed to a rider as a location.
         has_exact_pin: !!pickup.place,
-        address: [pickup.address_line, pickupBranch?.name ?? pickup.place?.label].filter(Boolean).join(', '),
+        address: storePickupAddress(pickup.address_line, pickupBranch?.name ?? pickup.place?.label),
         landmark: pickup.landmark,
 
       });

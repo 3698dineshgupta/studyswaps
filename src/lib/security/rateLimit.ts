@@ -111,6 +111,9 @@ export const LIMITS = {
   payment: { name: 'payment', limit: 20, windowMs: 60_000 },
   listing: { name: 'listing', limit: 12, windowMs: 3_600_000 },
   photoUpload: { name: 'photo-upload', limit: 40, windowMs: 3_600_000 },
+  // Claude reads one listing photo per call. Each costs real money and a seller only needs a
+  // handful per listing, so this is generous for honest use and caps a scripted loop.
+  aiAssist: { name: 'ai-assist', limit: 30, windowMs: 3_600_000 },
   geocode: { name: 'geocode', limit: 60, windowMs: 60_000 },
   withdraw: { name: 'withdraw', limit: 6, windowMs: 3_600_000 },
   identity: { name: 'identity', limit: 24, windowMs: 3_600_000 },
