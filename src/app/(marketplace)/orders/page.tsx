@@ -1,111 +1,203 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'motion/react';
-import { ChevronRight } from 'lucide-react';
-import Tabs from '@/components/ui/Tabs';
+import { Package, Search, X } from 'lucide-react';
 import EmptyState from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { TRACK_STEPS, trackIndex } from '@/components/orders/OrderTracker';
-import { ORDER_STATUS_LABELS } from '@/lib/constants';
-import { fadeUp, stagger, EASE } from '@/lib/motion';
-import { cn, formatPrice, formatRelativeTime, getSupabaseImageUrl, isCloudinaryUrl } from '@/lib/utils';
+import ShipmentCard from '@/components/orders/ShipmentCard';
+import { buildJourney, isHalted } from '@/lib/tracking/journey';
+import { stagger, SPRING } from '@/lib/motion';
+import { cn } from '@/lib/utils';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-type Tab = 'ongoing' | 'completed';
 
-const PILL: Record<string, string> = {
-  COMPLETED: 'bg-green-100 text-green-800', BUYER_CONFIRMED: 'bg-green-100 text-green-800', DELIVERED: 'bg-green-100 text-green-800',
-  CANCELLED: 'bg-red-100 text-red-700', REFUNDED: 'bg-red-100 text-red-700', RETURNED: 'bg-red-100 text-red-700',
-  PAYMENT_PENDING: 'bg-amber-100 text-amber-800', CREATED: 'bg-gray-100 text-gray-700',
-};
+type Filter = 'all' | 'moving' | 'pending' | 'done';
+
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'moving', label: 'In transit' },
+  { id: 'pending', label: 'Pending' },
+  { id: 'done', label: 'Delivered' },
+];
+
+/**
+ * Which bucket an order belongs in.
+ *
+ * Bucketed here rather than by a server query, because the question a buyer is asking — "is it
+ * moving?" — is answered by the journey, not by one column: a courier event can be ahead of the
+ * order status. One fetch of everything, four tabs, no refetch when they switch.
+ */
+function bucketOf(order: any): Exclude<Filter, 'all'> {
+  if (isHalted(order.status)) return 'done';
+  const journey = buildJourney({
+    status: order.status,
+    events: order.delivery?.delivery_events ?? [],
+  });
+  if (journey.currentIndex >= 5) return 'done';
+  // Not picked up yet — nothing to track, so it reads as waiting rather than travelling.
+  return journey.currentIndex >= 2 ? 'moving' : 'pending';
+}
 
 export default function OrdersPage() {
-  const [tab, setTab] = useState<Tab>('ongoing');
+  const [filter, setFilter] = useState<Filter>('all');
+  const [q, setQ] = useState('');
 
   const { data, isLoading } = useQuery({
-    queryKey: ['orders', tab],
+    queryKey: ['orders', 'all'],
     queryFn: async () => {
-      const res = await fetch(`/api/orders?status=${tab}`);
+      const res = await fetch('/api/orders?status=all');
       if (!res.ok) throw new Error('Failed to fetch orders');
       return res.json();
     },
   });
-  const orders: any[] = data?.orders ?? [];
+
+  const orders: any[] = useMemo(() => data?.orders ?? [], [data]);
+
+  const counts = useMemo(() => {
+    const c = { all: orders.length, moving: 0, pending: 0, done: 0 };
+    for (const o of orders) c[bucketOf(o)] += 1;
+    return c;
+  }, [orders]);
+
+  const shown = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return orders.filter((o) => {
+      if (filter !== 'all' && bucketOf(o) !== filter) return false;
+      if (!needle) return true;
+      // Search what's printed on the parcel: the order number, the courier number, the item names.
+      const haystack = [
+        o.order_number,
+        o.courier?.tracking_code,
+        ...(o.order_items ?? []).map((i: any) => i.product?.title ?? i.title),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(needle);
+    });
+  }, [orders, filter, q]);
+
+  const moving = counts.moving;
 
   return (
-    <div className="page-container max-w-4xl py-8 sm:py-10">
-      <div className="mb-6">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">My purchases</h1>
-        <p className="mt-1 text-sm text-ink-muted">Track what&apos;s on its way and revisit what you&apos;ve bought.</p>
+    <div className="page-container max-w-3xl py-6 sm:py-10">
+      {/* Header */}
+      <div className="mb-5">
+        <h1 className="font-display text-[26px] font-extrabold leading-tight tracking-tight text-ink sm:text-3xl">My purchases</h1>
+        <p className="mt-1 text-sm text-ink-muted">
+          {isLoading
+            ? 'Loading your orders…'
+            : moving > 0
+              ? `${moving} parcel${moving === 1 ? '' : 's'} on the way.`
+              : 'Everything you’ve bought, and where it is.'}
+        </p>
       </div>
 
-      <Tabs<Tab> tabs={[{ id: 'ongoing', label: 'Ongoing' }, { id: 'completed', label: 'Completed' }]} value={tab} onChange={setTab} className="mb-6" />
+      {/* Search — full width on a phone, where it is the fastest way to find one order */}
+      <div className="relative mb-3">
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" aria-hidden />
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search order number or item"
+          aria-label="Search your orders"
+          className="h-12 w-full rounded-2xl border border-gray-200 bg-paper pl-11 pr-11 text-[15px] font-medium text-ink shadow-soft outline-none transition-colors placeholder:font-normal placeholder:text-ink-muted focus:border-forest-600 focus:ring-2 focus:ring-lime/40"
+        />
+        {q && (
+          <button
+            type="button"
+            onClick={() => setQ('')}
+            aria-label="Clear search"
+            className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-gray-100 hover:text-ink"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Filter chips — scroll sideways on a narrow screen rather than wrapping into two rows */}
+      <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0" role="tablist" aria-label="Filter orders">
+        {FILTERS.map((f) => {
+          const active = f.id === filter;
+          return (
+            <button
+              key={f.id}
+              role="tab"
+              aria-selected={active}
+              onClick={() => setFilter(f.id)}
+              className={cn(
+                'relative shrink-0 rounded-full px-4 py-2 text-[13px] font-bold transition-colors',
+                active ? 'text-paper' : 'text-ink-soft hover:bg-gray-100'
+              )}
+            >
+              {active && (
+                <motion.span
+                  layoutId="orders-filter-pill"
+                  transition={SPRING.snappy}
+                  className="absolute inset-0 rounded-full bg-forest shadow-soft"
+                  aria-hidden
+                />
+              )}
+              <span className="relative flex items-center gap-1.5">
+                {f.label}
+                <span className={cn('text-[11px] font-extrabold tabular-nums', active ? 'text-lime' : 'text-ink-muted')}>
+                  {counts[f.id]}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
       {isLoading ? (
         <div className="space-y-3" role="status" aria-label="Loading orders">
-          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-32 rounded-2xl" />)}
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-[148px] rounded-3xl" />
+          ))}
         </div>
       ) : orders.length === 0 ? (
         <EmptyState
-          illustration={tab === 'ongoing' ? 'backpack' : 'bookStack'}
-          title={tab === 'ongoing' ? 'No orders yet.' : 'Nothing completed yet'}
-          text={tab === 'ongoing' ? 'Your next campus find is waiting.' : 'Finished orders will show up here.'}
-          action={{ label: 'Explore Marketplace', href: '/browse' }}
+          illustration="backpack"
+          title="No orders yet"
+          text="Everything you buy shows up here, with live tracking from pickup to your door."
+          action={{ label: 'Explore the marketplace', href: '/browse' }}
         />
+      ) : shown.length === 0 ? (
+        <div className="flex flex-col items-center px-4 py-14 text-center">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-canvas text-ink-muted">
+            <Package className="h-6 w-6" />
+          </span>
+          <p className="mt-4 font-display text-lg font-bold text-ink">Nothing here</p>
+          <p className="mt-1 max-w-xs text-sm text-ink-muted">
+            {q ? <>No order matches “{q}”.</> : 'No orders in this filter yet.'}
+          </p>
+          {(q || filter !== 'all') && (
+            <button
+              type="button"
+              onClick={() => {
+                setQ('');
+                setFilter('all');
+              }}
+              className="mt-5 rounded-full bg-forest px-5 py-2.5 text-sm font-bold text-paper shadow-soft transition-colors hover:bg-forest-700"
+            >
+              Show all orders
+            </button>
+          )}
+        </div>
       ) : (
-        <motion.ul key={tab} variants={stagger(0.06)} initial="hidden" animate="show" className="space-y-3">
-          {orders.map((order) => {
-            const first = order.order_items?.[0];
-            const more = (order.order_items?.length ?? 0) - 1;
-            const img = first?.product?.product_images?.[0];
-            const src = img ? getSupabaseImageUrl(img.storage_path, 240) : null;
-            const step = trackIndex(order.status);
-            const pct = ['COMPLETED', 'BUYER_CONFIRMED'].includes(order.status) ? 100 : (step / (TRACK_STEPS.length - 1)) * 100;
-            const finished = tab === 'completed';
-            return (
-              <motion.li key={order.id} variants={fadeUp}>
-                <Link href={`/orders/${order.id}`} className="card-hover group flex gap-4 p-4 sm:p-5">
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-100 sm:h-24 sm:w-24">
-                    {src && <Image src={src} alt={first.product.title} fill sizes="96px" unoptimized={isCloudinaryUrl(src)} className="object-cover transition-transform duration-500 group-hover:scale-105" />}
-                  </div>
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="font-mono text-[11px] font-semibold text-ink-muted">#{order.order_number}</p>
-                        <h2 className="line-clamp-1 font-display text-base font-semibold text-ink">
-                          {first?.product?.title}{more > 0 && <span className="text-ink-muted"> +{more} more</span>}
-                        </h2>
-                      </div>
-                      <span className={cn('shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold', PILL[order.status] ?? 'bg-green-100 text-green-800')}>
-                        {ORDER_STATUS_LABELS[order.status] ?? order.status}
-                      </span>
-                    </div>
-
-                    {!finished && (
-                      <div className="mt-3" aria-hidden>
-                        <div className="h-1.5 overflow-hidden rounded-full bg-gray-100">
-                          <motion.div className="h-full rounded-full bg-gradient-to-r from-green-500 to-emerald-500" initial={{ width: 0 }} animate={{ width: `${Math.max(pct, 6)}%` }} transition={{ duration: 0.9, ease: EASE, delay: 0.2 }} />
-                        </div>
-                        <p className="mt-1 text-[11px] text-ink-muted">Step {Math.min(step + 1, TRACK_STEPS.length)} of {TRACK_STEPS.length} · {TRACK_STEPS[Math.min(step, TRACK_STEPS.length - 1)].label}</p>
-                      </div>
-                    )}
-
-                    <div className="mt-auto flex items-center justify-between pt-3">
-                      <span className="text-xs text-ink-muted">{formatRelativeTime(order.created_at)}</span>
-                      <span className="flex items-center gap-1 font-display font-bold text-ink">
-                        {formatPrice(order.total_amount)}
-                        <ChevronRight className="h-4 w-4 text-gray-300 transition-transform group-hover:translate-x-0.5 group-hover:text-green-600" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.li>
-            );
-          })}
+        <motion.ul
+          key={`${filter}-${shown.length}`}
+          variants={stagger(0.05)}
+          initial="hidden"
+          animate="show"
+          className="space-y-3"
+        >
+          {shown.map((order) => (
+            <ShipmentCard key={order.id} order={order} />
+          ))}
         </motion.ul>
       )}
     </div>

@@ -19,7 +19,7 @@ interface Notification {
 }
 
 const ICONS: Record<string, { Icon: LucideIcon; tint: string }> = {
-  VERIFICATION_STATUS: { Icon: BadgeCheck, tint: 'bg-green-100 text-green-700' },
+  VERIFICATION_STATUS: { Icon: BadgeCheck, tint: 'bg-lime/25 text-forest-600' },
   ORDER_UPDATE: { Icon: Package, tint: 'bg-sky-100 text-sky-700' },
   PAYMENT_UPDATE: { Icon: CreditCard, tint: 'bg-emerald-100 text-emerald-700' },
   DELIVERY_UPDATE: { Icon: Truck, tint: 'bg-violet-100 text-violet-700' },
@@ -70,8 +70,8 @@ export default function NotificationsPage() {
               {unread.length > 0 && <p className="mt-1 text-sm text-ink-muted">{unread.length} unread</p>}
             </div>
             {unread.length > 0 && (
-              <motion.button whileTap={{ scale: 0.96 }} onClick={() => markRead.mutate(unread.map((n) => n.id))} className="flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-ink-soft transition-shadow hover:shadow-soft">
-                <CheckCheck className="h-4 w-4 text-green-600" /> Mark all as read
+              <motion.button whileTap={{ scale: 0.96 }} onClick={() => markRead.mutate(unread.map((n) => n.id))} className="flex items-center gap-1.5 rounded-full border border-gray-200 bg-paper px-4 py-2 text-sm font-semibold text-ink-soft transition-shadow hover:shadow-soft">
+                <CheckCheck className="h-4 w-4 text-forest-600" /> Mark all as read
               </motion.button>
             )}
           </div>
@@ -86,7 +86,7 @@ export default function NotificationsPage() {
                 const { Icon, tint } = iconFor(n.type);
                 return (
                   <motion.li key={n.id} variants={fadeUp}>
-                    <button onClick={() => open(n)} className={cn('group flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift', n.is_read ? 'border-gray-200/70 bg-white' : 'border-green-200 bg-green-50/60')}>
+                    <button onClick={() => open(n)} className={cn('group flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-lift', n.is_read ? 'border-gray-200/70 bg-paper' : 'border-forest-300/50 bg-lime/10')}>
                       <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-xl', tint)}><Icon className="h-5 w-5" /></span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-start justify-between gap-3">
@@ -95,7 +95,7 @@ export default function NotificationsPage() {
                         </span>
                         <span className="mt-0.5 block text-sm leading-relaxed text-ink-soft">{n.body}</span>
                       </span>
-                      {!n.is_read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-green-600" aria-label="Unread" />}
+                      {!n.is_read && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-forest" aria-label="Unread" />}
                     </button>
                   </motion.li>
                 );

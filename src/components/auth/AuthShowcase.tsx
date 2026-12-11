@@ -29,7 +29,7 @@ export default function AuthShowcase() {
   return (
     <aside className="relative hidden overflow-hidden bg-ink text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
       {/* soft green glows */}
-      <div className="pointer-events-none absolute -left-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-green-500/25 blur-3xl" />
+      <div className="pointer-events-none absolute -left-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-lime/100 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -right-24 h-[30rem] w-[30rem] rounded-full bg-emerald-400/15 blur-3xl" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
@@ -48,7 +48,7 @@ export default function AuthShowcase() {
       ))}
 
       <Link href="/" className="relative z-10 flex w-fit items-center gap-2.5" aria-label={`${APP_NAME} home`}>
-        <span className="flex h-11 items-center rounded-2xl bg-white px-3 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.6)]"><BrandMark className="h-8" /></span>
+        <span className="flex h-11 items-center rounded-2xl bg-paper px-3 shadow-[0_8px_22px_-10px_rgba(0,0,0,0.6)]"><BrandMark className="h-8" /></span>
         <Wordmark tone="dark" className="text-2xl" />
       </Link>
 
@@ -60,14 +60,14 @@ export default function AuthShowcase() {
         <ul className="mt-8 space-y-4">
           {POINTS.map(({ Icon, t, d }, i) => (
             <motion.li key={t} initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: EASE, delay: 0.25 + i * 0.1 }} className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-green-300 ring-1 ring-white/10"><Icon className="h-5 w-5" /></span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-forest-300 ring-1 ring-white/10"><Icon className="h-5 w-5" /></span>
               <span><span className="block text-[15px] font-semibold">{t}</span><span className="text-sm text-gray-400">{d}</span></span>
             </motion.li>
           ))}
         </ul>
       </div>
 
-      <p className="relative z-10 flex items-center gap-2 text-sm text-gray-400"><ShieldCheck className="h-4 w-4 text-green-400" /> Trusted, moderated and built for students.</p>
+      <p className="relative z-10 flex items-center gap-2 text-sm text-gray-400"><ShieldCheck className="h-4 w-4 text-lime" /> Trusted, moderated and built for students.</p>
     </aside>
   )
 }

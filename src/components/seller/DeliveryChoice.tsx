@@ -57,7 +57,7 @@ export default function DeliveryChoice({
                 'rounded-xl border px-3 py-2 text-left transition-colors',
                 Number(weightKg) === p.kg
                   ? 'border-forest bg-forest text-paper'
-                  : 'border-gray-200 bg-white hover:border-forest/40',
+                  : 'border-gray-200 bg-paper hover:border-forest/40',
               )}
             >
               <span className="block text-sm font-bold">{p.label}</span>

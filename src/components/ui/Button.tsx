@@ -15,9 +15,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const base = 'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none text-center leading-tight';
 
     const variants = {
-      primary: 'bg-green-600 hover:bg-green-700 active:bg-green-800 text-white focus:ring-green-500 shadow-sm hover:shadow',
-      secondary: 'bg-green-50 hover:bg-green-100 active:bg-green-200 text-green-700 focus:ring-green-400',
-      outline: 'border-2 border-green-600 text-green-600 hover:bg-green-50 active:bg-green-100 focus:ring-green-500',
+      // Deep forest, with the glow tinted to the surface rather than a generic grey drop shadow —
+      // the one detail that reads "considered" on a phone, where the button is half the screen.
+      primary: 'bg-forest hover:bg-forest-700 active:bg-forest-600 text-paper font-bold focus:ring-forest-600 shadow-[0_10px_24px_-12px_rgba(11,43,31,0.9)] hover:shadow-[0_14px_30px_-12px_rgba(11,43,31,0.95)] disabled:shadow-none',
+      secondary: 'bg-lime/15 hover:bg-lime/30 active:bg-lime/40 text-forest ring-1 ring-inset ring-lime/40 focus:ring-lime',
+      outline: 'border-2 border-forest text-forest hover:bg-forest hover:text-paper active:bg-forest-700 focus:ring-forest-600',
       ghost: 'text-gray-600 hover:bg-gray-100 active:bg-gray-200 focus:ring-gray-400',
       danger: 'bg-red-600 hover:bg-red-700 active:bg-red-800 text-white focus:ring-red-500 shadow-sm',
       success: 'bg-emerald-600 hover:bg-emerald-700 text-white focus:ring-emerald-500 shadow-sm',

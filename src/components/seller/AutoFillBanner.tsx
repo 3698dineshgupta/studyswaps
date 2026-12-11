@@ -36,7 +36,7 @@ export default function AutoFillBanner({ state, filled, note, onUndo }: Props) {
 
   if (state === 'reading') {
     return (
-      <div className="flex items-center gap-3 rounded-2xl border border-green-200 bg-green-50/70 px-4 py-3 text-sm text-green-900" aria-live="polite">
+      <div className="flex items-center gap-3 rounded-2xl border border-forest-300/50 bg-lime/10 px-4 py-3 text-sm text-forest" aria-live="polite">
         <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
         <span className="font-medium">Reading your photo to fill these in…</span>
       </div>
@@ -56,16 +56,16 @@ export default function AutoFillBanner({ state, filled, note, onUndo }: Props) {
       initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: DURATION.normal, ease: EASE }}
-      className="rounded-2xl border border-green-200 bg-green-50/70 p-4 text-sm text-green-950"
+      className="rounded-2xl border border-forest-300/50 bg-lime/10 p-4 text-sm text-forest"
       aria-live="polite"
     >
       <div className="flex items-start gap-3">
-        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-green-700" />
+        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" />
         <div className="min-w-0 flex-1">
           <p className="font-semibold">
             {filled.length ? <>We filled in your {listFields(filled)} from your photo.</> : <>Your photo matched what you had already typed.</>}
           </p>
-          <p className="mt-0.5 text-xs leading-relaxed text-green-900/90">
+          <p className="mt-0.5 text-xs leading-relaxed text-forest/90">
             Read it over and change anything that is wrong — this is what buyers will see, and it is your listing, not ours.
             {note ? <> {note}</> : null}
           </p>
@@ -74,7 +74,7 @@ export default function AutoFillBanner({ state, filled, note, onUndo }: Props) {
           <button
             type="button"
             onClick={onUndo}
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-green-800 ring-1 ring-green-300 transition-colors hover:bg-green-100"
+            className="flex shrink-0 items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 text-xs font-bold text-forest ring-1 ring-forest-300 transition-colors hover:bg-lime/25"
           >
             <RotateCcw className="h-3 w-3" /> Undo
           </button>
@@ -87,7 +87,7 @@ export default function AutoFillBanner({ state, filled, note, onUndo }: Props) {
 /** Shown on the photo step so a seller knows the upload is about to do some of their typing. */
 export function AutoFillPromise() {
   return (
-    <p className="flex items-start gap-2 rounded-2xl border border-green-200 bg-green-50/60 px-4 py-3 text-xs leading-relaxed text-green-900">
+    <p className="flex items-start gap-2 rounded-2xl border border-forest-300/50 bg-lime/10 px-4 py-3 text-xs leading-relaxed text-forest">
       <Wand2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
       <span>
         Once your first photo is up we read it and fill in the title, description, category, condition and weight for you.

@@ -25,7 +25,7 @@ export default function EmptyState({ illustration, title, text, action, classNam
       transition={{ duration: DURATION.slow, ease: EASE }}
     >
       <div className="relative mb-6 flex h-36 w-36 items-center justify-center">
-        <div className="absolute inset-0 rounded-full bg-gradient-to-b from-green-100/80 to-transparent" />
+        <div className="absolute inset-0 rounded-full bg-gradient-to-b from-lime/25 to-transparent" />
         <div className="absolute inset-4 rounded-full bg-white/70 shadow-soft" />
         <motion.div
           className="relative h-24 w-24 drop-shadow-[0_10px_14px_rgba(20,23,28,0.18)]"

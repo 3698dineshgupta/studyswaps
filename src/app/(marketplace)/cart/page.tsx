@@ -23,7 +23,7 @@ type CartItem = any;
 function QuantityStepper({ quantity }: { quantity: number }) {
   const max = 1;
   return (
-    <div className="inline-flex items-center rounded-full border border-gray-200 bg-white text-sm" title="One-of-a-kind item — only one available">
+    <div className="inline-flex items-center rounded-full border border-gray-200 bg-paper text-sm" title="One-of-a-kind item — only one available">
       <button disabled aria-label="Decrease quantity" className="flex h-8 w-8 items-center justify-center rounded-full text-gray-300"><Minus className="h-3.5 w-3.5" /></button>
       <span className="w-6 text-center font-semibold tabular-nums" aria-live="polite">{quantity}</span>
       <button disabled={quantity >= max} aria-label="Increase quantity" className="flex h-8 w-8 items-center justify-center rounded-full text-gray-300"><Plus className="h-3.5 w-3.5" /></button>
@@ -92,9 +92,9 @@ export default function CartPage() {
               </div>
             )}
             {freeDelivery && sellerCount === 1 && (
-              <div className="rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-900">
+              <div className="rounded-2xl border border-forest-300/50 bg-lime/10 p-4 text-sm text-forest">
                 <p className="font-display font-bold">Free delivery on this order</p>
-                <p className="mt-1 text-green-800">
+                <p className="mt-1 text-forest">
                   This seller is covering the courier. You pay the item price and the platform fee, nothing for
                   delivery.
                 </p>
@@ -115,7 +115,7 @@ export default function CartPage() {
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <Link href={`/product/${p.id}`} className="line-clamp-2 font-display font-semibold leading-snug text-ink transition-colors hover:text-green-700">{p.title}</Link>
+                          <Link href={`/product/${p.id}`} className="line-clamp-2 font-display font-semibold leading-snug text-ink transition-colors hover:text-forest">{p.title}</Link>
                           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                             <SellerBadge name={p.seller?.full_name} verified={p.seller?.verification_status === 'VERIFIED'} />
                             <LocationBadge location={p.location} />
@@ -152,7 +152,7 @@ export default function CartPage() {
                 <div className="flex justify-between"><dt className="text-ink-muted">Subtotal</dt><dd className="font-semibold"><AnimatedNumber value={total} format={formatPrice} /></dd></div>
                 <div className="flex justify-between"><dt className="text-ink-muted">Delivery</dt><dd className="text-right font-medium text-ink-soft">at checkout<span className="block text-[11px] font-normal text-ink-muted">our courier’s rate for your area</span></dd></div>
                 <div className="flex justify-between"><dt className="text-ink-muted">Platform fee</dt><dd className="font-medium text-ink-soft">{formatPrice(PLATFORM_FEE)}</dd></div>
-                <div className="flex justify-between"><dt className="text-ink-muted">Discount</dt><dd className={savings > 0 ? 'font-semibold text-green-700' : 'text-ink-muted'}>{savings > 0 ? `You save ${formatPrice(savings)}` : '—'}</dd></div>
+                <div className="flex justify-between"><dt className="text-ink-muted">Discount</dt><dd className={savings > 0 ? 'font-semibold text-forest-600' : 'text-ink-muted'}>{savings > 0 ? `You save ${formatPrice(savings)}` : '—'}</dd></div>
                 <div className="flex items-baseline justify-between border-t border-gray-100 pt-4">
                   <dt className="font-semibold text-ink">Total</dt>
                   <dd className="font-display text-2xl font-extrabold text-ink"><AnimatedNumber value={total + PLATFORM_FEE} format={formatPrice} /></dd>
@@ -168,9 +168,9 @@ export default function CartPage() {
               <Link href="/browse" className="mt-3 block text-center text-sm font-medium text-ink-muted transition-colors hover:text-ink">Continue shopping</Link>
 
               <ul className="mt-5 space-y-2.5 border-t border-gray-100 pt-5 text-xs text-ink-muted">
-                <li className="flex items-center gap-2"><Lock className="h-3.5 w-3.5 text-green-600" /> Secure eSewa payment</li>
-                <li className="flex items-center gap-2"><Store className="h-3.5 w-3.5 text-green-600" /> Pickup hubs inside your city</li>
-                <li className="flex items-center gap-2"><BadgeCheck className="h-3.5 w-3.5 text-green-600" /> Verified student sellers</li>
+                <li className="flex items-center gap-2"><Lock className="h-3.5 w-3.5 text-forest-600" /> Secure eSewa payment</li>
+                <li className="flex items-center gap-2"><Store className="h-3.5 w-3.5 text-forest-600" /> Pickup hubs inside your city</li>
+                <li className="flex items-center gap-2"><BadgeCheck className="h-3.5 w-3.5 text-forest-600" /> Verified student sellers</li>
               </ul>
             </div>
           </aside>

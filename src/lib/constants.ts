@@ -27,10 +27,10 @@ export const ESEWA_VERIFY_URLS = {
 }
 
 export const PRODUCT_CONDITIONS = [
-  { value: 'NEW', label: 'New', color: 'bg-blue-100 text-blue-800' },
-  { value: 'LIKE_NEW', label: 'Like New', color: 'bg-green-100 text-green-800' },
-  { value: 'GOOD', label: 'Good', color: 'bg-emerald-100 text-emerald-800' },
-  { value: 'FAIR', label: 'Fair', color: 'bg-yellow-100 text-yellow-800' },
+  { value: 'NEW', label: 'New', color: 'bg-forest text-lime' },
+  { value: 'LIKE_NEW', label: 'Like New', color: 'bg-lime/30 text-lime-dark' },
+  { value: 'GOOD', label: 'Good', color: 'bg-forest/10 text-forest' },
+  { value: 'FAIR', label: 'Fair', color: 'bg-amber-100 text-amber-800' },
   { value: 'POOR', label: 'Poor', color: 'bg-red-100 text-red-800' },
 ] as const
 

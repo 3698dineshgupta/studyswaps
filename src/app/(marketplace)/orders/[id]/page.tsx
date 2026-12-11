@@ -22,7 +22,7 @@ import { cn, formatDate, formatPrice, getSupabaseImageUrl, isCloudinaryUrl } fro
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 const STATUS_STYLE: Record<string, string> = {
-  COMPLETED: 'bg-green-100 text-green-800', BUYER_CONFIRMED: 'bg-green-100 text-green-800', DELIVERED: 'bg-green-100 text-green-800',
+  COMPLETED: 'bg-lime/25 text-forest', BUYER_CONFIRMED: 'bg-lime/25 text-forest', DELIVERED: 'bg-lime/25 text-forest',
   CANCELLED: 'bg-red-100 text-red-700', REFUNDED: 'bg-red-100 text-red-700', RETURNED: 'bg-red-100 text-red-700', DISPUTED: 'bg-red-100 text-red-700',
   CREATED: 'bg-gray-100 text-gray-700', PAYMENT_PENDING: 'bg-amber-100 text-amber-800',
 };
@@ -96,7 +96,7 @@ export default function OrderDetailPage() {
 
       {/* Payment banners */}
       {paymentResult === 'success' && (
-        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="mb-5 flex items-center gap-3 rounded-2xl border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-800">
+        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="mb-5 flex items-center gap-3 rounded-2xl border border-forest-300/50 bg-lime/10 p-4 text-sm font-medium text-forest">
           <CheckCircle2 className="h-5 w-5 shrink-0" /> Payment received via eSewa. The seller has been notified.
         </motion.div>
       )}
@@ -108,8 +108,8 @@ export default function OrderDetailPage() {
 
       {/* Order hero */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-3xl border border-gray-200/70 bg-white p-5 shadow-soft sm:p-7">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-green-100/70 blur-3xl" />
+        <section className="relative overflow-hidden rounded-3xl border border-gray-200/70 bg-paper p-5 shadow-soft sm:p-7">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-lime/25 blur-3xl" />
           <div className="relative flex flex-wrap items-start justify-between gap-5">
             <div className="flex min-w-0 items-center gap-4">
               <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-gray-100 sm:h-24 sm:w-24">
@@ -125,12 +125,12 @@ export default function OrderDetailPage() {
                 <h1 className="mt-1 line-clamp-2 font-display text-xl font-extrabold leading-tight tracking-tight text-ink sm:text-2xl">
                   {first?.product?.title}{more > 0 && <span className="text-ink-muted"> +{more} more</span>}
                 </h1>
-                <p className="mt-1 font-display text-2xl font-extrabold text-green-700">{formatPrice(order.total_amount)}</p>
+                <p className="mt-1 font-display text-2xl font-extrabold text-forest-600">{formatPrice(order.total_amount)}</p>
               </div>
             </div>
 
             <div className="flex flex-col items-start gap-2 sm:items-end">
-              <span className={cn('inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold', STATUS_STYLE[order.status] ?? 'bg-green-100 text-green-800')}>
+              <span className={cn('inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold', STATUS_STYLE[order.status] ?? 'bg-lime/25 text-forest')}>
                 {active && (
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-current opacity-60" />
@@ -172,7 +172,7 @@ export default function OrderDetailPage() {
         <div className="space-y-5 lg:col-span-2">
           {/* Product(s) */}
           <RevealItem>
-            <section className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-soft sm:p-6">
+            <section className="rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft sm:p-6">
               <h2 className="mb-4 font-display text-lg font-bold text-ink">Your {items.length > 1 ? 'items' : 'item'}</h2>
               <ul className="divide-y divide-gray-100">
                 {items.map((it) => {
@@ -186,7 +186,7 @@ export default function OrderDetailPage() {
                         {src && <Image src={src} alt={p.title} fill sizes="96px" unoptimized={isCloudinaryUrl(src)} className="object-cover transition-transform duration-500 hover:scale-105" />}
                       </Link>
                       <div className="flex min-w-0 flex-1 flex-col">
-                        <Link href={`/product/${p.id}`} className="line-clamp-2 font-display font-semibold leading-snug text-ink hover:text-green-700">{p.title}</Link>
+                        <Link href={`/product/${p.id}`} className="line-clamp-2 font-display font-semibold leading-snug text-ink hover:text-forest">{p.title}</Link>
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
                           {cond && <span className="rounded-full bg-gray-100 px-2 py-0.5 font-medium text-ink-soft">{cond.label}</span>}
                           <span>Qty {it.quantity}</span>
@@ -194,7 +194,7 @@ export default function OrderDetailPage() {
                         </div>
                         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
                           <span className="font-display text-lg font-bold text-ink">{formatPrice(it.unit_price * it.quantity)}</span>
-                          <Link href={`/product/${p.id}`} className="text-sm font-semibold text-green-700 hover:text-green-800">View product →</Link>
+                          <Link href={`/product/${p.id}`} className="text-sm font-semibold text-forest-600 hover:text-forest">View product →</Link>
                         </div>
                       </div>
                     </li>
@@ -206,20 +206,20 @@ export default function OrderDetailPage() {
 
           {/* Delivery */}
           <RevealItem>
-            <section className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-soft sm:p-6">
+            <section className="rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft sm:p-6">
               <h2 className="mb-1 flex items-center gap-2 font-display text-lg font-bold text-ink">
-                {isHome ? <Truck className="h-5 w-5 text-green-600" /> : <Store className="h-5 w-5 text-green-600" />} {isHome ? 'Home delivery' : 'Pickup point'}
+                {isHome ? <Truck className="h-5 w-5 text-forest-600" /> : <Store className="h-5 w-5 text-forest-600" />} {isHome ? 'Home delivery' : 'Pickup point'}
               </h2>
               <dl className="divide-y divide-gray-100">
                 <InfoRow label={isHome ? 'Deliver to' : 'Pick up at'}>
-                  <span className="inline-flex items-start gap-1.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green-600" /> {order.meeting_location || '—'}</span>
+                  <span className="inline-flex items-start gap-1.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" /> {order.meeting_location || '—'}</span>
                 </InfoRow>
                 {!isHome && order.delivery_address?.hours && <InfoRow label="Open hours">{order.delivery_address.hours}</InfoRow>}
                 {isHome && order.delivery_address?.landmark && <InfoRow label="Landmark">{order.delivery_address.landmark}</InfoRow>}
                 {isHome && order.delivery_address?.distance_km != null && <InfoRow label="Distance">{order.delivery_address.distance_km} km from the seller</InfoRow>}
                 <InfoRow label="Delivery fee">{formatPrice(order.delivery_fee)}</InfoRow>
               </dl>
-              <p className="mt-3 rounded-xl bg-green-50 p-3 text-xs leading-relaxed text-green-800">StudySwaps collects the item from the seller and brings it to you — you two never need to meet.</p>
+              <p className="mt-3 rounded-xl bg-lime/10 p-3 text-xs leading-relaxed text-forest">StudySwaps collects the item from the seller and brings it to you — you two never need to meet.</p>
             </section>
           </RevealItem>
         </div>
@@ -227,7 +227,7 @@ export default function OrderDetailPage() {
         <div className="space-y-5">
           {/* Payment */}
           <RevealItem>
-            <section className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-soft">
+            <section className="rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft">
               <h2 className="mb-2 font-display text-lg font-bold text-ink">Payment</h2>
               <dl className="divide-y divide-gray-100">
                 <InfoRow label="Items">{formatPrice(subtotal)}</InfoRow>
@@ -240,7 +240,7 @@ export default function OrderDetailPage() {
               </dl>
               <div className="mt-1 flex items-center justify-between rounded-xl bg-gray-50 px-3 py-2.5 text-xs">
                 <span className="text-ink-muted">eSewa</span>
-                <span className={cn('rounded-full px-2 py-0.5 font-semibold', order.payment_status === 'CONFIRMED' ? 'bg-green-100 text-green-700' : order.payment_status === 'FAILED' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800')}>
+                <span className={cn('rounded-full px-2 py-0.5 font-semibold', order.payment_status === 'CONFIRMED' ? 'bg-lime/25 text-forest-600' : order.payment_status === 'FAILED' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800')}>
                   {order.payment_status ? order.payment_status.charAt(0) + order.payment_status.slice(1).toLowerCase() : 'Pending'}
                 </span>
               </div>
@@ -249,7 +249,7 @@ export default function OrderDetailPage() {
 
           {/* Seller */}
           <RevealItem>
-            <section className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-soft">
+            <section className="rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft">
               <h2 className="mb-3 font-display text-lg font-bold text-ink">Seller</h2>
               <SellerBadge name={order.seller?.full_name} photo={order.seller?.profile_photo} verified={order.seller?.verification_status === 'VERIFIED'} rating={order.seller?.seller_rating} reviews={order.seller?.seller_review_count} size="md" />
               <LocationBadge location={order.seller?.location} className="mt-2" />
@@ -261,10 +261,10 @@ export default function OrderDetailPage() {
 
           {/* Support */}
           <RevealItem>
-            <section className="rounded-2xl border border-gray-200/70 bg-white p-5 shadow-soft">
-              <h2 className="mb-1 flex items-center gap-2 font-display text-lg font-bold text-ink"><LifeBuoy className="h-5 w-5 text-green-600" /> Need help?</h2>
+            <section className="rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft">
+              <h2 className="mb-1 flex items-center gap-2 font-display text-lg font-bold text-ink"><LifeBuoy className="h-5 w-5 text-forest-600" /> Need help?</h2>
               <p className="text-sm text-ink-muted">Quote your order number if you contact us or the seller.</p>
-              <button onClick={copyNumber} className="mt-3 flex w-full items-center justify-between rounded-xl border border-dashed border-gray-300 bg-gray-50 px-3 py-2.5 font-mono text-sm font-semibold text-ink transition-colors hover:border-green-400 hover:bg-green-50">
+              <button onClick={copyNumber} className="mt-3 flex w-full items-center justify-between rounded-xl border border-dashed border-gray-300 bg-gray-50 px-3 py-2.5 font-mono text-sm font-semibold text-ink transition-colors hover:border-forest-300 hover:bg-lime/10">
                 #{order.order_number} <Copy className="h-4 w-4 text-ink-muted" />
               </button>
             </section>

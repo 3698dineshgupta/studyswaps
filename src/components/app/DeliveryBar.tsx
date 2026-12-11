@@ -64,7 +64,7 @@ export default function DeliveryBar({
             dead-looking box that does nothing until you type is worse than an obvious doorway. */}
         <Link
           href="/browse"
-          className="mt-3 flex items-center gap-2.5 rounded-xl bg-paper px-3.5 py-3 text-sage shadow-sm transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
+          className="mt-3 flex items-center gap-2.5 rounded-xl bg-paper px-3.5 py-3 text-sage shadow-sm transition-colors hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime"
         >
           <Search className="h-4 w-4 shrink-0" />
           <span className="truncate text-sm">Search books, electronics, hostel items…</span>

@@ -73,14 +73,14 @@ export function FloatingCartSummary() {
                 )
               })}
               {extra > 0 && (
-                <span className="relative -ml-3 flex h-8 min-w-8 sm:h-10 sm:min-w-10 items-center justify-center rounded-xl bg-green-50 px-1.5 text-xs font-bold text-green-700 ring-2 ring-white">+{extra}</span>
+                <span className="relative -ml-3 flex h-8 min-w-8 sm:h-10 sm:min-w-10 items-center justify-center rounded-xl bg-lime/10 px-1.5 text-xs font-bold text-forest-600 ring-2 ring-white">+{extra}</span>
               )}
             </div>
 
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold text-ink">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.span key={fresh ? 'added' : 'count'} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }} className={fresh ? 'flex items-center gap-1 text-green-700' : ''}>
+                  <motion.span key={fresh ? 'added' : 'count'} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }} className={fresh ? 'flex items-center gap-1 text-forest-600' : ''}>
                     {fresh ? <><Check className="h-3.5 w-3.5" strokeWidth={3} /> Added to cart</> : <>{units} {units === 1 ? 'item' : 'items'}<span className="hidden font-normal text-ink-muted sm:inline"> in cart</span></>}
                   </motion.span>
                 </AnimatePresence>
@@ -89,12 +89,12 @@ export function FloatingCartSummary() {
             </div>
 
             <motion.div whileTap={{ scale: 0.96 }} transition={SPRING.snappy}>
-              <Link href="/cart" onClick={closePopup} className="group flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-green-600 px-3.5 text-sm sm:px-4 font-bold text-white shadow-[0_8px_20px_-8px_rgba(22,163,74,0.8)] transition-colors hover:bg-green-700">
+              <Link href="/cart" onClick={closePopup} className="group flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-forest px-3.5 text-sm sm:px-4 font-bold text-white shadow-[0_8px_20px_-8px_rgba(11,43,31,0.8)] transition-colors hover:bg-forest-700">
                 View Cart <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </motion.div>
 
-            <button type="button" onClick={closePopup} aria-label="Close cart summary" className="absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 shadow-soft transition-colors hover:text-ink">
+            <button type="button" onClick={closePopup} aria-label="Close cart summary" className="absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-gray-200 bg-paper text-gray-500 shadow-soft transition-colors hover:text-ink">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>

@@ -39,7 +39,7 @@ function Modal({ isOpen, onClose, title, children, size = 'md', closeOnOverlay =
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={closeOnOverlay ? onClose : undefined}
       />
-      <div className={cn('relative bg-white rounded-2xl shadow-2xl w-full', sizes[size], 'max-h-[90vh] overflow-y-auto')}>
+      <div className={cn('relative bg-paper rounded-2xl shadow-2xl w-full', sizes[size], 'max-h-[90vh] overflow-y-auto')}>
         {title && (
           <div className="flex items-center justify-between p-5 border-b border-gray-100">
             <h2 className="text-lg font-semibold text-gray-900">{title}</h2>

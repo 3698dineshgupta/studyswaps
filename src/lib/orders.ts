@@ -15,7 +15,7 @@ export const ORDER_SELECT = `
     products(id, title, location, original_price, product_images(storage_path, is_primary))
   ),
   payments(id, status, method, amount, created_at),
-  deliveries(id, current_status, ncm_order_id, ncm_status, ncm_last_event_at, delivery_events(id, status, description, created_at, actor_type))
+  deliveries(id, current_status, ncm_order_id, ncm_status, ncm_last_event_at, ncm_from_branch, ncm_to_branch, delivery_events(id, status, description, created_at, actor_type))
 `
 
 /** Same as ORDER_SELECT, but joins the buyer as required so a query can filter on `buyer.auth_user_id` in ONE round trip. */
@@ -30,7 +30,7 @@ export const ORDER_SELECT_MINE = ORDER_SELECT.replace('buyer:profiles!orders_buy
  * approach as the `42703` fallback in lib/notify.ts. Both of these can go once 016 is applied
  * everywhere; `withoutCourierColumns` is the only thing to delete.
  */
-const COURIER_COLUMNS = ', ncm_order_id, ncm_status, ncm_last_event_at'
+const COURIER_COLUMNS = ', ncm_order_id, ncm_status, ncm_last_event_at, ncm_from_branch, ncm_to_branch'
 export const withoutCourierColumns = (select: string) => select.replace(COURIER_COLUMNS, '')
 
 /** PostgREST's "undefined column" error — the migration has not run on this database. */

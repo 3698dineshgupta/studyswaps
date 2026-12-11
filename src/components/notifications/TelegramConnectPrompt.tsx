@@ -92,7 +92,7 @@ export default function TelegramConnectPrompt() {
     <Modal isOpen={open} onClose={() => dismiss(false)} title={connected ? 'Connected!' : 'Get instant notifications'} size="sm">
       {connected ? (
         <div className="space-y-4 py-2 text-center">
-          <CheckCircle2 className="mx-auto h-10 w-10 text-green-600" />
+          <CheckCircle2 className="mx-auto h-10 w-10 text-forest-600" />
           <p className="text-sm text-ink-soft">You&apos;ll get a Telegram message the moment something needs your attention.</p>
           <Button onClick={() => setOpen(false)} fullWidth>Done</Button>
         </div>
@@ -103,7 +103,7 @@ export default function TelegramConnectPrompt() {
           {linkInfo ? (
             <div className="space-y-2 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm">
               <p className="text-ink-soft">Opened Telegram for you. If it didn&apos;t open, tap below and send <span className="font-mono font-semibold text-ink">/start</span>:</p>
-              <a href={linkInfo.deepLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 break-all font-semibold text-green-700 hover:underline">
+              <a href={linkInfo.deepLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 break-all font-semibold text-forest-600 hover:underline">
                 Open Telegram <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               </a>
               <p className="text-xs text-ink-muted">Code expires in {linkInfo.expiresInMinutes} minutes. This closes automatically once you&apos;ve connected.</p>

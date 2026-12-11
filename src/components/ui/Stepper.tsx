@@ -20,16 +20,16 @@ export default function Stepper({ steps, current, className }: { steps: string[]
                 transition={SPRING.bouncy}
                 className={cn(
                   'relative flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ring-4 transition-colors duration-300',
-                  done ? 'bg-green-600 text-white ring-green-100' : active ? 'border-2 border-green-600 bg-white text-green-700 ring-green-200' : 'bg-gray-100 text-gray-400 ring-transparent'
+                  done ? 'bg-forest text-white ring-lime/30' : active ? 'border-2 border-forest bg-paper text-forest-600 ring-forest-300/50' : 'bg-gray-100 text-gray-400 ring-transparent'
                 )}
               >
                 {done ? <Check className="h-4 w-4" strokeWidth={3} /> : i + 1}
               </motion.span>
-              <span className={cn('hidden text-xs font-semibold sm:block', active ? 'text-ink' : done ? 'text-green-700' : 'text-ink-muted')}>{label}</span>
+              <span className={cn('hidden text-xs font-semibold sm:block', active ? 'text-ink' : done ? 'text-forest-600' : 'text-ink-muted')}>{label}</span>
             </div>
             {i < steps.length - 1 && (
               <div className="relative mx-2 h-0.5 flex-1 overflow-hidden rounded-full bg-gray-200 sm:mb-5">
-                <motion.div className="absolute inset-y-0 left-0 bg-green-500" initial={false} animate={{ width: done ? '100%' : '0%' }} transition={{ duration: 0.5, ease: EASE }} />
+                <motion.div className="absolute inset-y-0 left-0 bg-lime/100" initial={false} animate={{ width: done ? '100%' : '0%' }} transition={{ duration: 0.5, ease: EASE }} />
               </div>
             )}
           </li>

@@ -186,15 +186,15 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
       {/* Once an area is chosen it is shown as a confirmed choice rather than editable text, so it
           cannot be half-edited into something that no longer matches what was selected. */}
       {value ? (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50/70 px-4 py-3">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-forest-300/50 bg-lime/10 px-4 py-3">
           <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-ink">
-            <Check className="h-4 w-4 shrink-0 text-green-600" />
+            <Check className="h-4 w-4 shrink-0 text-forest-600" />
             <span className="truncate">{value.searchTitle}</span>
           </span>
           <button
             type="button"
             onClick={clear}
-            className="shrink-0 rounded-lg p-1 text-ink-muted transition-colors hover:bg-white hover:text-ink"
+            className="shrink-0 rounded-lg p-1 text-ink-muted transition-colors hover:bg-paper hover:text-ink"
             aria-label="Change delivery area"
           >
             <X className="h-4 w-4" />
@@ -211,8 +211,8 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
             aria-autocomplete="list"
             autoComplete="off"
             className={cn(
-              'w-full rounded-xl border bg-white py-3 pl-10 pr-10 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:ring-4 focus:ring-green-500/10',
-              error ? 'border-red-300 focus:border-red-400' : 'border-gray-200 focus:border-green-500',
+              'w-full rounded-xl border bg-paper py-3 pl-10 pr-10 text-sm outline-none transition-shadow placeholder:text-gray-400 focus:ring-4 focus:ring-forest-600/10',
+              error ? 'border-red-300 focus:border-red-400' : 'border-gray-200 focus:border-forest-600',
             )}
             placeholder="Start typing your area, e.g. Baneshwor"
             value={query}
@@ -236,7 +236,7 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
             animate="show"
             exit="hidden"
             role="listbox"
-            className="absolute z-30 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border border-gray-200 bg-white py-1 shadow-lg"
+            className="absolute z-30 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border border-gray-200 bg-paper py-1 shadow-lg"
           >
             {failed ? (
               <li className="px-4 py-3 text-sm text-red-600">{failed}</li>
@@ -255,10 +255,10 @@ export default function AreaPicker({ value, onChange, label = 'Delivery area', h
                       onClick={() => pick(a)}
                       className={cn(
                         'flex w-full items-start gap-2.5 px-4 py-2.5 text-left text-sm transition-colors',
-                        i === active ? 'bg-green-50 text-ink' : 'text-ink-soft hover:bg-gray-50',
+                        i === active ? 'bg-lime/10 text-ink' : 'text-ink-soft hover:bg-gray-50',
                       )}
                     >
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" />
                       <span className="min-w-0">
                         <span className="block truncate font-medium text-ink">{primary}</span>
                         {secondary && <span className="block truncate text-xs text-ink-muted">{secondary}</span>}

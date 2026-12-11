@@ -22,7 +22,7 @@ type OfferRow = any;
 const STATUS_TONE: Record<string, string> = {
   PENDING: 'bg-amber-100 text-amber-800',
   COUNTERED: 'bg-sky-100 text-sky-800',
-  ACCEPTED: 'bg-green-100 text-green-800',
+  ACCEPTED: 'bg-lime/25 text-forest',
   REJECTED: 'bg-red-100 text-red-700',
   EXPIRED: 'bg-gray-100 text-gray-500',
   WITHDRAWN: 'bg-gray-100 text-gray-500',
@@ -89,7 +89,7 @@ function OfferCard({ offer, tab, busy, onRespond, onAddToCart }: {
         <Thumb product={product} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-2">
-            <Link href={`/product/${product.id}`} className="line-clamp-2 min-w-0 font-display font-semibold leading-snug text-ink hover:text-green-700">{product.title ?? 'Listing'}</Link>
+            <Link href={`/product/${product.id}`} className="line-clamp-2 min-w-0 font-display font-semibold leading-snug text-ink hover:text-forest">{product.title ?? 'Listing'}</Link>
             <span className={cn('shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold', STATUS_TONE[offer.status] ?? 'bg-gray-100 text-gray-600')}>{STATUS_LABEL[offer.status] ?? offer.status}</span>
           </div>
           <p className="mt-0.5 truncate text-xs text-ink-muted">{tab === 'sent' ? 'Seller' : 'Buyer'}: {otherParty?.full_name ?? 'Unknown'}</p>
@@ -118,7 +118,7 @@ function OfferCard({ offer, tab, busy, onRespond, onAddToCart }: {
           )}
           {showReject && (
             <div className="space-y-2">
-              <textarea value={reason} onChange={(e) => setReason(e.target.value.slice(0, 300))} rows={2} placeholder="Reason (optional)" className="w-full rounded-xl border border-gray-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+              <textarea value={reason} onChange={(e) => setReason(e.target.value.slice(0, 300))} rows={2} placeholder="Reason (optional)" className="w-full rounded-xl border border-gray-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600" />
               <div className="flex gap-2">
                 <Button size="sm" variant="outline" onClick={() => setShowReject(false)} className="flex-1">Cancel</Button>
                 <Button size="sm" variant="danger" onClick={doReject} loading={busy} className="flex-1">Confirm reject</Button>
@@ -130,9 +130,9 @@ function OfferCard({ offer, tab, busy, onRespond, onAddToCart }: {
               <input
                 type="number" inputMode="decimal" value={counterAmount} onChange={(e) => setCounterAmount(e.target.value)}
                 placeholder={`Counter amount (asking ${formatPrice(Number(product.price ?? 0))})`}
-                className="w-full min-w-0 rounded-xl border border-gray-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                className="w-full min-w-0 rounded-xl border border-gray-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600"
               />
-              <textarea value={counterMessage} onChange={(e) => setCounterMessage(e.target.value.slice(0, 300))} rows={2} placeholder="Message (optional)" className="w-full rounded-xl border border-gray-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500" />
+              <textarea value={counterMessage} onChange={(e) => setCounterMessage(e.target.value.slice(0, 300))} rows={2} placeholder="Message (optional)" className="w-full rounded-xl border border-gray-200 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-600" />
               <div className="flex gap-2">
                 <Button size="sm" variant="outline" onClick={() => setShowCounter(false)} className="flex-1">Cancel</Button>
                 <Button size="sm" onClick={doCounter} loading={busy} className="flex-1">Send counter</Button>
@@ -238,7 +238,7 @@ export default function OffersPage() {
   return (
     <div className="page-container max-w-3xl py-8 sm:py-10">
       <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-green-700"><Handshake className="h-6 w-6" /></span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lime/25 text-forest-600"><Handshake className="h-6 w-6" /></span>
         <div>
           <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Offers</h1>
           <p className="text-sm text-ink-muted">Negotiate prices with buyers and sellers.</p>
@@ -248,7 +248,7 @@ export default function OffersPage() {
       <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ id: 'sent', label: 'Sent' }, { id: 'received', label: 'Received' }]} />
 
       {showTelegramNudge && (
-        <p className="mt-4 rounded-xl bg-green-50 px-3.5 py-2.5 text-xs text-green-800">
+        <p className="mt-4 rounded-xl bg-lime/10 px-3.5 py-2.5 text-xs text-forest">
           Get these instantly — <Link href="/profile?tab=notifications" className="font-semibold underline-offset-2 hover:underline">connect Telegram</Link>
         </p>
       )}

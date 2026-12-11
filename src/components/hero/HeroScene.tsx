@@ -71,7 +71,7 @@ export default function HeroScene({ studentImage, className = '' }: HeroScenePro
           {[0.3, 0.46, 0.64].map((r, i) => (
             <motion.div
               key={r}
-              className="absolute left-1/2 top-1/2 rounded-full border border-green-300/40 bg-gradient-to-b from-green-100/40 to-transparent"
+              className="absolute left-1/2 top-1/2 rounded-full border border-forest-300/40 bg-gradient-to-b from-lime/25 to-transparent"
               style={{ width: `min(${r * 100}vw, ${r * 1100}px)`, height: `min(${r * 100}vw, ${r * 1100}px)`, x: '-50%', y: '-50%' }}
               animate={reduced || !active ? undefined : { scale: [1, 1.035, 1], opacity: [0.9, 0.55, 0.9] }}
               transition={reduced || !active ? undefined : { duration: 7 + i * 1.6, repeat: Infinity, ease: 'easeInOut', delay: i * 0.9 }}

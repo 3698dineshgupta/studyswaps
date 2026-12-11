@@ -44,7 +44,7 @@ export default function NavigationProgress() {
         <motion.div
           key="nav-progress"
           aria-hidden
-          className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] origin-left bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.7)]"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] origin-left bg-lime/100 shadow-[0_0_10px_rgba(34,197,94,0.7)]"
           initial={{ scaleX: 0, opacity: 1 }}
           animate={state === 'done' ? { scaleX: 1, opacity: 0 } : { scaleX: 0.85 }}
           exit={{ opacity: 0 }}

@@ -60,7 +60,7 @@ export default function DashboardListingsPage() {
         {(['ACTIVE', 'DRAFT', 'SOLD'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)}
             className={`px-5 py-2 rounded-xl text-sm font-medium transition-colors ${
-              tab === t ? 'bg-white text-green-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              tab === t ? 'bg-paper text-forest-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
             }`}>{t}</button>
         ))}
       </div>
@@ -68,20 +68,20 @@ export default function DashboardListingsPage() {
       {isLoading ? (
         <div className="flex justify-center py-12"><Spinner /></div>
       ) : listings?.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-2xl border border-gray-100">
+        <div className="text-center py-16 bg-paper rounded-2xl border border-gray-100">
           <Package className="w-12 h-12 text-gray-300 mx-auto mb-3" />
           <p className="text-gray-500">No {tab.toLowerCase()} listings</p>
         </div>
       ) : (
         <div className="space-y-3">
           {listings?.map((l: { id: string; title: string; price: number; status: string; views_count: number; created_at: string }) => (
-            <div key={l.id} className="bg-white rounded-2xl border border-gray-100 p-4 flex items-center gap-4">
+            <div key={l.id} className="bg-paper rounded-2xl border border-gray-100 p-4 flex items-center gap-4">
               <div className="w-16 h-16 bg-gray-100 rounded-xl flex-shrink-0 flex items-center justify-center text-2xl">📦</div>
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-gray-900 truncate">{l.title}</p>
                 <p className="text-xs text-gray-500 mt-0.5">{formatRelativeTime(l.created_at)}</p>
                 <div className="flex items-center gap-2 mt-1.5">
-                  <span className="text-sm font-bold text-green-600">{formatPrice(l.price)}</span>
+                  <span className="text-sm font-bold text-forest-600">{formatPrice(l.price)}</span>
                   <span className="text-xs text-gray-400 flex items-center gap-1"><Eye className="w-3 h-3" />{l.views_count || 0}</span>
                 </div>
               </div>

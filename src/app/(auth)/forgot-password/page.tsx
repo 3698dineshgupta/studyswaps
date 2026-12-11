@@ -38,9 +38,9 @@ export default function ForgotPasswordPage() {
   if (sent) {
     return (
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-5">
-            <CheckCircle className="w-8 h-8 text-green-600" />
+        <div className="bg-paper rounded-2xl shadow-xl border border-gray-100 p-8 text-center">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-lime/25 rounded-full mb-5">
+            <CheckCircle className="w-8 h-8 text-forest-600" />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Check your email</h2>
           <p className="text-gray-500 mb-6">
@@ -56,7 +56,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="w-full max-w-md">
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+      <div className="bg-paper rounded-2xl shadow-xl border border-gray-100 p-8">
         <Link href="/login" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-700 mb-6">
           <ArrowLeft className="w-4 h-4" /> Back to Sign In
         </Link>

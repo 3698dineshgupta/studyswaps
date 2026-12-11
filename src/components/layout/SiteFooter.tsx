@@ -25,7 +25,7 @@ export default function SiteFooter() {
               <p className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-muted">{g.title}</p>
               <ul className="space-y-2">
                 {g.links.map(([label, href]) => (
-                  <li key={label}><Link href={href} className="text-sm text-ink-soft transition-colors hover:text-green-700">{label}</Link></li>
+                  <li key={label}><Link href={href} className="text-sm text-ink-soft transition-colors hover:text-forest">{label}</Link></li>
                 ))}
               </ul>
             </nav>

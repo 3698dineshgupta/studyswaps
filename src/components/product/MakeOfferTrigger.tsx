@@ -81,9 +81,9 @@ export default function MakeOfferTrigger({ productId, sellerId, price }: { produ
         disabled={sent}
         whileHover={sent ? undefined : { y: -1 }}
         whileTap={sent ? undefined : { scale: 0.96 }}
-        animate={sent ? undefined : { boxShadow: ['0 0 0 0 rgba(22,163,74,0.35)', '0 0 0 6px rgba(22,163,74,0)', '0 0 0 0 rgba(22,163,74,0)'] }}
+        animate={sent ? undefined : { boxShadow: ['0 0 0 0 rgba(11,43,31,0.35)', '0 0 0 6px rgba(11,43,31,0)', '0 0 0 0 rgba(11,43,31,0)'] }}
         transition={sent ? undefined : { boxShadow: { duration: 2.2, repeat: Infinity, repeatDelay: 1.2 } }}
-        className="inline-flex items-center gap-1.5 rounded-full bg-green-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_16px_-6px_rgba(22,163,74,0.7)] transition-colors hover:bg-green-700 disabled:cursor-default disabled:bg-green-100 disabled:text-green-700 disabled:shadow-none"
+        className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_6px_16px_-6px_rgba(11,43,31,0.7)] transition-colors hover:bg-forest-700 disabled:cursor-default disabled:bg-lime/25 disabled:text-forest-600 disabled:shadow-none"
       >
         <Tag className="h-3.5 w-3.5" /> {sent ? 'Offer sent ✓' : 'Make an offer'}
       </motion.button>
@@ -105,7 +105,7 @@ export default function MakeOfferTrigger({ productId, sellerId, price }: { produ
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder={`Between ${minAmount.toLocaleString()} and ${maxAmount.toLocaleString()}`}
-              className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="h-11 w-full rounded-xl border border-gray-200 bg-paper px-4 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forest-600"
             />
             <p className="text-xs text-gray-500">Between {formatPrice(minAmount)} and {formatPrice(maxAmount)} (10%–100% of the asking price).</p>
           </div>
@@ -119,7 +119,7 @@ export default function MakeOfferTrigger({ productId, sellerId, price }: { produ
               maxLength={300}
               rows={3}
               placeholder="Add a short note for the seller"
-              className="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full rounded-xl border border-gray-200 bg-paper p-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forest-600"
             />
             <p className="text-right text-[11px] text-gray-400">{message.length}/300</p>
           </div>

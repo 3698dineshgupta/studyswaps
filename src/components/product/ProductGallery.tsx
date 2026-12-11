@@ -113,7 +113,7 @@ const ProductGallery = forwardRef<GalleryHandle, ProductGalleryProps>(function P
             tabIndex={0} onKeyDown={onKeyDown} aria-label={`${title} photos. Use the arrow keys to browse, Enter to enlarge.`}
             onMouseMove={onMove}
             onClick={() => setFull(true)}
-            className="group relative aspect-[5/4] cursor-zoom-in overflow-hidden rounded-3xl border border-gray-200/70 bg-gray-100 shadow-soft outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
+            className="group relative aspect-[5/4] cursor-zoom-in overflow-hidden rounded-3xl border border-gray-200/70 bg-gray-100 shadow-soft outline-none focus-visible:ring-2 focus-visible:ring-forest-600 focus-visible:ring-offset-2"
             style={{ ['--zx' as any]: '50%', ['--zy' as any]: '50%' }}
           >
             <AnimatePresence initial={false} mode="popLayout">
@@ -136,7 +136,7 @@ const ProductGallery = forwardRef<GalleryHandle, ProductGalleryProps>(function P
             </AnimatePresence>
 
             {n > 1 && [{ d: -1, Icon: ChevronLeft, side: 'left-3', label: 'Previous photo' }, { d: 1, Icon: ChevronRight, side: 'right-3', label: 'Next photo' }].map(({ d, Icon, side, label }) => (
-              <motion.button key={label} type="button" whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); go(index + d) }} aria-label={label} className={cn('absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-lift backdrop-blur transition-opacity hover:bg-white [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100', side)}>
+              <motion.button key={label} type="button" whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); go(index + d) }} aria-label={label} className={cn('absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-lift backdrop-blur transition-opacity hover:bg-paper [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100', side)}>
                 <Icon className="h-5 w-5" />
               </motion.button>
             ))}
@@ -148,7 +148,7 @@ const ProductGallery = forwardRef<GalleryHandle, ProductGalleryProps>(function P
             <div className="flex gap-2.5 overflow-x-auto pb-1 no-scrollbar">
               {images.map((img, i) => (
                 <button key={img.storage_path + i} type="button" onClick={() => go(i)} aria-label={`Show photo ${i + 1}`} aria-current={i === index}
-                  className={cn('relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border-2 bg-gray-100 transition-all', i === index ? 'border-green-600 shadow-soft' : 'border-transparent opacity-65 hover:opacity-100')}>
+                  className={cn('relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl border-2 bg-gray-100 transition-all', i === index ? 'border-forest shadow-soft' : 'border-transparent opacity-65 hover:opacity-100')}>
                   <Image src={url(i, 200)} alt="" fill sizes="76px" unoptimized={isCloudinaryUrl(url(i, 200))} className="object-cover" />
                 </button>
               ))}
@@ -177,7 +177,7 @@ const ProductGallery = forwardRef<GalleryHandle, ProductGalleryProps>(function P
           {n > 1 && <Counter index={index} total={n} className="absolute bottom-3 right-3" />}
           {n > 1 && (
             <div className="pointer-events-none absolute inset-x-0 bottom-3.5 flex justify-center gap-1.5" aria-hidden>
-              {images.map((_, i) => <span key={i} className={cn('h-1.5 rounded-full bg-white transition-all duration-300', i === index ? 'w-5 opacity-100' : 'w-1.5 opacity-60')} />)}
+              {images.map((_, i) => <span key={i} className={cn('h-1.5 rounded-full bg-paper transition-all duration-300', i === index ? 'w-5 opacity-100' : 'w-1.5 opacity-60')} />)}
             </div>
           )}
         </div>

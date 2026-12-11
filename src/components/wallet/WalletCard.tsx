@@ -12,7 +12,7 @@ interface WalletCardProps {
 
 export default function WalletCard({ availableBalance, pendingBalance, totalEarnings, onWithdraw, loading }: WalletCardProps) {
   return (
-    <div className="bg-gradient-to-br from-green-600 to-green-700 rounded-2xl p-5 text-white shadow-lg">
+    <div className="bg-gradient-to-br from-forest to-forest-700 rounded-2xl p-5 text-white shadow-lg">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2.5">
           <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">

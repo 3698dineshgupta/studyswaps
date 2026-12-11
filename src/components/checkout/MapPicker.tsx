@@ -100,10 +100,10 @@ export default function MapPicker({ value, city, onPick }: MapPickerProps) {
     <div className="mt-3">
       <div className="relative isolate z-0 overflow-hidden rounded-2xl border border-gray-200 shadow-soft">
         <div ref={el} className="h-64 w-full bg-gray-100 sm:h-72" role="application" aria-label="Map — tap to place the pin, or drag it" />
-        <button type="button" onClick={locate} className="absolute right-3 top-3 z-[500] flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow-lift transition-transform active:scale-95">
-          <Crosshair className="h-3.5 w-3.5 text-green-600" /> Use my location
+        <button type="button" onClick={locate} className="absolute right-3 top-3 z-[500] flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 text-xs font-semibold text-ink shadow-lift transition-transform active:scale-95">
+          <Crosshair className="h-3.5 w-3.5 text-forest-600" /> Use my location
         </button>
-        {busy && <div className="absolute bottom-3 left-3 z-[500] flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-ink-soft shadow-lift"><Loader2 className="h-3.5 w-3.5 animate-spin text-green-600" /> Finding address…</div>}
+        {busy && <div className="absolute bottom-3 left-3 z-[500] flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft shadow-lift"><Loader2 className="h-3.5 w-3.5 animate-spin text-forest-600" /> Finding address…</div>}
       </div>
       <p className="mt-2 text-xs text-ink-muted">Tap the map or drag the pin to the exact spot.</p>
       {error && <p role="alert" className="mt-1 text-xs font-medium text-red-600">{error}</p>}

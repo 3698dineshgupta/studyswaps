@@ -57,8 +57,8 @@ export default function SellerVerificationGate({ status, defaults }: Props) {
             transition={reduced ? { duration: 0.15 } : SPRING.soft}
             className="relative flex max-h-[94svh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-canvas shadow-lift sm:rounded-3xl"
           >
-            <div className="flex items-center gap-3.5 border-b border-gray-200/70 bg-white px-5 py-4 sm:px-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-green-600 text-white shadow-[0_8px_20px_-8px_rgba(22,163,74,0.8)]"><ShieldCheck className="h-6 w-6" /></span>
+            <div className="flex items-center gap-3.5 border-b border-gray-200/70 bg-paper px-5 py-4 sm:px-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-forest text-white shadow-[0_8px_20px_-8px_rgba(11,43,31,0.8)]"><ShieldCheck className="h-6 w-6" /></span>
               <div className="min-w-0 flex-1">
                 <h1 id="gate-title" className="font-display text-lg font-extrabold leading-tight text-ink sm:text-xl">Verify your identity to start selling</h1>
                 <p className="text-xs text-ink-muted sm:text-sm">A one-time step for sellers. Buying never needs it.</p>

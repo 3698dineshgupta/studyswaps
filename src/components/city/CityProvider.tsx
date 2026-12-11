@@ -60,15 +60,15 @@ export function CityProvider({ initialCity, children }: { initialCity: CitySlug 
             <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 bg-ink/50 backdrop-blur-sm" />
               <motion.div role="dialog" aria-modal="true" aria-labelledby="city-title" initial={{ opacity: 0, y: 40, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} transition={SPRING.soft}
-                className="relative w-full max-w-md rounded-t-3xl bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-lift sm:rounded-3xl">
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-green-100 text-green-700"><MapPin className="h-6 w-6" /></span>
+                className="relative w-full max-w-md rounded-t-3xl bg-paper p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-lift sm:rounded-3xl">
+                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-lime/25 text-forest-600"><MapPin className="h-6 w-6" /></span>
                 <h2 id="city-title" className="font-display text-2xl font-extrabold tracking-tight text-ink">Where are you shopping from?</h2>
                 <p className="mt-1.5 text-sm text-ink-muted">We&apos;ve launched in two cities. You&apos;ll see listings from yours, so everything is close and quick to deliver.</p>
                 <div className="mt-5 grid gap-3">
                   {LAUNCH_CITIES.map((c) => (
-                    <motion.button key={c.slug} type="button" whileTap={{ scale: 0.98 }} onClick={() => setCity(c.slug)} className="group flex items-center justify-between rounded-2xl border-2 border-gray-200 p-4 text-left transition-colors hover:border-green-500 hover:bg-green-50/60">
+                    <motion.button key={c.slug} type="button" whileTap={{ scale: 0.98 }} onClick={() => setCity(c.slug)} className="group flex items-center justify-between rounded-2xl border-2 border-gray-200 p-4 text-left transition-colors hover:border-forest-600 hover:bg-lime/10">
                       <span><span className="block font-display text-lg font-bold text-ink">{c.name}</span><span className="text-xs text-ink-muted">{c.blurb}</span></span>
-                      <ArrowRight className="h-5 w-5 text-gray-400 transition-transform group-hover:translate-x-1 group-hover:text-green-600" />
+                      <ArrowRight className="h-5 w-5 text-gray-400 transition-transform group-hover:translate-x-1 group-hover:text-forest-600" />
                     </motion.button>
                   ))}
                 </div>
@@ -91,20 +91,20 @@ export function CityPicker({ className }: { className?: string }) {
 
   return (
     <div className={cn('relative', className)}>
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open} aria-label={`Change city. Current: ${current?.name ?? 'not chosen'}`} className="flex h-9 items-center gap-1.5 rounded-full border border-gray-200 bg-white/80 px-3 text-sm font-semibold text-ink-soft transition-colors hover:border-green-300 hover:text-ink active:scale-95">
-        <MapPin className="h-4 w-4 text-green-600" />
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open} aria-label={`Change city. Current: ${current?.name ?? 'not chosen'}`} className="flex h-9 items-center gap-1.5 rounded-full border border-gray-200 bg-white/80 px-3 text-sm font-semibold text-ink-soft transition-colors hover:border-forest-300 hover:text-ink active:scale-95">
+        <MapPin className="h-4 w-4 text-forest-600" />
         <span className="max-w-[5.5rem] truncate">{current?.name ?? 'Choose city'}</span>
       </button>
       <AnimatePresence>
         {open && (
           <>
             <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-            <motion.ul role="listbox" initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} className="absolute left-0 top-full z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-gray-200/70 bg-white p-1.5 shadow-lift">
+            <motion.ul role="listbox" initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} className="absolute left-0 top-full z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-gray-200/70 bg-paper p-1.5 shadow-lift">
               {LAUNCH_CITIES.map((c) => (
                 <li key={c.slug} role="option" aria-selected={c.slug === city}>
-                  <button type="button" onClick={() => { setOpen(false); if (c.slug !== city) setCity(c.slug) }} className={cn('flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors', c.slug === city ? 'bg-green-50 font-semibold text-green-800' : 'text-ink-soft hover:bg-gray-50')}>
+                  <button type="button" onClick={() => { setOpen(false); if (c.slug !== city) setCity(c.slug) }} className={cn('flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors', c.slug === city ? 'bg-lime/10 font-semibold text-forest' : 'text-ink-soft hover:bg-gray-50')}>
                     <span>{c.name}<span className="block text-[11px] font-normal text-ink-muted">{c.blurb}</span></span>
-                    {c.slug === city && <span className="h-2 w-2 rounded-full bg-green-600" />}
+                    {c.slug === city && <span className="h-2 w-2 rounded-full bg-forest" />}
                   </button>
                 </li>
               ))}

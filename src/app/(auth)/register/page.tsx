@@ -33,8 +33,8 @@ const STRENGTH = [
   { label: 'Too short', color: 'bg-gray-200' },
   { label: 'Weak', color: 'bg-red-400' },
   { label: 'Okay', color: 'bg-amber-400' },
-  { label: 'Good', color: 'bg-green-500' },
-  { label: 'Strong', color: 'bg-green-600' },
+  { label: 'Good', color: 'bg-lime/100' },
+  { label: 'Strong', color: 'bg-forest' },
 ];
 
 function RegisterForm() {
@@ -116,10 +116,10 @@ function RegisterForm() {
   if (sent) {
     return (
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="w-full max-w-[26rem] text-center">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING.bouncy} className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100"><MailCheck className="h-10 w-10 text-green-600" /></motion.div>
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING.bouncy} className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-lime/25"><MailCheck className="h-10 w-10 text-forest-600" /></motion.div>
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">Check your email</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">We sent a confirmation link to <b className="text-ink">{form.email}</b>. Open it to activate your account, then sign in.</p>
-        {role === 'seller' && <p className="mt-3 rounded-xl bg-green-50 p-3 text-sm text-green-800">When you list your first item, we&apos;ll ask you to verify your student ID — just once.</p>}
+        {role === 'seller' && <p className="mt-3 rounded-xl bg-lime/10 p-3 text-sm text-forest">When you list your first item, we&apos;ll ask you to verify your student ID — just once.</p>}
         <Link href="/login" className="btn-primary mt-7 inline-flex h-12 w-full items-center justify-center rounded-xl text-[15px]">Go to sign in</Link>
       </motion.div>
     );
@@ -136,8 +136,8 @@ function RegisterForm() {
       <ol className="mb-7 flex items-center gap-2" aria-label="Sign-up progress">
         {STEPS.map((label, i) => (
           <li key={label} className="flex flex-1 flex-col gap-1.5" aria-current={i === step ? 'step' : undefined}>
-            <span className="relative h-1.5 overflow-hidden rounded-full bg-gray-200"><motion.span className="absolute inset-y-0 left-0 rounded-full bg-green-600" initial={false} animate={{ width: i <= step ? '100%' : '0%' }} transition={{ duration: DURATION.slow, ease: EASE }} /></span>
-            <span className={cn('text-xs font-semibold', i <= step ? 'text-green-700' : 'text-gray-400')}>{label}</span>
+            <span className="relative h-1.5 overflow-hidden rounded-full bg-gray-200"><motion.span className="absolute inset-y-0 left-0 rounded-full bg-forest" initial={false} animate={{ width: i <= step ? '100%' : '0%' }} transition={{ duration: DURATION.slow, ease: EASE }} /></span>
+            <span className={cn('text-xs font-semibold', i <= step ? 'text-forest-600' : 'text-gray-400')}>{label}</span>
           </li>
         ))}
       </ol>
@@ -153,14 +153,14 @@ function RegisterForm() {
                   const on = role === id;
                   return (
                     <motion.button key={id} type="button" role="radio" aria-checked={on} whileTap={{ scale: 0.985 }} onClick={() => setRole(id)}
-                      className={cn('relative w-full rounded-2xl border-2 p-4 text-left transition-colors', on ? 'border-green-600 bg-green-50/70' : 'border-gray-200 bg-white hover:border-gray-300')}>
+                      className={cn('relative w-full rounded-2xl border-2 p-4 text-left transition-colors', on ? 'border-forest bg-lime/10' : 'border-gray-200 bg-paper hover:border-gray-300')}>
                       <div className="flex items-start gap-3.5">
-                        <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors', on ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-500')}><Icon className="h-5 w-5" /></span>
+                        <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors', on ? 'bg-forest text-white' : 'bg-gray-100 text-gray-500')}><Icon className="h-5 w-5" /></span>
                         <span className="min-w-0 flex-1">
-                          <span className="flex flex-wrap items-center gap-2"><span className="font-display text-base font-bold text-ink">{title}</span><span className={cn('rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', id === 'buyer' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800')}>{tag}</span></span>
-                          <ul className="mt-2 space-y-1">{points.map((p) => <li key={p} className="flex items-center gap-2 text-sm text-ink-soft"><Check className="h-3.5 w-3.5 shrink-0 text-green-600" strokeWidth={3} /> {p}</li>)}</ul>
+                          <span className="flex flex-wrap items-center gap-2"><span className="font-display text-base font-bold text-ink">{title}</span><span className={cn('rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide', id === 'buyer' ? 'bg-lime/25 text-forest' : 'bg-amber-100 text-amber-800')}>{tag}</span></span>
+                          <ul className="mt-2 space-y-1">{points.map((p) => <li key={p} className="flex items-center gap-2 text-sm text-ink-soft"><Check className="h-3.5 w-3.5 shrink-0 text-forest-600" strokeWidth={3} /> {p}</li>)}</ul>
                         </span>
-                        <span className={cn('mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors', on ? 'border-green-600 bg-green-600' : 'border-gray-300')}>{on && <Check className="h-3 w-3 text-white" strokeWidth={4} />}</span>
+                        <span className={cn('mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors', on ? 'border-forest bg-forest' : 'border-gray-300')}>{on && <Check className="h-3 w-3 text-white" strokeWidth={4} />}</span>
                       </div>
                     </motion.button>
                   );
@@ -197,8 +197,8 @@ function RegisterForm() {
                       const on = form.location === c.name;
                       return (
                         <motion.button key={c.slug} type="button" role="radio" aria-checked={on} whileTap={{ scale: 0.97 }} onClick={() => set('location', c.name)}
-                          className={cn('flex items-center gap-2.5 rounded-xl border-2 px-3.5 py-3 text-left transition-colors', on ? 'border-green-600 bg-green-50' : errors.location ? 'border-red-300' : 'border-gray-200 hover:border-gray-300')}>
-                          <MapPin className={cn('h-4 w-4 shrink-0', on ? 'text-green-600' : 'text-gray-400')} />
+                          className={cn('flex items-center gap-2.5 rounded-xl border-2 px-3.5 py-3 text-left transition-colors', on ? 'border-forest bg-lime/10' : errors.location ? 'border-red-300' : 'border-gray-200 hover:border-gray-300')}>
+                          <MapPin className={cn('h-4 w-4 shrink-0', on ? 'text-forest-600' : 'text-gray-400')} />
                           <span><span className="block text-sm font-bold text-ink">{c.name}</span><span className="text-[11px] text-ink-muted">{c.blurb}</span></span>
                         </motion.button>
                       );
@@ -215,8 +215,8 @@ function RegisterForm() {
 
                 <div>
                   <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-soft">
-                    <input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setErrors((p) => ({ ...p, agree: '' })); }} className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-green-600" />
-                    <span>I agree to the <Link href="/policies#terms" target="_blank" className="font-semibold text-green-700 hover:underline">Terms of use</Link> and <Link href="/policies#privacy" target="_blank" className="font-semibold text-green-700 hover:underline">Privacy policy</Link>.</span>
+                    <input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setErrors((p) => ({ ...p, agree: '' })); }} className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-forest" />
+                    <span>I agree to the <Link href="/policies#terms" target="_blank" className="font-semibold text-forest-600 hover:underline">Terms of use</Link> and <Link href="/policies#privacy" target="_blank" className="font-semibold text-forest-600 hover:underline">Privacy policy</Link>.</span>
                   </label>
                   {errors.agree && <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600"><AlertCircle className="h-3.5 w-3.5" /> {errors.agree}</p>}
                 </div>
@@ -227,13 +227,13 @@ function RegisterForm() {
 
         <div className="mt-7 flex gap-3">
           {step > 0 && <Button type="button" variant="outline" onClick={() => go(step - 1)} className="h-12 rounded-xl border-gray-200 px-5 text-ink-soft hover:bg-gray-50"><ArrowLeft className="h-4 w-4" /> Back</Button>}
-          <Button type="submit" loading={loading} className="h-12 flex-1 rounded-xl text-[15px] shadow-[0_14px_30px_-14px_rgba(22,163,74,0.9)]">
+          <Button type="submit" loading={loading} className="h-12 flex-1 rounded-xl text-[15px] shadow-[0_14px_30px_-14px_rgba(11,43,31,0.9)]">
             {step === 2 ? 'Create account' : <>Continue <ArrowRight className="h-4 w-4" /></>}
           </Button>
         </div>
       </form>
 
-      <p className="mt-7 text-center text-sm text-ink-muted">Already have an account? <Link href={redirectTo ? `/login?redirectTo=${encodeURIComponent(redirectTo)}` : '/login'} className="font-semibold text-green-700 hover:text-green-800">Sign in</Link></p>
+      <p className="mt-7 text-center text-sm text-ink-muted">Already have an account? <Link href={redirectTo ? `/login?redirectTo=${encodeURIComponent(redirectTo)}` : '/login'} className="font-semibold text-forest-600 hover:text-forest">Sign in</Link></p>
     </motion.div>
   );
 }
