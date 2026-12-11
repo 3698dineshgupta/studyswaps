@@ -74,7 +74,7 @@ function AddOne({ product, wide }: { product: CardProduct; wide?: boolean }) {
         transition={SPRING.snappy}
         aria-label={inCart ? `${product.title} is in your cart` : `Add ${product.title} to cart`}
         className={cn(
-          'mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-700 focus-visible:ring-offset-1',
+          'mt-auto flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-700 focus-visible:ring-offset-1',
           inCart
             ? 'cursor-default bg-violet-900 text-sun'
             : 'bg-gradient-to-br from-violet-600 to-violet-700 text-paper shadow-[0_6px_16px_-8px_rgba(103,61,230,0.8),inset_0_1px_0_0_rgba(255,255,255,0.22)] hover:brightness-110',
@@ -245,7 +245,7 @@ export default function ItemCard({
           </span>
         )}
 
-        {grid && !soldOut && <AddOne product={product} wide />}
+        {grid && !soldOut && <div className="mt-1.5 flex flex-1 flex-col justify-end"><AddOne product={product} wide /></div>}
       </div>
     </Link>
   )

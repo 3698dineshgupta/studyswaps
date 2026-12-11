@@ -77,8 +77,8 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
 
   return (
     <div className="page-container py-6 sm:py-8">
-      <div className="mb-6">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+      <div className="mb-4 sm:mb-6">
+        <h1 className="font-display text-[22px] font-extrabold leading-tight tracking-tight text-ink sm:text-3xl">
           {filters.category ? CATEGORIES.find((c) => c.slug === filters.category)?.name : filters.search ? `Results for “${filters.search}”` : 'Browse the marketplace'}
         </h1>
         <p className="mt-1 text-sm text-ink-muted" aria-live="polite">
@@ -87,23 +87,26 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
       </div>
 
       {/* Toolbar */}
-      <div className="sticky top-[118px] z-30 -mx-4 mb-5 flex flex-wrap items-center gap-2.5 bg-canvas/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-2xl sm:border sm:border-gray-200/70 sm:bg-white/80 sm:px-4 sm:shadow-soft">
-        <div className="relative min-w-[200px] flex-1">
+      <div className="sticky top-[var(--header-stuck)] z-30 -mx-4 mb-5 flex items-center gap-2 bg-canvas/90 px-4 py-2.5 backdrop-blur-xl sm:mx-0 sm:gap-2.5 sm:rounded-2xl sm:border sm:border-gray-200/70 sm:bg-white/80 sm:px-4 sm:py-3 sm:shadow-soft">
+        <div className="relative min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
           <input
-            type="search"
-            aria-label="Search listings"
+            type="text"
+            inputMode="search"
+            autoComplete="off"
+            aria-label="Search within these results"
             placeholder="Search within results…"
             value={filters.search}
             onChange={(e) => update('search', e.target.value)}
-            className="h-11 w-full rounded-full border border-gray-200 bg-paper pl-10 pr-10 text-sm outline-none transition-shadow focus:border-violet focus:ring-4 focus:ring-violet-700/10"
+            className="h-10 w-full rounded-full border border-gray-200 bg-paper pl-10 pr-9 text-[13px] outline-none transition-shadow focus:border-violet focus:ring-4 focus:ring-violet-700/10 sm:h-11 sm:text-sm"
           />
           {filters.search && (
-            <button onClick={() => update('search', '')} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-gray-400 hover:bg-gray-100"><X className="h-4 w-4" /></button>
+            <button onClick={() => update('search', '')} aria-label="Clear search" className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-gray-400 hover:bg-gray-100"><X className="h-4 w-4" /></button>
           )}
         </div>
 
-        <select aria-label="Sort by" value={filters.sort} onChange={(e) => update('sort', e.target.value)} className="h-11 rounded-full border border-gray-200 bg-paper px-4 text-sm font-medium text-ink-soft outline-none focus:border-violet focus:ring-4 focus:ring-violet-700/10">
+        {/* Sort is a full control from the tablet up; on a phone it lives in the filter panel. */}
+        <select aria-label="Sort by" value={filters.sort} onChange={(e) => update('sort', e.target.value)} className="hidden h-11 rounded-full border border-gray-200 bg-paper px-4 text-sm font-medium text-ink-soft outline-none focus:border-violet focus:ring-4 focus:ring-violet-700/10 sm:block">
           {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
 
@@ -111,9 +114,10 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
           whileTap={{ scale: 0.96 }}
           onClick={() => setShowFilters((v) => !v)}
           aria-expanded={showFilters}
-          className={cn('flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors', active.length ? 'border-violet-900 bg-violet-900 text-white' : 'border-gray-200 bg-paper text-ink-soft hover:border-gray-300')}
+          aria-label={active.length ? `Filters (${active.length} active)` : 'Filters'}
+          className={cn('flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-semibold transition-colors sm:h-11 sm:gap-2 sm:px-4 sm:text-sm', active.length ? 'border-violet-900 bg-violet-900 text-white' : 'border-gray-200 bg-paper text-ink-soft hover:border-gray-300')}
         >
-          <SlidersHorizontal className="h-4 w-4" /> Filters
+          <SlidersHorizontal className="h-4 w-4" /> <span className="hidden min-[400px]:inline sm:inline">Filters</span>
           {active.length > 0 && <span className="flex h-5 w-5 items-center justify-center rounded-full bg-paper text-xs font-bold text-violet-600">{active.length}</span>}
         </motion.button>
       </div>
@@ -143,6 +147,13 @@ function BrowseContent({ initial }: { initial?: BrowseInitial }) {
                   </div>
                 </div>
               </div>
+              <div className="mt-5 sm:hidden">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">Sort by</p>
+                <select aria-label="Sort by" value={filters.sort} onChange={(e) => update('sort', e.target.value)} className={inputCls}>
+                  {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                </select>
+              </div>
+
               <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
                 <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink-soft">
                   <input type="checkbox" checked={filters.negotiable} onChange={(e) => update('negotiable', e.target.checked)} className="h-4 w-4 rounded accent-violet-900" /> Negotiable only

@@ -5,10 +5,16 @@
 
 @layer base {
   :root {
-    --color-primary: #16a34a;
-    --color-primary-dark: #166534;
-    --color-primary-light: #dcfce7;
     --radius: 0.75rem;
+
+    /* How tall the header is once it has shrunk (the category pills fold away on a phone).
+       Anything that sticks BELOW the header offsets by this, so the number lives in one place
+       instead of being guessed per component. Measured, not estimated. */
+    --header-stuck: 112px;
+  }
+
+  @media (min-width: 1024px) {
+    :root { --header-stuck: 122px; }
   }
 
   * {
