@@ -36,7 +36,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             boxShadow: '0 18px 40px -16px rgba(20,23,28,0.28)',
           },
           success: {
-            iconTheme: { primary: '#16a34a', secondary: '#fff' },
+            iconTheme: { primary: '#0B2B1F', secondary: '#fff' },
           },
           error: {
             iconTheme: { primary: '#ef4444', secondary: '#fff' },

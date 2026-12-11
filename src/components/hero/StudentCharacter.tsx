@@ -20,20 +20,20 @@ export function StudentArt({ blink = false }: { blink?: boolean }) {
     <svg viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-hidden focusable="false" className="h-full w-full overflow-visible">
       <defs>
         <linearGradient id="st-skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e9b48c" /><stop offset="1" stopColor="#cf8a5c" /></linearGradient>
-        <linearGradient id="st-hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#22c55e" /><stop offset="1" stopColor="#15803d" /></linearGradient>
+        <linearGradient id="st-hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1A5440" /><stop offset="1" stopColor="#0B2B1F" /></linearGradient>
         <linearGradient id="st-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f9a8d4" /><stop offset="1" stopColor="#db2777" /></linearGradient>
         <linearGradient id="st-book" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5b9bff" /><stop offset="1" stopColor="#2a55d8" /></linearGradient>
       </defs>
 
       {/* hood (behind neck) + torso */}
-      <path d="M146 204C146 168 254 168 254 204C254 222 232 232 200 232C168 232 146 222 146 204Z" fill="#15803d" />
+      <path d="M146 204C146 168 254 168 254 204C254 222 232 232 200 232C168 232 146 222 146 204Z" fill="#0B2B1F" />
       <path d="M118 240C118 214 150 200 200 200C250 200 282 214 282 240L296 360H104Z" fill="url(#st-hood)" />
       <path d="M118 240C118 214 150 200 200 200C250 200 282 214 282 240" fill="none" stroke="#fff" strokeOpacity=".18" strokeWidth="3" />
 
       {/* neck + collar */}
       <ellipse cx="200" cy="208" rx="42" ry="14" fill="#14532d" />
       <rect x="180" y="168" width="40" height="42" rx="16" fill="#c98157" />
-      <path d="M158 206Q200 236 242 206" fill="none" stroke="#15803d" strokeWidth="9" strokeLinecap="round" />
+      <path d="M158 206Q200 236 242 206" fill="none" stroke="#0B2B1F" strokeWidth="9" strokeLinecap="round" />
       <path d="M190 226l-2 40M210 226l2 40" stroke="#f1f5f9" strokeWidth="3.5" strokeLinecap="round" />
       <circle cx="187.6" cy="269" r="4" fill="#f1f5f9" /><circle cx="212.4" cy="269" r="4" fill="#f1f5f9" />
 
@@ -71,8 +71,8 @@ export function StudentArt({ blink = false }: { blink?: boolean }) {
       <path d="M200 294C184 344 184 404 200 442M118 300C100 350 104 404 128 436M282 300C300 350 296 404 272 436" stroke="#9d174d" strokeOpacity=".28" strokeWidth="3" fill="none" />
 
       {/* arms */}
-      <path d="M128 240Q100 296 160 312" fill="none" stroke="#16a34a" strokeWidth="38" strokeLinecap="round" />
-      <path d="M272 240Q300 296 240 312" fill="none" stroke="#16a34a" strokeWidth="38" strokeLinecap="round" />
+      <path d="M128 240Q100 296 160 312" fill="none" stroke="#1A5440" strokeWidth="38" strokeLinecap="round" />
+      <path d="M272 240Q300 296 240 312" fill="none" stroke="#1A5440" strokeWidth="38" strokeLinecap="round" />
       <path d="M128 240Q100 296 160 312M272 240Q300 296 240 312" fill="none" stroke="#fff" strokeOpacity=".14" strokeWidth="6" strokeLinecap="round" />
 
       {/* textbook held up */}

@@ -117,7 +117,7 @@ export default function PhotoUploader({ items, setItems }: { items: PhotoItem[];
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-1.5" aria-hidden>
           {Array.from({ length: PHOTO_MAX }).map((_, i) => (
-            <motion.span key={i} animate={{ scale: i < count ? 1 : 0.85, backgroundColor: i < count ? '#16a34a' : i < PHOTO_MIN ? '#fcd34d' : '#e5e7eb' }} transition={SPRING.snappy} className="h-2 w-6 rounded-full sm:w-8" />
+            <motion.span key={i} animate={{ scale: i < count ? 1 : 0.85, backgroundColor: i < count ? '#0B2B1F' : i < PHOTO_MIN ? '#fcd34d' : '#e5e7eb' }} transition={SPRING.snappy} className="h-2 w-6 rounded-full sm:w-8" />
           ))}
         </div>
         <p className={cn('rounded-full px-3 py-1 text-sm font-bold tabular-nums', short ? 'bg-amber-100 text-amber-800' : 'bg-lime/25 text-forest')} aria-live="polite">{count} / {PHOTO_MAX} photos</p>

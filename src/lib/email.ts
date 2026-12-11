@@ -29,11 +29,11 @@ export function renderEmail(o: { name?: string | null; title: string; body: stri
   const html = `<!doctype html><html><body style="margin:0;background:#f6f7f4;font-family:Segoe UI,Helvetica,Arial,sans-serif;color:#14171c">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f7f4;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e6e8e3">
-<tr><td style="background:#16a34a;padding:18px 24px;color:#ffffff;font-size:18px;font-weight:700">${esc(APP_NAME)}</td></tr>
+<tr><td style="background:#0B2B1F;padding:18px 24px;color:#ffffff;font-size:18px;font-weight:700">${esc(APP_NAME)}</td></tr>
 <tr><td style="padding:28px 24px 8px"><p style="margin:0 0 6px;color:#6b7280;font-size:14px">${hi}</p>
 <h1 style="margin:0 0 12px;font-size:22px;line-height:1.25">${esc(o.title)}</h1>
 <p style="margin:0;font-size:15px;line-height:1.6;color:#374151">${esc(o.body).replace(/\n/g, '<br>')}</p></td></tr>
-${url ? `<tr><td style="padding:20px 24px 8px"><a href="${esc(url)}" style="display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 24px;border-radius:999px">${esc(o.ctaLabel ?? 'Open')}</a></td></tr>` : ''}
+${url ? `<tr><td style="padding:20px 24px 8px"><a href="${esc(url)}" style="display:inline-block;background:#0B2B1F;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 24px;border-radius:999px">${esc(o.ctaLabel ?? 'Open')}</a></td></tr>` : ''}
 <tr><td style="padding:24px;font-size:12px;color:#9ca3af;line-height:1.5">You are receiving this because you have an account on ${esc(APP_NAME)}. We never ask for your password or payment PIN by email.</td></tr>
 </table></td></tr></table></body></html>`
   const text = `${o.name ? `Hi ${String(o.name).split(' ')[0]},` : 'Hi,'}\n\n${o.title}\n\n${o.body}\n${url ? `\n${o.ctaLabel ?? 'Open'}: ${url}\n` : ''}\n— ${APP_NAME}`

@@ -45,7 +45,7 @@ const BookStack = (p: P) => {
   )
   return (
     <svg {...base(p)}>
-      {book(24, 136, 152, 36, '#22c55e', '#15803d', 'hi-bs1')}
+      {book(24, 136, 152, 36, '#1A5440', '#0B2B1F', 'hi-bs1')}
       {book(38, 102, 130, 33, '#fbbf24', '#d97706', 'hi-bs2', 1.5)}
       {book(30, 70, 122, 31, '#a78bfa', '#6d28d9', 'hi-bs3', -2.5)}
       <g transform="rotate(-24 128 58)">
@@ -131,7 +131,7 @@ const Calculator = (p: P) => {
     <svg {...base(p)}>
       <defs><linearGradient id="hi-calc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#475569" /><stop offset="1" stopColor="#0f172a" /></linearGradient></defs>
       <rect x="52" y="16" width="96" height="168" rx="17" fill="url(#hi-calc)" />
-      <rect x="61" y="27" width="78" height="38" rx="8" fill="#bbf7d0" />
+      <rect x="61" y="27" width="78" height="38" rx="8" fill="#D7F89B" />
       <text x="132" y="55" textAnchor="end" fontSize="26" fontWeight="700" fontFamily="ui-monospace, Menlo, Consolas, monospace" fill="#065f46">699</text>
       {rows.flatMap((r) => cols.map((c) => (
         <rect key={`${r}${c}`} x={62 + c * 19.5} y={78 + r * 25} width="16" height="19" rx="5"
@@ -172,7 +172,7 @@ const Stationery = (p: P) => (
     </g>
     <g transform="rotate(-16 88 108)"><rect x="82" y="30" width="12" height="82" rx="2.5" fill="#facc15" /><rect x="82" y="30" width="12" height="8" rx="2" fill="#f87171" /><path d="M82 30l6-15 6 15z" fill="#fde7c7" /><path d="M85 22l3-7 3 7z" fill="#1f2937" /></g>
     <g transform="rotate(8 104 108)"><rect x="98" y="26" width="12" height="86" rx="2.5" fill="#ef4444" /><rect x="98" y="26" width="12" height="8" rx="2" fill="#fca5a5" /><path d="M98 26l6-15 6 15z" fill="#fde7c7" /><path d="M101 18l3-7 3 7z" fill="#1f2937" /></g>
-    <g transform="rotate(22 116 108)"><rect x="110" y="34" width="12" height="78" rx="2.5" fill="#22c55e" /><rect x="110" y="34" width="12" height="8" rx="2" fill="#bbf7d0" /><path d="M110 34l6-14 6 14z" fill="#fde7c7" /><path d="M113 26l3-6 3 6z" fill="#1f2937" /></g>
+    <g transform="rotate(22 116 108)"><rect x="110" y="34" width="12" height="78" rx="2.5" fill="#1A5440" /><rect x="110" y="34" width="12" height="8" rx="2" fill="#D7F89B" /><path d="M110 34l6-14 6 14z" fill="#fde7c7" /><path d="M113 26l3-6 3 6z" fill="#1f2937" /></g>
     <path d="M58 108h84l-6 62q-1 8-9 8H73q-8 0-9-8z" fill="url(#hi-cup)" />
     <rect x="60" y="126" width="80" height="11" fill="#fff" fillOpacity=".22" />
     <ellipse cx="100" cy="108" rx="42" ry="6" fill="#0f766e" />
@@ -223,18 +223,18 @@ const Keyboard = (p: P) => {
 
 const ProductCard = (p: P) => (
   <svg {...base(p)}>
-    <defs><linearGradient id="hi-pc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#bbf7d0" /><stop offset="1" stopColor="#4ade80" /></linearGradient></defs>
+    <defs><linearGradient id="hi-pc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#D7F89B" /><stop offset="1" stopColor="#8FD421" /></linearGradient></defs>
     <rect x="28" y="18" width="144" height="164" rx="20" fill="#fff" stroke="#e2e8f0" strokeWidth="1.5" />
     <rect x="36" y="26" width="128" height="80" rx="13" fill="url(#hi-pc)" />
-    <rect x="70" y="42" width="34" height="44" rx="4" fill="#16a34a" /><rect x="76" y="48" width="34" height="44" rx="4" fill="#fff" fillOpacity=".95" />
-    <rect x="82" y="58" width="20" height="4" rx="2" fill="#16a34a" /><rect x="82" y="67" width="22" height="3" rx="1.5" fill="#94a3b8" /><rect x="82" y="74" width="16" height="3" rx="1.5" fill="#94a3b8" />
+    <rect x="70" y="42" width="34" height="44" rx="4" fill="#1A5440" /><rect x="76" y="48" width="34" height="44" rx="4" fill="#fff" fillOpacity=".95" />
+    <rect x="82" y="58" width="20" height="4" rx="2" fill="#1A5440" /><rect x="82" y="67" width="22" height="3" rx="1.5" fill="#94a3b8" /><rect x="82" y="74" width="16" height="3" rx="1.5" fill="#94a3b8" />
     <circle cx="146" cy="44" r="11" fill="#fff" />
     <path d="M146 51.5l-6.2-6a4 4 0 015.6-5.6l.6.6.6-.6a4 4 0 015.6 5.6z" fill="#f43f5e" />
     <rect x="38" y="116" width="92" height="9" rx="4.5" fill="#0f172a" />
     <rect x="38" y="131" width="62" height="6" rx="3" fill="#94a3b8" />
-    <rect x="38" y="148" width="62" height="24" rx="12" fill="#16a34a" />
+    <rect x="38" y="148" width="62" height="24" rx="12" fill="#1A5440" />
     <text x="69" y="164" textAnchor="middle" fontSize="12" fontWeight="700" fontFamily="system-ui, sans-serif" fill="#fff">Rs. 999</text>
-    <circle cx="140" cy="160" r="11" fill="#dcfce7" /><path d="M134.5 160.5l4 4 7-8" stroke="#16a34a" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <circle cx="140" cy="160" r="11" fill="#EFFBD5" /><path d="M134.5 160.5l4 4 7-8" stroke="#1A5440" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
   </svg>
 )
 

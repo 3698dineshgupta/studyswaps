@@ -13,7 +13,7 @@ interface MapPickerProps {
   onPick: (place: PlaceSelection) => void;
 }
 
-const PIN = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C17 43 2 27.5 2 16.5 2 8 8.7 1.5 17 1.5S32 8 32 16.5C32 27.5 17 43 17 43Z" fill="#16a34a" stroke="#fff" stroke-width="3"/><circle cx="17" cy="16.5" r="5.5" fill="#fff"/></svg>`;
+const PIN = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C17 43 2 27.5 2 16.5 2 8 8.7 1.5 17 1.5S32 8 32 16.5C32 27.5 17 43 17 43Z" fill="#0B2B1F" stroke="#fff" stroke-width="3"/><circle cx="17" cy="16.5" r="5.5" fill="#fff"/></svg>`;
 
 /**
  * Tap the map or drag the pin to set the location. OpenStreetMap tiles via Leaflet (no API key needed);
