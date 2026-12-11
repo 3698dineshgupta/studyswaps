@@ -68,7 +68,7 @@ export default function CartPage() {
       <CheckoutProgress current={0} />
 
       <div className="mb-6 flex items-end justify-between">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">Your cart</h1>
+        <h1 className="font-display text-[22px] font-extrabold tracking-tight text-ink sm:text-3xl">Your cart</h1>
         {items.length > 0 && <p className="text-sm text-ink-muted">{items.length} {items.length === 1 ? 'item' : 'items'}</p>}
       </div>
 
@@ -145,7 +145,7 @@ export default function CartPage() {
           </div>
 
           {/* Summary */}
-          <aside className="lg:sticky lg:top-32">
+          <aside className="lg:sticky lg:top-[calc(var(--header-stuck)+1.5rem)]">
             <div className="card p-5 sm:p-6">
               <h2 className="mb-4 font-display text-lg font-bold text-ink">Order summary</h2>
               <dl className="space-y-3 text-sm">

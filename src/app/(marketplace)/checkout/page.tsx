@@ -202,7 +202,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* Order summary */}
-          <aside className="order-first h-fit rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft lg:order-none lg:sticky lg:top-32">
+          <aside className="order-first h-fit rounded-2xl border border-gray-200/70 bg-paper p-5 shadow-soft lg:order-none lg:sticky lg:top-[calc(var(--header-stuck)+1.5rem)]">
             <h3 className="mb-4 font-display font-bold text-ink">Order summary</h3>
             <dl className="space-y-2.5 text-sm">
               <div className="flex justify-between"><dt className="text-ink-muted">Items ({items.length})</dt><dd><AnimatedNumber value={total} format={formatPrice} /></dd></div>

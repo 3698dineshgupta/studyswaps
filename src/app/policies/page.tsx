@@ -341,7 +341,7 @@ export default function PoliciesPage() {
 
         <div className="page-container grid gap-8 py-8 lg:grid-cols-[250px_1fr] lg:py-12">
           {/* min-w-0: a grid item defaults to min-width:auto, so without it the chip strip below widens the whole page instead of scrolling inside its own box */}
-          <nav aria-label="Policy sections" className="min-w-0 lg:sticky lg:top-32 lg:self-start">
+          <nav aria-label="Policy sections" className="min-w-0 lg:sticky lg:top-[calc(var(--header-stuck)+1.5rem)] lg:self-start">
             <p className="mb-2 hidden text-xs font-bold uppercase tracking-wider text-ink-muted lg:block">On this page</p>
             <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0">
               {SECTIONS.map(({ id, title, Icon }) => (

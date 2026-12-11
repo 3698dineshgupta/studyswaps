@@ -187,7 +187,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
       </nav>
 
       <div className="grid items-start gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-        <div className="lg:sticky lg:top-32">
+        <div className="lg:sticky lg:top-[calc(var(--header-stuck)+1.5rem)]">
           <ProductGallery
             ref={gallery} images={images} title={product.title}
             overlay={(
@@ -207,7 +207,7 @@ function ProductView({ product, id }: { product: any; id: string }) {
           <motion.div variants={fadeUp} className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               {verified && <span className="flex items-center gap-1 rounded-full bg-violet-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-sun"><BadgeCheck className="h-3.5 w-3.5" /> Verified seller</span>}
-              <span className="flex items-center gap-1 rounded-full bg-violet-900 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-sun"><Truck className="h-3.5 w-3.5" /> Doorstep delivery</span>
+              <span className="flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-violet-800 ring-1 ring-inset ring-violet-100"><Truck className="h-3.5 w-3.5" /> Doorstep delivery</span>
               {condition && <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-ink-soft">{condition.label}</span>}
               {sold && <span className="rounded-full bg-red-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-red-700">Sold</span>}
             </div>

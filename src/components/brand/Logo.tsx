@@ -23,15 +23,17 @@ export function BrandMark({ className, priority }: { className?: string; priorit
       aria-label="StudySwaps"
       className={cn('h-9 w-auto shrink-0', className)}
     >
-      <defs>
-        <linearGradient id="ss-tile" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#8E6BEE" />
-          <stop offset="55%" stopColor="#673DE6" />
-          <stop offset="100%" stopColor="#4A24B8" />
-        </linearGradient>
-      </defs>
-
-      <rect width="48" height="48" rx="13" fill="url(#ss-tile)" />
+      {/*
+       * No <defs> and no gradient, on purpose.
+       *
+       * A referenced paint server (url(#id)) resolves against the whole document, so two marks on
+       * one page share one definition — and if the FIRST of them sits inside a display:none
+       * subtree, as the sign-in showcase does below the large breakpoint, Chrome fails to resolve
+       * it and the visible mark loses its tile. Stacked solid fills cannot fail that way.
+       */}
+      <rect width="48" height="48" rx="13" fill="#5A2FD8" />
+      <path d="M13 0h22a13 13 0 0113 13v11C40 15 32.6 10 24 10S8 15 0 24V13A13 13 0 0113 0z" fill="#8E6BEE" opacity=".55" />
+      <path d="M0 30c8 8 15.6 12 24 12s16-4 24-12v5a13 13 0 01-13 13H13A13 13 0 010 35v-5z" fill="#4A24B8" opacity=".45" />
       {/* The specular top edge, so the tile reads as lit rather than filled */}
       <path d="M13 0h22a13 13 0 0113 13v3C44 9 36 5 24 5S4 9 4 16v-3A13 13 0 0113 0z" fill="#FFFFFF" opacity=".18" />
 
