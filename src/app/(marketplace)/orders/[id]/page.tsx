@@ -8,7 +8,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'motion/react';
 import toast from 'react-hot-toast';
 import { AlertCircle, ArrowLeft, CheckCircle2, Copy, CreditCard, LifeBuoy, MapPin, MessageCircle, Store, Truck } from 'lucide-react';
-import OrderTracker from '@/components/orders/OrderTracker';
+import TrackingPanel from '@/components/tracking/TrackingPanel';
 import Button from '@/components/ui/Button';
 import EmptyState from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -82,7 +82,6 @@ export default function OrderDetailPage() {
   const items: any[] = order.order_items ?? [];
   const first = items[0];
   const more = items.length - 1;
-  const events = order.delivery?.delivery_events ?? [];
   const needsPayment = ['CREATED', 'PAYMENT_PENDING'].includes(order.status);
   const problem = ['CANCELLED', 'REFUNDED', 'RETURNED', 'DISPUTED'].includes(order.status);
   const isHome = order.delivery_address?.type === 'home';
@@ -153,17 +152,17 @@ export default function OrderDetailPage() {
         </section>
       </Reveal>
 
-      {/* Tracking */}
+      {/* Tracking — the reason most people open this page, so it comes first and gets the room. */}
       <Reveal delay={0.05}>
-        <section className="mt-5 rounded-2xl border border-gray-200/70 bg-white p-5 shadow-soft sm:p-7" aria-labelledby="track-heading">
-          <div className="mb-6 flex items-center justify-between">
-            <h2 id="track-heading" className="font-display text-lg font-bold text-ink">Order tracking</h2>
-            {!problem && active && <span className="text-xs font-medium text-green-700">Updates automatically</span>}
+        <section className="mt-5" aria-labelledby="track-heading">
+          <div className="mb-3 flex items-center justify-between px-1">
+            <h2 id="track-heading" className="font-display text-lg font-bold text-ink">Where is it?</h2>
+            {!problem && active && <span className="text-xs font-medium text-forest">Updates automatically</span>}
           </div>
           {problem ? (
-            <div className="rounded-xl bg-red-50 p-4 text-sm text-red-800">This order is {ORDER_STATUS_LABELS[order.status]?.toLowerCase() ?? order.status.toLowerCase()}. If you have questions, message the seller from this page.</div>
+            <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">This order is {ORDER_STATUS_LABELS[order.status]?.toLowerCase() ?? order.status.toLowerCase()}. If you have questions, message the seller from this page.</div>
           ) : (
-            <OrderTracker status={order.status} events={events} />
+            <TrackingPanel orderId={id} />
           )}
         </section>
       </Reveal>

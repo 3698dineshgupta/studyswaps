@@ -13,6 +13,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { fetchAssignedBranches, fetchBranches } from './service'
+import { parseGeocode, type Coordinates } from './geocode'
 
 export interface BranchRow {
   name: string
@@ -20,6 +21,8 @@ export interface BranchRow {
   region: string
   coveredAreas: string
   isAssigned: boolean
+  /** Null when NCM gave no usable geocode. The map draws no point rather than a guessed one. */
+  coordinates?: Coordinates | null
 }
 
 /**
@@ -34,7 +37,7 @@ export interface BranchRow {
  *  - city resolution when a listing is published reads the district, so without it a branch cannot
  *    say which launch city it belongs to.
  */
-export function readBranch(raw: Record<string, unknown>): { name: string; district: string; region: string; phone: string; covered: string } | null {
+export function readBranch(raw: Record<string, unknown>): { name: string; district: string; region: string; phone: string; covered: string; coordinates: Coordinates | null } | null {
   const name = String(raw.name ?? raw.branch ?? raw.branch_name ?? '').trim()
   if (!name) return null
   const covered = raw.areas_covered ?? raw.covered_areas ?? raw.coveredAreas ?? raw.areas ?? ''
@@ -44,6 +47,8 @@ export function readBranch(raw: Record<string, unknown>): { name: string; distri
     region: String(raw.province_name ?? raw.region ?? '').trim(),
     phone: String(raw.phone ?? '').trim(),
     covered: Array.isArray(covered) ? covered.join(', ') : String(covered ?? ''),
+    // NCM sends one string, "27.668509, 83.458637". Unreadable or out-of-Nepal becomes null.
+    coordinates: parseGeocode(raw.geocode),
   }
 }
 
@@ -66,6 +71,8 @@ export async function syncBranches(admin: SupabaseClient): Promise<{ branches: n
       region: b.region || null,
       phone: b.phone || null,
       covered_areas: b.covered || null,
+      latitude: b.coordinates?.latitude ?? null,
+      longitude: b.coordinates?.longitude ?? null,
       is_assigned: assignedSet.has(b.name),
       synced_at: new Date().toISOString(),
     }))
@@ -73,7 +80,7 @@ export async function syncBranches(admin: SupabaseClient): Promise<{ branches: n
   // An assigned branch missing from the full list would otherwise be unbookable as an origin.
   for (const name of assignedSet) {
     if (!rows.some((r) => r.name === name)) {
-      rows.push({ name, district: null, region: null, phone: null, covered_areas: null, is_assigned: true, synced_at: new Date().toISOString() })
+      rows.push({ name, district: null, region: null, phone: null, covered_areas: null, latitude: null, longitude: null, is_assigned: true, synced_at: new Date().toISOString() })
     }
   }
 

@@ -91,6 +91,23 @@ async function call(path, { method = 'GET', body, query } = {}) {
 
 const fail = (r) => `HTTP ${r.status} ${r.body?.detail ?? r.body?.message ?? r.text.slice(0, 160).replace(/\s+/g, ' ')}`
 
+/**
+ * Mirrors parseGeocode in src/lib/ncm/geocode.ts. Keep the two in step: a branch plotted in the
+ * wrong place is worse than one not plotted, so both refuse '0,0' and anything outside Nepal.
+ */
+const parseGeocode = (raw) => {
+  if (typeof raw !== 'string') return null
+  const cleaned = raw.trim().replace(/^[[(]|[\])]$/g, '').trim()
+  if (!cleaned) return null
+  const parts = cleaned.split(/\s*[,;]\s*/).filter((x) => x !== '')
+  if (parts.length !== 2) return null
+  const lat = Number(parts[0]), lon = Number(parts[1])
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null
+  if (lat === 0 && lon === 0) return null
+  if (lat < 26.3 || lat > 30.5 || lon < 80 || lon > 88.3) return null
+  return { latitude: lat, longitude: lon }
+}
+
 const readBranch = (raw) => {
   const name = String(raw?.name ?? raw?.branch ?? raw?.branch_name ?? '').trim()
   if (!name) return null
@@ -104,6 +121,7 @@ const readBranch = (raw) => {
     region: String(raw.province_name ?? raw.region ?? '').trim(),
     phone: String(raw.phone ?? '').trim(),
     covered: Array.isArray(covered) ? covered.join(', ') : String(covered ?? ''),
+    coordinates: parseGeocode(raw.geocode),
   }
 }
 
@@ -114,7 +132,7 @@ async function loadBranches() {
   const list = Array.isArray(all.body) ? all.body : (all.body?.results ?? [])
   const assigned = new Set((Array.isArray(mine.body) ? mine.body : []).map((b) => String(b).trim().toUpperCase()))
   const rows = list.map(readBranch).filter(Boolean)
-  for (const name of assigned) if (!rows.some((r) => r.name === name)) rows.push({ name, district: '', region: '', phone: '', covered: '' })
+  for (const name of assigned) if (!rows.some((r) => r.name === name)) rows.push({ name, district: '', region: '', phone: '', covered: '', coordinates: null })
   return { rows, assigned }
 }
 
@@ -144,6 +162,8 @@ async function syncBranches() {
     region: b.region || null,
     phone: b.phone || null,
     covered_areas: b.covered || null,
+    latitude: b.coordinates?.latitude ?? null,
+    longitude: b.coordinates?.longitude ?? null,
     is_assigned: assigned.has(b.name),
     synced_at: stamp,
   }))
