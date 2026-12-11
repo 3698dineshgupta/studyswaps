@@ -3,10 +3,9 @@ import { z } from 'zod';
 import { createServerClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { verifyPlace } from '@/lib/geo';
-import { getOrigin, quoteWithNcm } from '@/lib/geoQuote';
+import { destinationFor, getOrigin, quoteWithNcm } from '@/lib/geoQuote';
 import { ncmDefaultBranch } from '@/lib/ncm/client';
 import { estimateWeightKg } from '@/lib/upaya/service';
-import { centroidFor } from '@/lib/pricing';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
 
 /**
@@ -92,9 +91,9 @@ export async function POST(request: NextRequest) {
      */
     const deliveryPaidBy = lines.every((l: any) => l.products?.delivery_paid_by === 'SELLER') ? 'SELLER' : 'BUYER';
 
-    // Without a pin, measure from the buyer's city centre. Only used for the distance shown and for
-    // the fallback price — NCM prices branch to branch and never sees a coordinate.
-    const dest = place ?? centroidFor(lines[0].products.location);
+    // Where the parcel is going: the buyer's own pin if they dropped one, otherwise the branch they
+    // picked. It used to read the SELLER's town here, which measured the seller against themselves.
+    const dest = place ? { ...place, estimated: false } : await destinationFor(admin, branch);
 
     // The origin branch comes from the listing; the destination is what the buyer picked.
     const fromBranch = String(lines[0].products?.ncm_branch ?? '') || ncmDefaultBranch();

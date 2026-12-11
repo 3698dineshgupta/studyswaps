@@ -5,10 +5,9 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { COMPLETED_STATUSES, ORDER_SELECT_MINE, isMissingColumn, shapeOrder, withoutCourierColumns } from '@/lib/orders';
 import { getFastUser } from '@/lib/auth/session';
 import { verifyPlace } from '@/lib/geo';
-import { getOrigin, quoteWithNcm } from '@/lib/geoQuote';
+import { destinationFor, getOrigin, quoteWithNcm } from '@/lib/geoQuote';
 import { ncmDefaultBranch } from '@/lib/ncm/client';
 import { estimateWeightKg } from '@/lib/upaya/service';
-import { centroidFor } from '@/lib/pricing';
 import { rateLimit, LIMITS } from '@/lib/security/rateLimit';
 import { TelegramService } from '@/lib/telegram/service';
 import { startEsewaPaymentForOrder } from '@/lib/esewa/initiate';
@@ -198,8 +197,9 @@ export async function POST(request: NextRequest) {
     const weightKg = declaredKg > 0 ? declaredKg : estimateWeightKg(lines[0].product?.categories?.slug, totalQty);
     // Free delivery only when every line offers it — the conservative reading of a mixed cart.
     const deliveryPaidBy = lines.every((l: any) => l.product?.delivery_paid_by === 'SELLER') ? 'SELLER' : 'BUYER';
-    // No pin: the distance shown (and the fallback price) is measured from the buyer's city centre.
-    const dest = place ?? centroidFor(lines[0].product.location);
+    // Where the parcel is going: the buyer's pin if there is one, otherwise the branch they chose.
+    // This is the figure the buyer is actually charged on, so it must not be the seller's own town.
+    const dest = place ? { ...place, estimated: false } : await destinationFor(admin, chosenBranch.name);
 
     const quote = await quoteWithNcm(admin, {
       subtotal,
