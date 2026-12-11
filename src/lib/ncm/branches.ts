@@ -22,15 +22,26 @@ export interface BranchRow {
   isAssigned: boolean
 }
 
-/** NCM's branch objects vary in shape; read the fields that exist and ignore the rest. */
-function readBranch(raw: Record<string, unknown>): { name: string; district: string; region: string; phone: string; covered: string } | null {
+/**
+ * NCM's branch objects vary in shape; read the fields that exist and ignore the rest.
+ *
+ * The names NCM's live API actually sends come FIRST in each chain — `district_name`,
+ * `province_name`, `areas_covered` — because reading only the shorter guesses silently stored null
+ * for all 649 branches, and a null district or covered-areas list is not a cosmetic loss:
+ *
+ *  - `rankBranches` and the picker's search match on covered areas, so a seller in Devinagar could
+ *    not find BUTWAL by typing their own neighbourhood; and
+ *  - city resolution when a listing is published reads the district, so without it a branch cannot
+ *    say which launch city it belongs to.
+ */
+export function readBranch(raw: Record<string, unknown>): { name: string; district: string; region: string; phone: string; covered: string } | null {
   const name = String(raw.name ?? raw.branch ?? raw.branch_name ?? '').trim()
   if (!name) return null
-  const covered = raw.covered_areas ?? raw.coveredAreas ?? raw.areas ?? ''
+  const covered = raw.areas_covered ?? raw.covered_areas ?? raw.coveredAreas ?? raw.areas ?? ''
   return {
     name: name.toUpperCase(),
-    district: String(raw.district ?? '').trim(),
-    region: String(raw.region ?? '').trim(),
+    district: String(raw.district_name ?? raw.district ?? '').trim(),
+    region: String(raw.province_name ?? raw.region ?? '').trim(),
     phone: String(raw.phone ?? '').trim(),
     covered: Array.isArray(covered) ? covered.join(', ') : String(covered ?? ''),
   }

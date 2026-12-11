@@ -94,11 +94,14 @@ const fail = (r) => `HTTP ${r.status} ${r.body?.detail ?? r.body?.message ?? r.t
 const readBranch = (raw) => {
   const name = String(raw?.name ?? raw?.branch ?? raw?.branch_name ?? '').trim()
   if (!name) return null
-  const covered = raw.covered_areas ?? raw.coveredAreas ?? raw.areas ?? ''
+  // NCM's live API sends district_name / province_name / areas_covered. Those come first:
+  // reading only the shorter guesses stored null for all 649 branches, which blanked the picker's
+  // area search and left branches unable to say which launch city they are in.
+  const covered = raw.areas_covered ?? raw.covered_areas ?? raw.coveredAreas ?? raw.areas ?? ''
   return {
     name: name.toUpperCase(),
-    district: String(raw.district ?? '').trim(),
-    region: String(raw.region ?? '').trim(),
+    district: String(raw.district_name ?? raw.district ?? '').trim(),
+    region: String(raw.province_name ?? raw.region ?? '').trim(),
     phone: String(raw.phone ?? '').trim(),
     covered: Array.isArray(covered) ? covered.join(', ') : String(covered ?? ''),
   }
