@@ -109,3 +109,30 @@ describe('buildCreateOrder', () => {
     expect(buildCreateOrder(base).vref_id).toBe('SM-2026-000123')
   })
 })
+
+describe('pickup mode default', () => {
+  const saved = process.env.NCM_PICKUP_MODE
+  afterEach(() => {
+    if (saved === undefined) delete process.env.NCM_PICKUP_MODE
+    else process.env.NCM_PICKUP_MODE = saved
+  })
+
+  it('collects from the seller unless told otherwise', async () => {
+    // The marketplace runs on per-order collection from a different student each time. Defaulting
+    // the other way would mean a deploy that forgot the variable quietly stopped requesting
+    // collections: parcels created, nobody sent, no error.
+    delete process.env.NCM_PICKUP_MODE
+    const { ncmPickupMode } = await import('@/lib/ncm/client')
+    expect(ncmPickupMode()).toBe('ticket')
+  })
+
+  it('falls back to our own address only on an explicit opt-out', async () => {
+    process.env.NCM_PICKUP_MODE = 'branch'
+    const { ncmPickupMode } = await import('@/lib/ncm/client')
+    expect(ncmPickupMode()).toBe('branch')
+
+    // Anything else is a typo, and a typo must not silently stop collections.
+    process.env.NCM_PICKUP_MODE = 'Branch'
+    expect(ncmPickupMode()).toBe('ticket')
+  })
+})

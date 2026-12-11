@@ -423,6 +423,25 @@ export async function bookDelivery(
   let pickupTicket: number | null = null
   if (ncmPickupMode() === 'ticket') {
     const seller = await resolveSellerPickup(admin, orderId, order.seller_id)
+
+    /**
+     * No usable seller address or phone.
+     *
+     * This used to skip the ticket in silence, which was survivable when collection from the seller
+     * was optional. It is not survivable now: the parcel exists at NCM, nobody has been asked to
+     * collect it, and the order sits looking perfectly healthy. Ops has to hear about it, and the
+     * reason has to be on the delivery record where someone will find it.
+     */
+    if (!seller) {
+      await admin
+        .from('deliveries')
+        .update({ ncm_last_error: 'No usable seller address or phone — no pickup was requested. Arrange the collection by hand.' })
+        .eq('order_id', orderId)
+      TelegramService.sendAdminNotification(
+        `NCM: NO PICKUP REQUESTED\nOrder: ${order.order_number}\nNCM order: ${created.orderid}\nThe seller has no usable address or 10-digit mobile, so no collection was booked. The parcel exists at NCM — arrange the pickup by hand, then clear the error on the order.`,
+      ).catch(() => {})
+    }
+
     if (seller) {
       pickupTicket = await requestPickup({
         branch: fromBranch,

@@ -54,13 +54,17 @@ export const ncmDeliveryType = () => (process.env.NCM_DELIVERY_TYPE || 'Door2Doo
 /**
  * Where NCM collects from.
  *
- *   branch  the parcel leaves from our registered address for its origin branch. The default, and
- *           what POST /order/create can express on its own.
- *   ticket  a Pickup ticket is raised per order carrying the SELLER's address, which is NCM's
- *           documented route for collecting somewhere other than a branch. The order still names a
- *           branch, because create has no sender address field.
+ *   ticket  THE DEFAULT. A Pickup ticket is raised per order carrying the seller's address, so an
+ *           NCM rider collects from their door. The order itself still only names a branch, because
+ *           POST /order/create has no sender address field — the ticket is what carries the address.
+ *   branch  the parcel leaves from our own registered address for that branch, and somebody at
+ *           StudySwaps brings it in from the seller first.
+ *
+ * `ticket` is the default because it is the arrangement this marketplace runs on: every order is
+ * collected from a different student. Defaulting to `branch` would mean a deploy that forgot the
+ * variable quietly stopped requesting collections — parcels created, nobody sent, and no error.
  */
-export const ncmPickupMode = () => (process.env.NCM_PICKUP_MODE === 'ticket' ? 'ticket' : 'branch')
+export const ncmPickupMode = () => (process.env.NCM_PICKUP_MODE === 'branch' ? 'branch' : 'ticket')
 
 function token(): string {
   const t = (process.env.NCM_TOKEN || '').trim()
